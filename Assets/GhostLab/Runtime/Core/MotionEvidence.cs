@@ -19,11 +19,38 @@ namespace GhostLab
     public static class MotionEvidence
     {
         static readonly string[] Joints={"base","shoulder","elbow","wrist","roll","gripper"};
-        static readonly string[] Labels={"Base rotation","Shoulder angle","Elbow angle","Wrist angle","Wrist roll","Gripper opening"};
+        static readonly string[] Labels={"Base rotation","Shoulder","Elbow","Wrist bend","Wrist roll","Gripper"};
+        public static string JointLabel(MotionFact fact)=>Labels[Array.IndexOf(Joints,fact.joint)];
+        public static string EventLabel(MotionFact fact)=>JointLabel(fact)+" "+(fact.kind switch {
+            "turn_low" or "turn_high"=>"reversal","peak"=>"peak","trough"=>"minimum",
+            "rise"=>"increase","fall"=>"decrease","hold"=>"hold",_=>"reading"});
+        public static string Description(MotionFact fact)
+        {
+            string number=fact.value.ToString("0.#",CultureInfo.InvariantCulture).Replace('-','−');
+            string value=number+(fact.joint=="gripper"?"% open":"°");
+            return fact.kind switch {
+                "turn_low" or "turn_high"=>"Reverses direction at "+value+".",
+                "peak"=>(fact.joint=="gripper"?"Opening":"Angle")+" peaks at "+value+".",
+                "trough"=>"Reaches a local minimum of "+value+".",
+                "rise"=>"Increases to "+value+".",
+                "fall"=>"Decreases to "+value+".",
+                "hold"=>(fact.from==fact.to?"Stays at ":"Stays near ")+value+".",
+                _=>"Reads "+value+"."};
+        }
+        // Older cached prose keeps its selected observation and original timestamp.
+        public static string CardBody(MotionFact fact,string sentence)
+        {
+            string body=Description(fact);
+            string alternative=body.Replace("Reverses direction","Changes direction").Replace("Stays near","Remains near")
+                .Replace("Stays at","Remains at").Replace("Increases to","Rises to").Replace("Decreases to","Falls to");
+            string expanded=JointLabel(fact)+" "+char.ToLowerInvariant(alternative[0])+alternative.Substring(1);
+            string normalized=sentence?.Replace(" degrees","°").Replace(" percent open","% open").Replace('-','−');
+            return string.Equals(normalized,expanded,StringComparison.OrdinalIgnoreCase)?alternative:body;
+        }
         struct Reading { public double time,value; }
         sealed class Candidate { public MotionFact fact; public double score; }
 
-        public static MotionFact[] Extract(RecordedPlayback source,double start,double end)
+        static List<Candidate> Candidates(RecordedPlayback source,double start,double end)
         {
             if(!Point.Finite(start)||!Point.Finite(end)||start<0||end<=start||end>source.Duration)
                 throw new ArgumentOutOfRangeException(nameof(start));
@@ -57,6 +84,11 @@ namespace GhostLab
             var last=source.EvaluateAt(end);
             if(last.LowerSampleIndex!=last.UpperSampleIndex)Take(last);
             for(int j=0;j<spans.Length;j++)Flush(j);
+            return all;
+        }
+        public static MotionFact[] Extract(RecordedPlayback source,double start,double end)
+        {
+            var all=Candidates(source,start,end);
             all.Sort((a,b)=>{
                 int order=b.score.CompareTo(a.score);
                 if(order==0)order=a.fact.time.CompareTo(b.fact.time);
@@ -91,6 +123,7 @@ namespace GhostLab
                 for(int i=peak+1;i<n;i++)b=low?Math.Max(b,run[i].value):Math.Min(b,run[i].value);
                 double change=Math.Min(Math.Abs(a-run[peak].value),Math.Abs(b-run[peak].value));
                 if(change>=8)Add(low?"turn_low":"turn_high",peak,a,b,150+Math.Min(change,90));
+                else if(change>=2)Add(low?"trough":"peak",peak,a,b,132+change*.5);
             }
             if(span>=3)
             {
@@ -107,15 +140,8 @@ namespace GhostLab
             var lines=new List<MotionLine>();
             for(int i=0;i<Math.Min(2,facts.Length);i++)
             {
-                MotionFact f=facts[i];string name=Labels[Array.IndexOf(Joints,f.joint)];
-                string value=f.value.ToString("0.#",CultureInfo.InvariantCulture)+(f.joint=="gripper"?"%":"°");
-                string text=f.kind switch {
-                    "turn_low"=>name+" reached "+value+" and began increasing.",
-                    "turn_high"=>name+" reached "+value+" and began decreasing.",
-                    "rise"=>name+" increased to "+value+".",
-                    "fall"=>name+" decreased to "+value+".",
-                    "hold"=>name+" stayed near "+value+".",
-                    _=>name+" was "+value+" at this pose."};
+                MotionFact f=facts[i];string description=Description(f);
+                string text=JointLabel(f)+" "+char.ToLowerInvariant(description[0])+description.Substring(1);
                 lines.Add(new MotionLine{eventId=f.id,sentence=text});
             }
             return lines.ToArray();
@@ -149,8 +175,24 @@ namespace GhostLab
             for(int i=0;i<left.Length;i++)
             {
                 var a=left[i];var b=right[i];
-                if(a==null || b==null || a.id!=b.id || a.joint!=b.joint || a.kind!=b.kind || Math.Abs(a.time-b.time)>1e-6 ||
+                if(a==null || b==null || a.id!=b.id || a.joint!=b.joint || a.kind!=b.kind || !(Math.Abs(a.time-b.time)<=1e-6) ||
                     a.from!=b.from || a.value!=b.value || a.to!=b.to)return false;
+            }
+            return true;
+        }
+        public static bool SupportsStoredFacts(RecordedPlayback source,double start,double end,MotionFact[] saved,MotionFact[] current)
+        {
+            if(saved==null || saved.Length<1 || saved.Length>4)return false;
+            if(SameFacts(saved,current))return true;
+            // A newer ranker may prefer a different joint. Validate an old observation against all candidates.
+            var candidates=Candidates(source,start,end);
+            var joints=new HashSet<string>();
+            for(int i=0;i<saved.Length;i++)
+            {
+                var f=saved[i];
+                if(f==null || f.id!="e"+i.ToString(CultureInfo.InvariantCulture) || !joints.Add(f.joint))return false;
+                if(!candidates.Exists(c=>c.fact.joint==f.joint && c.fact.kind==f.kind && Math.Abs(c.fact.time-f.time)<=1e-6
+                    && c.fact.from==f.from && c.fact.value==f.value && c.fact.to==f.to))return false;
             }
             return true;
         }

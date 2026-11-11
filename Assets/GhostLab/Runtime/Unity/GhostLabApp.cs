@@ -35,6 +35,8 @@ namespace GhostLab
         string exampleRunHash,exampleCalibration,reviewNotice="";
         int cardIndex, tagIndex;
         string pressedNoteCard,pressedEventId;
+        bool pulseShown,finishReported;
+        float pulseUntil;
         static int NoteIndex(string id)=>id=="Review moment 0"?0:id=="Review moment 1"?1:-1;
         bool scrubbed;
         double signalLostAt=-1;
@@ -151,14 +153,14 @@ namespace GhostLab
                 PresentLive();
             else if (Model.IsRecorded && Recording != null)
             {
+                UpdateMomentFocus();
                 if (drawnRecording!=Recording || drawnPose==null || drawnPose.TimeSeconds!=Recording.Elapsed)
                 {
                     drawnRecording=Recording; drawnPose=Recording.Current;
                     measuredRobot.Show(drawnPose.MeasuredRadians,drawnPose.MeasuredValid,drawnPose.MeasuredGripperPercent,drawnPose.GripperTicks);
-                    targetRobot.Show(drawnPose.TargetRadians,drawnPose.TargetValid,drawnPose.TargetGripperPercent);
+                    targetRobot.Show(drawnPose.TargetRadians,drawnPose.TargetValid && view.Focus==null,drawnPose.TargetGripperPercent);
                 }
                 trail.Present(Recording,drawnPose);
-                measuredRobot.ExpireEmphasis();
                 var card=reviews.Count>0?reviews[cardIndex]:null;
                 if (view.ShelfVisible && previewCardId!=card?.id) DrawCardPose(card);
                 view.UpdateRecordedPresentation(Model,Recording,drawnPose,latest!=null,Recording!=example,returnToLive,
@@ -266,7 +268,30 @@ namespace GhostLab
         {
             bool demo=Recording.RunId==MetaLoopId;
             measuredRobot.PlaceRecording(Recording.HasTargetChannel,demo);
-            view.SetRecordedFootprints(Recording.HasTargetChannel,demo);
+            view.SetRecordedFootprints(Recording.HasTargetChannel,demo,view.Focus!=null);
+        }
+        void ClearMomentFocus()
+        {
+            if(view.Focus==null)return;
+            Recording?.DismissMoment();view.Focus=null;
+            measuredRobot.ClearEmphasis();drawnRecording=null;
+            view.SetRecordedFootprints(Recording.HasTargetChannel,Recording.RunId==MetaLoopId);
+        }
+        void UpdateMomentFocus()
+        {
+            if(view.Focus==null)return;
+            if(Recording.Moment==RecordedPlayback.MomentPhase.None){ClearMomentFocus();return;}
+            if(Recording.CrossedMoment && !pulseShown)
+            {
+                pulseShown=true;pulseUntil=Time.unscaledTime+.48f;
+                Debug.Log($"GhostLab note pulse joint={view.Focus.joint} anchor={view.Focus.time:F5} cursor={Recording.Elapsed:F5}");
+            }
+            measuredRobot.SetEmphasisStrength(pulseShown && Time.unscaledTime<pulseUntil);
+            if(Recording.Moment==RecordedPlayback.MomentPhase.Finished && !finishReported)
+            {
+                finishReported=true;
+                Debug.Log($"GhostLab note replay finished joint={view.Focus.joint} anchor={view.Focus.time:F5} stopped={Recording.Elapsed:F5}");
+            }
         }
         RecordedRun LoadPinned(string id)
         {
@@ -333,11 +358,11 @@ namespace GhostLab
                 {
                     var fact=view.Notes.FactAt(moment);
                     double destination=fact.time;
-                    player.Seek(destination);
-                    view.FocusMoment=destination;
+                    if(!player.SelectMoment(destination))return;
+                    view.Focus=fact;pulseShown=false;finishReported=false;
                     measuredRobot.Emphasize(fact.joint);
-                    string part=fact.joint=="wrist"?"Wrist bend":fact.joint=="roll"?"Wrist roll":char.ToUpperInvariant(fact.joint[0])+fact.joint.Substring(1);
-                    notice=$"{part}   ·   Note at {destination:0.00}s";
+                    view.SetRecordedFootprints(player.HasTargetChannel,player.RunId==MetaLoopId,true);
+                    notice="";
                     Debug.Log($"GhostLab note jump card={card.id} source={card.runId} time={destination:F5} joint={fact.joint}");
                 }
                 Model.SelectReview(card.id); CheckpointRecording();
@@ -458,8 +483,7 @@ namespace GhostLab
         void OpenReview(RecordedPlayback playback)
         {
             if (playback==null) return;
-            view.FocusMoment=null;
-            measuredRobot.ClearEmphasis();
+            ClearMomentFocus();
             reviewNotice=""; scrubbed=false;
             if (!Model.IsRecorded) returnToLive=Model.IsLive;
             wristPanel?.Close(); DisconnectLive(); CancelInput(); cancellation?.Cancel(); checking=null;
@@ -593,7 +617,7 @@ namespace GhostLab
                 case "Record live":
                     if (Live == null) break;
                     CancelInput(); cancellation?.Cancel(); checking = null;
-                    Recording.Pause(); CheckpointRecording(); Model.ObserveLive();
+                    ClearMomentFocus();Recording.Pause(); CheckpointRecording(); Model.ObserveLive();
                     trail.Hide(); targetRobot.Root.gameObject.SetActive(false);
                     measuredRobot.PlaceForReview(true,modelOnRight);
                     view.SetLiveMode(); ConnectLive(); break;
@@ -624,12 +648,12 @@ namespace GhostLab
                     if (!Model.IsLive && !Model.Suspended) DrawMetaLoop(); break;
                 case "Record source":
                     if (Model.IsRecorded && (latest!=null || Recording==metaLoop)) OpenReview(Recording==example?latest:example); break;
-                case "Record tools": view.ToggleReviewTools(); break;
+                case "Record tools": ClearMomentFocus();view.ToggleReviewTools(); break;
                 case "Record in": if (Model.IsRecorded && Recording.MarkStart()) {Model.SelectReview(null);reviewNotice="";} break;
                 case "Record out": if (Model.IsRecorded && Recording.MarkEnd()) {Model.SelectReview(null);reviewNotice="";} break;
                 case "Record full": if (Model.IsRecorded) {Recording.ClearRange();Model.SelectReview(null);reviewNotice="";} break;
                 case "Record speed": if (Model.IsRecorded) {Recording.ToggleSpeed();Model.SelectReview(null);reviewNotice="";} break;
-                case "Review library": if(Model.IsRecorded){reviewNotice="";view.ToggleShelf();} break;
+                case "Review library": if(Model.IsRecorded){ClearMomentFocus();reviewNotice="";view.ToggleShelf();} break;
                 case "Review tag": if(Model.IsRecorded) {tagIndex=(tagIndex+1)%SavedReview.Tags.Length;reviewNotice="";} break;
                 case "Review save": if(Model.IsRecorded && Recording.HasRange) SaveReview(); break;
                 case "Review next": if(Model.IsRecorded && reviews.Count>0) {cardIndex=(cardIndex+1)%reviews.Count;reviewNotice="";} break;
@@ -647,11 +671,16 @@ namespace GhostLab
                 case "Review retry": if(Model.IsRecorded && view.ShelfVisible)view.Notes.RequestNotes();break;
                 case "Record moment replay":
                     if(Model.IsRecorded && view.FocusMoment.HasValue && Recording.PlayMoment(view.FocusMoment.Value))
-                    {CheckpointRecording();reviewNotice="Replaying around the note";}
+                    {
+                        pulseShown=false;finishReported=false;measuredRobot.SetEmphasisStrength(false);
+                        CheckpointRecording();reviewNotice="";
+                        Debug.Log($"GhostLab note replay start joint={view.Focus.joint} anchor={view.Focus.time:F5} cursor={Recording.Elapsed:F5}");
+                    }
                     break;
                 case "Record details": view.ToggleJointDetails(); break;
                 case "Live simulation":
                 case "Simulation":
+                    ClearMomentFocus();
                     trail?.Hide();
                     wristPanel?.Close();
                     DisconnectLive();
@@ -663,7 +692,7 @@ namespace GhostLab
                 case "Record back": if (Model.IsRecorded) { Recording.Seek(Recording.Elapsed-5); CheckpointRecording(); } break;
                 case "Record forward": if (Model.IsRecorded) { Recording.Seek(Recording.Elapsed+5); CheckpointRecording(); } break;
                 case "Record restart": if (Model.IsRecorded) { Recording.Restart(); CheckpointRecording(); } break;
-                case "Record adjust": CancelInput(); view.ToggleAdjust(true); break;
+                case "Record adjust": ClearMomentFocus();CancelInput(); view.ToggleAdjust(true); break;
                 case "Preview":
                     if (Model.Draft.workState == WorkState.Previewing || Model.Draft.workState == WorkState.Paused)
                         Model.PauseOrContinue();
@@ -734,7 +763,7 @@ namespace GhostLab
             if (Model.Suspended) return;
             wristPanel?.Close();
             room.Update(false);
-            CancelInput(); DisconnectLive("Headset paused"); Recording?.SetSuspended(true); CheckpointRecording(); Model.Suspend();
+            ClearMomentFocus();CancelInput(); DisconnectLive("Headset paused"); Recording?.SetSuspended(true); CheckpointRecording(); Model.Suspend();
             saves.Request(Model.Snapshot); lastSaveVersion = Model.SaveVersion;
             saves.FlushBounded();
         }

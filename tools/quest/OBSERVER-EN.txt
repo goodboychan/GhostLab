@@ -1,0 +1,26 @@
+GhostLab first-use observation
+
+Date/time __________  Headset and OS __________  App version __________
+First time using GhostLab? ______   Hand tracking only? ______
+Install route and account type __________   Previous clips/cards on headset __________
+Network available? ______   Follower or GX10 connected? ______
+
+Give the participant only PARTICIPANT-EN.txt. Start the clock at the workbench. Observe the first three minutes without showing controls or sample times. If they request help, write down the time, what they saw and the exact help given.
+
+Discovery
+First item selected / elapsed time ______________________________________
+First note or timestamp / elapsed time _________________________________
+Where they hesitated / text they saw __________________________________
+
+Understanding
+After the task ask “Which joint changed, and what did it do?”
+Participant's own words _______________________________________________
+Source timestamp / comparison with the actual observation _______________
+
+Completion
+Saved by participant? _____  Tag _____  Start/end _____  Source label _____
+Close and reopen GhostLab. Ask them to find their saved review.
+Range, tag, source and replay restored? ______   Total elapsed time _____
+Help before save or reopen / participant feedback ______________________
+
+Record Competition-channel installation separately when that route is available.

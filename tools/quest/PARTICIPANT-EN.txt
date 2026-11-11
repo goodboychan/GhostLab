@@ -1,0 +1,1 @@
+Find a moment when the robot changes direction and save it.

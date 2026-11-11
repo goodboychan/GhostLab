@@ -17,9 +17,9 @@ from pathlib import Path
 CONFIG=Path.home()/'.config/ghostlab'
 STATE=Path.home()/'.local/state/ghostlab-motion-notes'
 MODEL=os.environ.get('GHOSTLAB_META_MODEL','muse-ember-1.0')
-POLICY='motion-notes-en-v3'
+POLICY='motion-notes-en-v4'
 JOINTS={'base','shoulder','elbow','wrist','roll','gripper'}
-KINDS={'turn_low','turn_high','rise','fall','hold','sample'}
+KINDS={'turn_low','turn_high','peak','trough','rise','fall','hold','sample'}
 INFERENCE_LOCK=threading.Lock()
 
 class Unavailable(Exception):
@@ -56,54 +56,55 @@ def check_request(req):
             if type(x) not in (float,int) or not math.isfinite(x) or abs(x)>(1e8 if n=='time' else 1e4) or (n=='time' and x<0):raise ValueError('invalid observation')
     return req
 
+def wordings(f):
+    joint={'base':'Base rotation','shoulder':'Shoulder','elbow':'Elbow','wrist':'Wrist bend',
+           'roll':'Wrist roll','gripper':'Gripper'}[f['joint']]
+    unit=' percent open' if f['joint']=='gripper' else ' degrees'
+    value=f"{f['value']:.1f}".removesuffix('.0')+unit
+    kind=f['kind']
+    if kind in ('turn_high','turn_low'):
+        verbs=('reverses direction at','changes direction at')
+    elif kind=='peak':
+        verbs=(('opening' if f['joint']=='gripper' else 'angle')+' peaks at',)
+    elif kind=='trough':verbs=('reaches a local minimum of',)
+    elif kind=='rise':verbs=('increases to','rises to')
+    elif kind=='fall':verbs=('decreases to','falls to')
+    elif kind=='hold':
+        where=' at' if f['from']==f['to'] else ' near'
+        verbs=('stays'+where,'remains'+where)
+    else:verbs=('reads',)
+    return [f'{joint} {verb} {value}.' for verb in verbs]
+
 def checked_lines(lines,facts):
     if not isinstance(lines,list) or not 1<=len(lines)<=2:raise Unavailable('invalid_model_notes',502)
     observed={f['id']:f for f in facts};selected=set()
-    words={'base':r'base|pan','shoulder':r'shoulder','elbow':r'elbow','wrist':r'wrist','roll':r'roll|twist','gripper':r'gripper|jaw'}
     for line in lines:
         if not isinstance(line,dict) or set(line)!={'eventId','sentence'}:raise Unavailable('invalid_model_notes',502)
-        ident=line['eventId'];s=line['sentence']
-        if not isinstance(ident,str) or ident not in observed or ident in selected or not isinstance(s,str):raise Unavailable('invalid_model_notes',502)
-        f=observed[ident];selected.add(ident)
-        if not 7<=len(s)<=92 or s.strip()!=s or not s.endswith('.') or len(re.findall(r'[.!?](?:\s|$)',s))!=1 or any(ord(c)<32 or c in '<>' for c in s):
+        ident=line['eventId'];sentence=line['sentence']
+        if not isinstance(ident,str) or ident not in observed or ident in selected or not isinstance(sentence,str):
             raise Unavailable('invalid_model_notes',502)
-        if not re.search(words[f['joint']],s,re.I) or re.search(r'\b(?:seconds?|timestamp|object|collision|collided|grasped|safety|target|payload)\b|\d:\d',s,re.I):
-            raise Unavailable('unsupported_model_claim',502)
-        forbidden={'base':'shoulder|elbow|wrist|gripper','shoulder':'base|elbow|wrist|gripper','elbow':'base|shoulder|wrist|gripper',
-            'wrist':'base|shoulder|elbow|roll|twist|gripper','roll':'base|shoulder|elbow|flexion|bend|gripper','gripper':'base|shoulder|elbow|wrist'}
-        if re.search(forbidden[f['joint']],s,re.I):raise Unavailable('wrong_joint',502)
-        if re.search(r'\bturn(?:ed)?[ _]+(?:high|low)\b',s,re.I):raise Unavailable('unsupported_event',502)
-        if f['kind']=='hold' and not re.search(r'steady|stable|held|remain|stayed|consistent|constant|kept',s,re.I):raise Unavailable('unsupported_event',502)
-        if f['kind'].startswith('turn') and not re.search(r'revers|chang.{0,9}direction|turn|began|back|then|before|peak|bottom',s,re.I):raise Unavailable('unsupported_event',502)
-        allowed=[v for n in ('from','value','to') for v in (f[n],round(f[n]))]
-        if any(not any(abs(float(n.replace('−','-'))-a)<.051 for a in allowed) for n in re.findall(r'[−-]?\d+(?:\.\d+)?',s)):raise Unavailable('unsupported_model_number',502)
+        selected.add(ident)
+        if sentence not in wordings(observed[ident]):raise Unavailable('unsupported_event',502)
     return sorted(lines,key=lambda row:observed[row['eventId']]['time'])
 
 def infer(req,correction=None,admit=None):
-    ids=[f['id'] for f in req['facts']]
-    item={'type':'object','properties':{'eventId':{'type':'string','enum':ids},'sentence':{'type':'string'}},
-          'required':['eventId','sentence'],'additionalProperties':False}
+    events=[dict(f,wordings=wordings(f)) for f in req['facts']]
+    sentences=list(dict.fromkeys(s for e in events for s in e['wordings']))
+    item={'type':'object','properties':{'eventId':{'type':'string','enum':[f['id'] for f in events]},
+          'sentence':{'type':'string','enum':sentences}},'required':['eventId','sentence'],'additionalProperties':False}
     schema={'type':'object','properties':{'lines':{'type':'array','items':item}},'required':['lines'],'additionalProperties':False}
-    instructions=('Write one or two short English sentences for a robot motion review card, one fact per sentence. '
-        'Choose distinct salient events. Prefer a clear direction reversal, a large movement, or a steady gripper. '
-        'Use only the specified joint and measured evidence. Each sentence is at most 78 characters and ends with a period. '
-        'Do not write timestamps: the app supplies them. No other joints, objects, intentions or spatial directions. '
-        'Base means base rotation. The joint wrist is wrist BEND or flexion; never call that wrist roll. '
-        'Only joint roll may be called wrist roll. Prefer two events separated by over one second, when available. '
-        'Angles are degrees and gripper value is percent open. Times are original clip times. '
-        'turn_low/turn_high mean direction reversed at value. For example: The shoulder angle peaked before decreasing. '
-        'The gripper began closing after opening. Never write "turned high" or "turned low". '
-        'rise/fall mean a change from from to value. '
-        'hold means stable near value within a continuous span; sample describes a single pose. '
-        'Prefer plain words; if including a number use the supplied value. Synthetic means simulated.')
-    if correction:instructions+=' A first answer failed the '+correction+' check. Use the exact joint name and a simple literal observation.'
-    observations={'source':req['source'],'mappingVerified':req['mappingVerified'],'clock':'original clip seconds',
-        'events':[dict(f,joint={'wrist':'wrist bend','roll':'wrist roll'}.get(f['joint'],f['joint'])) for f in req['facts']]}
+    instructions=('Choose one or two distinct salient events to explain this selected robot motion. '
+        'Prefer a clear reversal or sustained gripper opening; choose well separated moments if informative. '
+        'For each event return its ID and one of its own supplied English wordings verbatim. '
+        'Only turn_high and turn_low are confirmed reversals. Peak and trough are local extrema. '
+        'Times refer to the original clip. Synthetic sources describe a simulation.')
+    if correction:instructions+=' Match each sentence exactly to its own event ID.'
+    observations={'source':req['source'],'mappingVerified':req['mappingVerified'],'events':events}
     body={'model':MODEL,'reasoning_effort':'minimal','max_completion_tokens':384,
           'messages':[{'role':'system','content':instructions},{'role':'user','content':json.dumps(observations,separators=(',',':'))}],
           'response_format':{'type':'json_schema','json_schema':{'name':'motion_notes','strict':True,'schema':schema}}}
     upstream=urllib.request.Request('https://api.meta.ai/v1/chat/completions',data=json.dumps(body).encode(),
-        headers={'Authorization':'Bearer '+key(),'Content-Type':'application/json','User-Agent':'GhostLab-Motion-Notes/0.6.0'})
+        headers={'Authorization':'Bearer '+key(),'Content-Type':'application/json','User-Agent':'GhostLab-Motion-Notes/0.6.1'})
     try:
         if admit:admit()
         with urllib.request.urlopen(upstream,timeout=22) as response:

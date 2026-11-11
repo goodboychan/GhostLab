@@ -45,7 +45,9 @@ namespace GhostLab
         public void Present(RecordedPlayback run,double time)
         {
             material.SetFloat("_Progress",(float)(time/run.Duration));
-            material.SetVector("_Window",new Vector4((float)(run.RangeStart/run.Duration),(float)(run.RangeEnd/run.Duration),run.HasRange?1:0,0));
+            bool focused=run.Moment!=RecordedPlayback.MomentPhase.None;
+            material.SetVector("_Window",new Vector4((float)((focused?run.MomentStart:run.RangeStart)/run.Duration),
+                (float)((focused?run.MomentEnd:run.RangeEnd)/run.Duration),focused||run.HasRange?1:0,0));
         }
         public void Dispose()
         {

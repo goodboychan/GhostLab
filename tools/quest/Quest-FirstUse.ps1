@@ -73,7 +73,7 @@ do {
             if($s -notmatch '^\s*(\d+\.\d+)\s+' -or [double]$Matches[1] -lt $deviceStart){continue}
             if($known.ContainsKey($s)){continue}
             $known[$s]=$true
-            if($s -match 'GhostLab (action|selected|review |recorded run loaded|replay seek|ready|clip |live )'){
+            if($s -match 'GhostLab (action|selected|review |note |notes |recorded run loaded|replay seek|ready|clip |live )'){
                 $activity.Add($s)
             }
             if($s -match '^\s*([\d.]+).*?FPS=(\d+)/(\d+).*?Stale=(\d+),.*?,App=([\d.]+)ms'){

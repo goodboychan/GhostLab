@@ -1,0 +1,22 @@
+GhostLab 0.6.1 | Company Quest first-use kit
+
+Enable developer mode and hand tracking on the Quest, connect a USB data cable, and accept the headset's USB debugging prompt. Unzip the entire kit. The offline review uses the bundled SO-101 recording.
+
+Windows PowerShell, from the extracted folder:
+  .\Quest-FirstUse.ps1 -Action Install
+  .\Quest-FirstUse.ps1 -Action Verify
+  .\Quest-FirstUse.ps1 -Action Install -Serial HEADSET_SERIAL -AdbPath 'C:\Android\platform-tools\adb.exe'
+
+The installer checks APK.sha256, updates in place, verifies the installed bytes, and launches GhostLab. Reopen it from Unknown Sources. On macOS/Linux use Android platform-tools:
+  adb devices -l
+  adb -s SERIAL install -r GhostLab-0.6.1.apk
+  adb -s SERIAL shell am start -n com.ghostlab.workbench/com.unity3d.player.UnityPlayerGameActivity
+
+For an independent participant, give only PARTICIPANT-EN.txt and keep OBSERVER-EN.txt with the facilitator. JUDGE-EN.txt is for a separate guided demonstration. A clean test headset and a separate account make first-use observations easier to interpret. Record its starting state.
+
+For a performance run, keep the app in the foreground and wear the headset for the full interval:
+  .\Quest-FirstUse.ps1 -Action Measure -Minutes 5
+
+The result directory contains frames.csv and actions.log. VrApi reports intervals when the app renders. Record the number and time coverage of those samples. To inspect a new online generation use the owner's paired GX10 headset. Company kits ship with offline examples and local analysis.
+
+Android platform-tools: https://developer.android.com/tools/releases/platform-tools

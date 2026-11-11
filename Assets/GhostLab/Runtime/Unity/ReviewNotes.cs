@@ -19,7 +19,7 @@ namespace GhostLab
         [Serializable] sealed class Stored
         {
             public int analysisVersion;
-            public string cardId,runId,sourceType,robotProfile,mappingId,modelHash,calibrationId;
+            public string cardId,runId,sourceType,robotProfile,mappingId,modelHash,calibrationId,origin;
             public bool mappingVerified;
             public double start,end;
             public MotionFact[] facts;
@@ -68,8 +68,11 @@ namespace GhostLab
         {
             lines=value;Status=status;CanRetry=retry;labels=new string[value.Length];
             for(int i=0;i<labels.Length;i++)
-                labels[i]="<color=#ACDFCF><b>"+TimeAt(i).ToString("0.00",CultureInfo.InvariantCulture)+"s</b></color>   "+
-                    value[i].sentence.Replace(" percent","%").Replace(" degrees","°");
+            {
+                var fact=FactAt(i);
+                labels[i]="<color=#ACDFCF><b>"+fact.time.ToString("0.00",CultureInfo.InvariantCulture)+"s · "+
+                    MotionEvidence.JointLabel(fact)+"</b></color>\n<nobr>"+MotionEvidence.CardBody(fact,value[i].sentence)+"</nobr>";
+            }
         }
         public void Select(SavedReview card,RecordedPlayback source)
         {
@@ -79,7 +82,7 @@ namespace GhostLab
             facts=MotionEvidence.Extract(source,card.start,card.end);
             if(facts.Length==0){Status="No joint readings in this range";return;}
             if(card.id==BundledMotionReview.Id && Bundle!=null && Bundle.Matches(facts))
-            {Show(Bundle.reply.lines,"Meta · Offline example · Pinch a time");return;}
+            {Show(Bundle.reply.lines,"Meta · Example");return;}
             body=JsonConvert.SerializeObject(new Request{source=source.SourceType,mappingVerified=source.MappingVerified,facts=facts});
             context=new Stored{analysisVersion=1,cardId=card.id,runId=source.RunId,start=card.start,end=card.end,sourceType=source.SourceType,
                 robotProfile=source.RobotProfileId,mappingId=source.MappingId,modelHash=source.ModelHash,calibrationId=source.CalibrationId,
@@ -93,23 +96,29 @@ namespace GhostLab
                     if(saved!=null && saved.analysisVersion==1 && saved.cardId==card.id && saved.runId==source.RunId &&
                         saved.start==card.start && saved.end==card.end && saved.sourceType==source.SourceType && saved.robotProfile==source.RobotProfileId &&
                         saved.mappingId==source.MappingId && saved.modelHash==source.ModelHash && saved.calibrationId==source.CalibrationId &&
-                        saved.mappingVerified==source.MappingVerified && saved.facts!=null && saved.facts.Length<=4 &&
-                        Array.TrueForAll(saved.facts,f=>MotionEvidence.MatchesPose(source,f,card.start,card.end)) && Valid(saved.reply,saved.facts))
-                    {facts=saved.facts;Show(saved.reply.lines,"Meta · Pinch a time");return;}
+                        saved.mappingVerified==source.MappingVerified && MotionEvidence.SupportsStoredFacts(source,card.start,card.end,saved.facts,facts)
+                        && Valid(saved.reply,saved.facts))
+                    {
+                        facts=saved.facts;
+                        bool copied=saved.origin=="example" || (saved.origin==null && IsBundleRange(card) &&
+                            JsonConvert.SerializeObject(saved.reply.lines)==JsonConvert.SerializeObject(Bundle.reply.lines));
+                        Show(saved.reply.lines,copied?"Meta · Example":"Meta · Saved");return;
+                    }
                 }
             }
             catch(Exception e) when(e is IOException || e is JsonException || e is UnauthorizedAccessException) {}
-            if(Bundle!=null && card.runId==Bundle.card.runId && card.start==Bundle.card.start && card.end==Bundle.card.end && Bundle.Matches(facts))
+            if(IsBundleRange(card) && Bundle.Matches(facts))
             {
-                context.reply=Bundle.reply;
+                context.reply=Bundle.reply;context.origin="example";
                 try {Directory.CreateDirectory(Path.GetDirectoryName(path));ReviewStore.Publish(path,context,true);}
                 catch(Exception e) when(e is IOException || e is UnauthorizedAccessException){Debug.LogWarning("GhostLab example note cache unavailable");}
-                Show(Bundle.reply.lines,"Meta · Pinch a time");return;
+                Show(Bundle.reply.lines,"Meta · Example");return;
             }
-            Show(MotionEvidence.Local(facts),"On device · Pinch a time",true);
-            if(running.ContainsKey(card.id)){Status="Writing with Meta…";CanRetry=false;}
+            Show(MotionEvidence.Local(facts),"On-device analysis",true);
+            if(running.ContainsKey(card.id)){Status="Generating with Meta…";CanRetry=false;}
             else if(!attempted.Contains(card.id)) RequestNotes();
         }
+        bool IsBundleRange(SavedReview card)=>Bundle!=null && card.runId==Bundle.card.runId && card.start==Bundle.card.start && card.end==Bundle.card.end;
         static bool Valid(Reply reply,MotionFact[] facts)=>reply!=null && reply.version==1 &&
             !string.IsNullOrWhiteSpace(reply.model) && MotionEvidence.ValidLines(facts,reply.lines);
         public void RequestNotes()
@@ -134,16 +143,16 @@ namespace GhostLab
                     endpoint=publicGateway.endpoint;
                     requestBody=JsonConvert.SerializeObject(new {version=1,runId=context.runId,start=context.start,end=context.end});
                 }
-                else {Status="On device · Pinch a time";CanRetry=false;return;}
+                else {Status="On-device analysis";CanRetry=false;return;}
                 var request=new UnityWebRequest(endpoint,"POST");
                 request.uploadHandler=new UploadHandlerRaw(Encoding.UTF8.GetBytes(requestBody));request.downloadHandler=new DownloadHandlerBuffer();
                 request.redirectLimit=0;request.timeout=45;request.SetRequestHeader("Content-Type","application/json");
                 if(pair!=null){request.certificateHandler=new PinnedCertificate(pair.certificateSha256);request.SetRequestHeader("Authorization","Bearer "+pair.token);}
-                running.Add(CardId,request);CanRetry=false;Status="Writing with Meta…";
+                running.Add(CardId,request);CanRetry=false;Status="Generating with Meta…";
                 owner.StartCoroutine(Fetch(context,path,request,pair==null));
             }
             catch(Exception e) when(e is IOException || e is JsonException || e is UnauthorizedAccessException || e is ArgumentException)
-            {Status="On device · Check pairing";CanRetry=true;}
+            {Status="On-device analysis";CanRetry=true;}
         }
         IEnumerator Fetch(Stored pending,string destination,UnityWebRequest request,bool publicRequest)
         {
@@ -154,7 +163,7 @@ namespace GhostLab
                     yield return request.SendWebRequest();
                     if(request.result!=UnityWebRequest.Result.Success)
                     {
-                        if(CardId==id){Status=request.responseCode==401?"On device · Check pairing":"On device · Meta unavailable";CanRetry=true;}
+                        if(CardId==id){Status="On-device analysis";CanRetry=true;}
                         Debug.Log("GhostLab notes gateway status="+request.responseCode);
                         yield break;
                     }
@@ -166,11 +175,11 @@ namespace GhostLab
                         if(!Valid(reply,pending.facts) || (publicRequest && !MotionEvidence.SameFacts(pending.facts,reply.facts)))throw new InvalidDataException();
                         Directory.CreateDirectory(Path.GetDirectoryName(destination));
                         pending.reply=reply;ReviewStore.Publish(destination,pending,true);
-                        if(CardId==id)Show(reply.lines,"Meta · Pinch a time");
+                        if(CardId==id)Show(reply.lines,"Meta · Saved");
                         Debug.Log("GhostLab notes saved card="+id+" model="+reply.model+" count="+reply.lines.Length);
                     }
                     catch(Exception e) when(e is IOException||e is JsonException||e is UnauthorizedAccessException||e is InvalidDataException)
-                    {if(CardId==id){Status="On device · Notes unavailable";CanRetry=true;}}
+                    {if(CardId==id){Status="On-device analysis";CanRetry=true;}}
                 } finally {running.Remove(id);}
             }
         }

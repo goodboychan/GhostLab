@@ -134,8 +134,14 @@ namespace GhostLab
         public bool StartsNewSpan(int index) => index == 0 || samples[index].breakBefore ||
             !Measured(samples[index-1]) || times[index]-times[index-1]>maximumGap;
         public bool Playing { get; private set; }
-        double? momentEnd;
-        public double DisplaySpeed=>momentEnd.HasValue?.25:Speed;
+        public enum MomentPhase { None, Selected, Replaying, Finished }
+        public const double LeadSeconds=.8, TailSeconds=1.2;
+        public MomentPhase Moment {get;private set;}
+        public double MomentTime {get;private set;}
+        public bool CrossedMoment {get;private set;}
+        public double MomentStart=>Math.Max(RangeStart,MomentTime-LeadSeconds);
+        public double MomentEnd=>Math.Min(RangeEnd,MomentTime+TailSeconds);
+        public double DisplaySpeed=>Moment==MomentPhase.Replaying?.25:Speed;
         public bool Suspended { get; private set; }
         public RecordedPose Current => EvaluateAt(Elapsed);
 
@@ -170,18 +176,28 @@ namespace GhostLab
         public bool Play()
         {
             if (Suspended || Duration == 0) return false;
-            momentEnd=null;
+            DismissMoment();
             if (Elapsed < RangeStart || Elapsed >= RangeEnd) Elapsed = RangeStart;
             Playing = true;
             return true;
         }
-        public bool PlayMoment(double anchor)
+        public bool SelectMoment(double anchor)
         {
             if(Suspended || !Point.Finite(anchor) || anchor<RangeStart || anchor>RangeEnd)return false;
-            Seek(Math.Max(RangeStart,anchor-.8));
-            momentEnd=Math.Min(RangeEnd,anchor+1.2);Playing=true;return true;
+            Seek(anchor);MomentTime=anchor;Moment=MomentPhase.Selected;return true;
         }
-        public void Pause() {Playing=false;momentEnd=null;}
+        public bool PlayMoment(double anchor)
+        {
+            if(!SelectMoment(anchor))return false;
+            Elapsed=MomentStart;CrossedMoment=Elapsed>=anchor;
+            Moment=MomentPhase.Replaying;Playing=true;return true;
+        }
+        public void DismissMoment()
+        {
+            if(Moment==MomentPhase.Replaying)Playing=false;
+            Moment=MomentPhase.None;CrossedMoment=false;
+        }
+        public void Pause() {Playing=false;DismissMoment();}
         public void Seek(double timeSeconds)
         {
             RequireFinite(timeSeconds);
@@ -189,7 +205,7 @@ namespace GhostLab
             Pause();
         }
         public void Restart() => Seek(RangeStart);
-        public void ToggleSpeed(){if(momentEnd.HasValue)Pause();Speed=Speed==1?.25:1;}
+        public void ToggleSpeed(){DismissMoment();Speed=Speed==1?.25:1;}
         public bool MarkStart()
         {
             if (Elapsed >= Duration) return false;
@@ -202,7 +218,7 @@ namespace GhostLab
             if (Elapsed<=RangeStart) return false;
             Pause(); RangeEnd=Elapsed; return true;
         }
-        public void ClearRange() { if(momentEnd.HasValue)Pause();RangeStart=0; RangeEnd=Duration; }
+        public void ClearRange() { DismissMoment();RangeStart=0; RangeEnd=Duration; }
         public void SetSuspended(bool suspended)
         {
             Suspended = suspended;
@@ -214,9 +230,15 @@ namespace GhostLab
             RequireFinite(deltaSeconds);
             if (deltaSeconds < 0) throw new ArgumentOutOfRangeException(nameof(deltaSeconds));
             if (!Playing || Suspended) return;
-            double end=momentEnd??RangeEnd;
+            bool replay=Moment==MomentPhase.Replaying;
+            double end=replay?MomentEnd:RangeEnd;
             Elapsed = Math.Min(end, Elapsed+deltaSeconds*DisplaySpeed);
-            if (Elapsed >= end) Pause();
+            if(replay && Elapsed>=MomentTime)CrossedMoment=true;
+            if(Elapsed>=end)
+            {
+                Playing=false;
+                if(replay)Moment=MomentPhase.Finished;
+            }
         }
 
         public RecordedPose EvaluateAt(double timeSeconds)

@@ -44,6 +44,7 @@ class ReferenceRun:
                 if 0<i<len(v)-1:
                     op=max if i==lo else min;a=op(v[:i+1]);b=op(v[i:]);n=min(abs(a-v[i]),abs(b-v[i]))
                     if n>=8:add('turn_low' if i==lo else 'turn_high',i,a,b,150+min(n,90))
+                    elif n>=2:add('trough' if i==lo else 'peak',i,a,b,132+n*.5)
             if delta>=3:
                 i=max(lo,hi);add('rise' if lo<hi else 'fall',i,v[min(lo,hi)],v[i],45+min(delta,85))
             elif elapsed>=.45 and delta<=1.5:add('hold',len(v)-1,v[lo],v[hi],(138 if j==5 else 22)+min(elapsed,7))

@@ -27,11 +27,11 @@ namespace GhostLab
         {
             this.view=view; this.robot=robot;
             root=new GameObject("FK tip trail").transform; root.SetParent(view.Table,false);
-            lineMaterial=view.MakeMaterial(new Color(.41f,.53f,.51f));
+            lineMaterial=view.MakeMaterial(new Color(.25f,.33f,.32f));
             selectedMaterial=view.MakeMaterial(new Color(.22f,.73f,.61f));
             selectedMaterial.renderQueue=lineMaterial.renderQueue+1;
-            cursor=view.Solid("Recorded tip cursor",PrimitiveType.Sphere,root,Vector3.zero,Vector3.one*.016f,
-                view.MakeMaterial(new Color(1,.70f,.25f)));
+            cursor=view.Solid("Recorded tip cursor",PrimitiveType.Sphere,root,Vector3.zero,Vector3.one*.014f,
+                view.MakeMaterial(new Color(.68f,.97f,.88f)));
             root.gameObject.SetActive(false);
         }
         public void Hide() => root.gameObject.SetActive(false);
@@ -41,8 +41,10 @@ namespace GhostLab
             root.gameObject.SetActive(true);
             root.localPosition=robot.Root.localPosition; root.localRotation=robot.Root.localRotation;
             if (source!=playback) Build(playback);
-            bool rangeChanged=drawnStart!=source.RangeStart || drawnEnd!=source.RangeEnd;
-            if (rangeChanged) DrawSelection();
+            bool focused=source.Moment!=RecordedPlayback.MomentPhase.None;
+            double start=focused?source.MomentStart:source.RangeStart, end=focused?source.MomentEnd:source.RangeEnd;
+            bool rangeChanged=drawnStart!=start || drawnEnd!=end || drawnSelection!=(focused||source.HasRange);
+            if (rangeChanged) DrawSelection(start,end,focused||source.HasRange);
             if (pose!=lastPose || rangeChanged)
             {
                 cursor.gameObject.SetActive(pose.MeasuredValid);
@@ -93,14 +95,15 @@ namespace GhostLab
             span.full.positionCount=points.Count; span.full.SetPositions(span.points);
             spans.Add(span);
         }
-        void DrawSelection()
+        bool drawnSelection;
+        void DrawSelection(double start,double end,bool selected)
         {
-            drawnStart=source.RangeStart; drawnEnd=source.RangeEnd;
+            drawnStart=start;drawnEnd=end;drawnSelection=selected;
             foreach (var span in spans)
             {
                 double lo=Math.Max(drawnStart,source.SampleTime(span.first));
                 double hi=Math.Min(drawnEnd,source.SampleTime(span.last));
-                bool show=source.HasRange && hi>lo;
+                bool show=selected && hi>lo;
                 span.selection.gameObject.SetActive(show);
                 if (!show) continue;
                 var vertices=new List<Vector3> {robot.TipFromJoints(source.EvaluateAt(lo).MeasuredRadians)};

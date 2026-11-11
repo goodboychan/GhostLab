@@ -43,6 +43,48 @@ namespace GhostLab.Tests
             Assert.That(p.RangeStart,Is.EqualTo(.1));Assert.That(p.RangeEnd,Is.EqualTo(1.1));
             p.PlayMoment(.5);p.SetSuspended(true);p.SetSuspended(false);Assert.That(p.Playing,Is.False);
         }
+        [TestCase(12.0,"turn_high")]
+        [TestCase(5.0,"peak")]
+        [TestCase(-12.0,"turn_low")]
+        [TestCase(-5.0,"trough")]
+        public void TwoSidedExcursionDeterminesTheVerb(double degrees,string expected)
+        {
+            var run=Fixture();run.durationSeconds=.4;
+            run.samples=new[]{Sample(0,0),Sample(.2,degrees*Math.PI/180),Sample(.4,0)};
+            var fact=Array.Find(MotionEvidence.Extract(new RecordedPlayback(run),0,.4),f=>f.joint=="base");
+            Assert.That(fact.kind,Is.EqualTo(expected));Assert.That(fact.time,Is.EqualTo(.2));
+            Assert.That(MotionEvidence.CardBody(fact,"Base rotation turned high."),Is.EqualTo(MotionEvidence.Description(fact)));
+            Assert.That(MotionEvidence.Description(fact).Contains("direction"),Is.EqualTo(expected.StartsWith("turn")));
+        }
+        [Test] public void LegacyMetaCardRetainsItsSourceAnchorsAndReadableValues()
+        {
+            string file=Path.Combine(Application.dataPath,"../docs/evidence/Quest2-0.6.0-saved-note.json");
+            var saved=JObject.Parse(File.ReadAllText(file));var facts=saved["facts"].ToObject<MotionFact[]>();
+            var lines=saved["reply"]["lines"].ToObject<MotionLine[]>();
+            Assert.That(MotionEvidence.CardBody(facts[0],lines[0].sentence),Is.EqualTo("Reverses direction at 40.5°."));
+            Assert.That(MotionEvidence.CardBody(facts[3],lines[1].sentence),Is.EqualTo("Reverses direction at −21.8°."));
+            Assert.That(facts[0].time,Is.EqualTo(6.7417));Assert.That(facts[3].time,Is.EqualTo(12.1417));
+            var run=JsonConvert.DeserializeObject<RecordedRun>(Resources.Load<TextAsset>("SO101/run").text);
+            var player=new RecordedPlayback(run);var current=MotionEvidence.Extract(player,3,12.6084);
+            Assert.That(MotionEvidence.SupportsStoredFacts(player,3,12.6084,facts,current));
+            facts[0].kind="trough";
+            Assert.That(MotionEvidence.SupportsStoredFacts(player,3,12.6084,facts,current),Is.False);
+        }
+        [Test] public void CrossesOnceOnSourceClockAndKeepsNaturalFinishSeparateFromInterruptions()
+        {
+            var run=JsonConvert.DeserializeObject<RecordedRun>(Resources.Load<TextAsset>("SO101/run").text);
+            var p=new RecordedPlayback(run);p.Seek(3);p.MarkStart();p.Seek(12.6084);p.MarkEnd();
+            const double t=6.7417;
+            Assert.That(p.SelectMoment(t));Assert.That(p.Moment,Is.EqualTo(RecordedPlayback.MomentPhase.Selected));
+            p.PlayMoment(t);p.Tick(3.1);Assert.That(p.CrossedMoment,Is.False);
+            Assert.That(p.Moment,Is.EqualTo(RecordedPlayback.MomentPhase.Replaying));
+            p.Tick(.11);Assert.That(p.CrossedMoment);p.Tick(12);
+            Assert.That(p.Moment,Is.EqualTo(RecordedPlayback.MomentPhase.Finished));Assert.That(p.Elapsed,Is.EqualTo(7.9417).Within(1e-8));
+            p.PlayMoment(t);Assert.That(p.CrossedMoment,Is.False);p.Pause();Assert.That(p.Moment,Is.EqualTo(RecordedPlayback.MomentPhase.None));
+            p.PlayMoment(p.RangeStart);Assert.That(p.CrossedMoment);p.Seek(t);Assert.That(p.Moment,Is.EqualTo(RecordedPlayback.MomentPhase.None));
+            p.PlayMoment(p.RangeEnd);p.Tick(20);Assert.That(p.CrossedMoment);Assert.That(p.Elapsed,Is.EqualTo(p.RangeEnd));
+            p.Play();Assert.That(p.Moment,Is.EqualTo(RecordedPlayback.MomentPhase.None));
+        }
         [Test] public void RealRecordingAndBundledJudgeSelectionExportTheEvidenceUsedByTheApp()
         {
             var project=Directory.GetParent(Application.dataPath).FullName;
@@ -54,7 +96,7 @@ namespace GhostLab.Tests
                 Assert.That(facts.Length,Is.GreaterThan(1));
                 Assert.That(Array.TrueForAll(facts,f=>f.time>=start&&f.time<=end&&player.EvaluateAt(f.time).MeasuredValid));
                 if(name=="share")Assert.That(Array.Exists(facts,f=>f.joint=="base"&& f.kind=="turn_low" && Math.Abs(f.time-6.42)<.08));
-                string path=Path.Combine(project,"Logs","0.6.0-"+name+"-facts.json");
+                string path=Path.Combine(project,"Logs",Application.version+"-"+name+"-facts.json");
                 File.WriteAllText(path,JsonConvert.SerializeObject(new {version=1,source=run.sourceType,facts}));
             }
             Verify(share,2.794788940414215,12.251633612289265,"share");

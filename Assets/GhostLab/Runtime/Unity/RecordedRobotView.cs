@@ -26,7 +26,7 @@ namespace GhostLab
         readonly List<TipStep> tipChain = new List<TipStep>();
         readonly List<Renderer> emphasized=new List<Renderer>();
         readonly MaterialPropertyBlock emphasis=new MaterialPropertyBlock();
-        float emphasisUntil;
+        bool strongEmphasis;
         struct TipStep { public Vector3 offset, axis; public Quaternion origin; public int angle; }
         static readonly string[] ArmNames = { "shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll" };
         static readonly string[] NoteJoints={"base","shoulder","elbow","wrist","roll","gripper"};
@@ -38,16 +38,20 @@ namespace GhostLab
             var axis=Array.Find(profile.joints,j=>j.name==(index==5?"gripper":ArmNames[index]));
             if(axis==null)return;
             var pivot=links[axis.child];
-            emphasis.SetColor("_BaseColor",new Color(1,.75f,.30f));
             foreach(Transform part in pivot)
             {
                 if(part.name!="Source visual" || !part.TryGetComponent<Renderer>(out var renderer))continue;
-                renderer.SetPropertyBlock(emphasis);emphasized.Add(renderer);
+                emphasized.Add(renderer);
             }
-            emphasisUntil=Time.unscaledTime+3;
+            strongEmphasis=true;SetEmphasisStrength(false);
         }
-        public void ExpireEmphasis()
-        {if(emphasized.Count>0 && Time.unscaledTime>=emphasisUntil)ClearEmphasis();}
+        public void SetEmphasisStrength(bool strong)
+        {
+            if(strongEmphasis==strong)return;
+            strongEmphasis=strong;
+            emphasis.SetColor("_BaseColor",strong?new Color(1,.85f,.25f):new Color(.90f,.64f,.31f));
+            foreach(var renderer in emphasized)renderer.SetPropertyBlock(emphasis);
+        }
         public void ClearEmphasis()
         {foreach(var r in emphasized)if(r)r.SetPropertyBlock(null);emphasized.Clear();}
 

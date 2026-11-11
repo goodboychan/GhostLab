@@ -1,8 +1,9 @@
-GhostLab | Hands-only evaluator instructions
+GhostLab guided demonstration
 
-Sit down facing the workbench and pinch Try motion notes.
-Pinch 4.21s to find the gripper reversal or 12.61s to find the wrist bend. The arm pauses at the original pose and the corresponding joint briefly turns gold.
-Choose Replay moment to see the motion on either side at quarter speed.
-Open Saved reviews, choose a tag and select Save range to keep your own review. Use Review tools to pick different start and end points.
+Pinch Try motion notes and choose either timestamp. Watch the highlighted joint on the original SO-101 recording. Replay moment slows the surrounding motion and pulses once at the event.
 
-The included Meta notes were generated from this recorded interval and work offline. Fresh ranges also have on-device notes. A paired GX10 generates new Meta notes when connected.
+Open Review tools. Scrub to a start and an end, then use Saved reviews to tag and save the range. Reopen that card after restarting the app.
+
+Meta · Example is bundled. On-device analysis works on a new range offline. Meta · Saved identifies a stored provider result. The company kit supports hands-only review on the headset.
+
+For an independent first-use study, give the tester only PARTICIPANT-EN.txt.

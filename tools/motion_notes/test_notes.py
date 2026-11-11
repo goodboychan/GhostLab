@@ -7,7 +7,7 @@ import threading
 import unittest
 from unittest.mock import patch
 from http.server import ThreadingHTTPServer
-from gateway import Unavailable,checked_lines,response_for
+from gateway import Unavailable,checked_lines,response_for,wordings
 from judge_service import Budget,JudgeHandler,ReferenceRun
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -25,11 +25,19 @@ class NotesTests(unittest.TestCase):
                     dict(self.query,end=61),dict(self.query,start=True)):
             with self.assertRaises(ValueError):self.ref.request(bad)
     def test_a_correct_timestamp_cannot_excuse_the_wrong_joint(self):
-        f=self.bundle['facts'];self.assertEqual(checked_lines(self.bundle['reply']['lines'],f),self.bundle['reply']['lines'])
+        f=self.bundle['facts'];supported=[{'eventId':x['id'],'sentence':wordings(x)[0]} for x in (f[1],f[0])]
+        self.assertEqual(checked_lines(supported,f),supported)
         wrist=next(x for x in f if x['joint']=='wrist')
         for text in ('Wrist roll reversed direction at -74.4 degrees.','Wrist bend reversed direction at 999 degrees.',
                      'Wrist bend avoided an object.','Wrist bend reversed at 4 seconds.','Wrist bend turned low at -74.4 degrees.'):
             with self.assertRaises(Unavailable):checked_lines([{'eventId':wrist['id'],'sentence':text}],f)
+    def test_predicate_and_exact_anchor_value_are_bound_to_the_same_event(self):
+        for kind in ('turn_low','peak','trough','rise','fall','hold','sample'):
+            fact=dict(self.bundle['facts'][0],kind=kind)
+            row={'eventId':fact['id'],'sentence':wordings(fact)[0]}
+            self.assertEqual(checked_lines([row],[fact]),[row])
+            for wrong in (row['sentence'].replace('-74.4','19'),wordings(dict(fact,kind='rise' if kind=='turn_low' else 'turn_low'))[0]):
+                with self.assertRaises(Unavailable):checked_lines([dict(row,sentence=wrong)],[fact])
     def test_simultaneous_identical_requests_spend_once_and_survive_restart(self):
         with tempfile.TemporaryDirectory() as tmp:
             db=Path(tmp)/'db';calls=[];actual=self.ref.request(self.query)

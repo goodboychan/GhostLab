@@ -22,13 +22,14 @@ namespace GhostLab
         readonly Dictionary<float,Mesh> plates=new Dictionary<float,Mesh>();
         MeshFilter cardIcon;
         internal ReviewNotes Notes {get; set;}
-        internal double? FocusMoment {get;set;}
+        internal MotionFact Focus {get;set;}
+        internal double? FocusMoment=>Focus?.time;
         public bool ShelfVisible => recordedMode && shelf && !adjusting;
         ArmView arm, ghost;
         Transform payload, obstacle, issueMarker, rail;
         Transform tableSurface, frontEdge, statusStrip, reviewHeader;
         LineRenderer pathLine;
-        TextMeshPro title, status, hint, saveText, heightText, scope;
+        TextMeshPro title, status, hint, saveText, heightText, scope, trailLegend;
         Renderer handleRenderer;
         bool adjusting, reviewTools, jointDetails, shelf;
         string pressed;
@@ -100,6 +101,8 @@ namespace GhostLab
             reviewHeader=Solid("Clip information panel",PrimitiveType.Cube,Table,new Vector3(-.188f,.432f,.177f),
                 new Vector3(.332f,.115f,.012f),dark);
             reviewHeader.gameObject.SetActive(false);
+            trailLegend=Text("Review path legend",Table,new Vector3(-.188f,.349f,.156f),.313f,.045f,13,TextAlignmentOptions.Center);
+            trailLegend.gameObject.SetActive(false);
             saveText = Text("Save status", Table, new Vector3(.24f,.18f,-.218f), .16f,.027f, 14, TextAlignmentOptions.Center);
             scope = Text("Scope", Table, new Vector3(-.09f,.18f,-.218f), .46f,.027f, 13, TextAlignmentOptions.Center);
             scope.text = "DemoArm  /  Virtual model  /  Local drafts";
@@ -130,7 +133,7 @@ namespace GhostLab
             {
                 var note=AddButton("Review moment "+i,"",new Vector3(.204f,.255f-i*.073f,-.085f),false,true,width:.302f);
                 note.Label.alignment=TextAlignmentOptions.Left;note.Label.enableAutoSizing=true;
-                note.Label.fontSizeMin=13;note.Label.fontSizeMax=17;note.Label.margin=new Vector4(.45f,0,.35f,0);
+                note.Label.fontSizeMin=12;note.Label.fontSizeMax=17;note.Label.margin=new Vector4(.45f,0,.35f,0);
             }
             AddButton("Review retry","Retry Meta",new Vector3(.268f,.326f,.170f),false,true,width:.159f);
             var card=AddButton("Review card","No saved review",new Vector3(-.09f,.045f,-.13f),false,true,width:.345f);
@@ -300,7 +303,8 @@ namespace GhostLab
         public void ToggleJointDetails() { jointDetails=!jointDetails; if(recordedMode) PlaceReviewPanel(); }
         void PlaceReviewPanel()
         {
-            float height=jointDetails?.217f:.115f;
+            float height=jointDetails?.263f:.161f;
+            trailLegend.transform.localPosition=new Vector3(-.188f,jointDetails?.252f:.351f,.156f);
             reviewHeader.localScale=new Vector3(.332f,height,.012f);
             reviewHeader.localPosition=new Vector3(-.188f,.492f-height*.5f,.177f);
         }
@@ -308,9 +312,12 @@ namespace GhostLab
         {
             recordedMode = value; liveMode = false; reviewTools=false; jointDetails=false; shelf=false; ToggleAdjust(false);
             reviewHeader.gameObject.SetActive(value);
+            trailLegend.gameObject.SetActive(value);
             if(value) PlaceReviewPanel();
             PlaceHeader(title,value,.49f,.467f,.72f,.065f,36,21);
             PlaceHeader(status,value,.44f,.434f,.70f,.06f,29,18);
+            status.enableAutoSizing=value;status.fontSizeMin=13;status.fontSizeMax=18;
+            status.textWrappingMode=value?TextWrappingModes.NoWrap:TextWrappingModes.Normal;
             PlaceHeader(hint,value,.39f,.396f,.74f,.055f,19,15);
             statusStrip.gameObject.SetActive(!value); scope.gameObject.SetActive(!value);saveText.gameObject.SetActive(!value);
             statusStrip.localPosition=new Vector3(0,value?.162f:.18f,value?-.13f:-.205f);
@@ -387,11 +394,11 @@ namespace GhostLab
         }
         public double SeekFraction(Vector3 world) =>
             Mathf.InverseLerp(SeekStartX,SeekEndX,Table.InverseTransformPoint(world).x);
-        public void SetRecordedFootprints(bool paired,bool demo=false)
+        public void SetRecordedFootprints(bool paired,bool demo=false,bool hideTarget=false)
         {
             var basePosition=RecordedRobotView.DemoBase;
             bench.SetVector("_Feet",demo?new Vector4(basePosition.x,basePosition.z,2,2):
-                paired?new Vector4(-.22f,.12f,.07f,.12f):new Vector4(-.08f,.09f,2,2));
+                paired?new Vector4(-.22f,.12f,hideTarget?2:.07f,hideTarget?2:.12f):new Vector4(-.08f,.09f,2,2));
             bench.SetVector("_Foot",new Vector4(.07f,.004f,0,0));
         }
         public void ShowCardPose(Vector3[] points)
@@ -426,6 +433,18 @@ namespace GhostLab
             else if(!playback.HasRange) instruction="Pinch the timeline to scrub";
             if(shelf && card!=null && Notes?.CardId==card.id)
                 instruction=(guide?.StartsWith("Review saved",StringComparison.Ordinal)==true?"Review saved   ·   ":"")+Notes.Status;
+            bool focused=Focus!=null && playback.Moment!=RecordedPlayback.MomentPhase.None;
+            trailLegend.text=demo?"Blue stroke · Simulated model tip":focused?
+                "<color=#91D8C6>Teal · Model tip near event</color>":
+                "<color=#91D8C6>Tip path · Model estimate</color>"+(playback.HasTargetChannel?"\n<color=#DBB891>Amber arm · Logged target (unverified)</color>":"");
+            if(focused)
+            {
+                string name=MotionEvidence.EventLabel(Focus);
+                bool ended=playback.Moment==RecordedPlayback.MomentPhase.Finished;
+                status.text=ended?"Replay finished · "+name:$"{name} · {Focus.time:0.00}s";
+                if(!jointDetails)instruction=ended?$"Event {Focus.time:0.00}s · Stopped at {playback.Elapsed:0.00}s":
+                    playback.Playing?$"Slow replay · {playback.Elapsed:0.00}s · 0.25x":"Pinch Replay moment to watch";
+            }
             if (jointDetails && !string.IsNullOrEmpty(playback.PartialReason)) instruction+="  ·  "+playback.PartialReason;
             hint.text=adjusting?"Pinch a button to adjust your workbench":pose.IsGap&&!shelf?
                 (pose.MeasuredValid?"Logged target missing":"Missing measured pose"):instruction;
