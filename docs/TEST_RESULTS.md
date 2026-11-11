@@ -1,4 +1,20 @@
-# Verification for GhostLab 0.6.1
+# Verification for GhostLab 0.6.2
+
+| Check | Result |
+| --- | --- |
+| Unity | 85 EditMode and 26 PlayMode tests passed, with zero failures |
+| Gateway | All five existing gateway tests passed |
+| Quest 2 update | Version code 19 installed with the same APK signer as 0.6.1. Installed bytes matched the company kit. All nine previous review, note and pinned-clip files matched their pre-update hashes. |
+| Front control in Unity | The hand-input scene test exercised Play range, Replay moment, Pause and Save this moment. A pinch held across natural completion did not save. A fresh release saved the replay window. |
+| Saved moment in Unity | The named card preserved the event, replay bounds, quarter speed, tag, parent evidence and note provenance. It reopened offline after a scene restart. Repeated saves returned one card. A short recorded clip survived rotation of both capture slots. |
+| Live observation | A loopback PlayMode fixture delivered an earlier response before the current one. The monitor continued accepting the current polls and retained a recording. |
+| Invalid pairing file | An isolated invalid configuration kept on-device analysis, timestamp selection and retry available. |
+| Editor mouse | The editor preview dispatched press/release rays to the time row and the front button on their own planes using the right-hand slot. |
+| Other review items | Tracked for a later release, including store signing, the submission manifest and the external service. |
+
+[Build record](evidence/build-info-0.6.2.json) · [EditMode results](evidence/EditTests-0.6.2.xml) · [PlayMode results](evidence/PlayTests-0.6.2.xml) · [Saved moment layout](evidence/Editor-saved-moment-0.6.2.png) · [Follow-up list](REVIEW_FOLLOW_UPS.md)
+
+## Previous release 0.6.1
 
 | Check | Current result |
 | --- | --- |

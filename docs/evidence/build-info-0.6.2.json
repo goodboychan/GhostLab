@@ -1,0 +1,39 @@
+{
+  "version": "0.6.2",
+  "versionCode": 19,
+  "unity": "6000.3.28f1",
+  "package": "com.ghostlab.workbench",
+  "gitCommit": "74dbf689fc6a7698ae232dd97e29139453bbfa7f",
+  "gitNote": "Exact Unity inputs for the installed APK. The release tag also includes documentation and native evidence.",
+  "apkSha256": "9f76c6a92e58f50fbf23238f0a099415ef52755e399e2f0c3867adb37f050fce",
+  "apkBytes": 55170789,
+  "platform": "Android ARM64 IL2CPP",
+  "graphics": "Vulkan",
+  "msaa": 4,
+  "sourceInputsSha256": "f20ca3ab8d6dff3676ddd33f4b77ae6576b2283d6395e30310f95227286ffc5e",
+  "sourceInputFiles": 334,
+  "sourceHashMethod": "SHA-256 of sorted UTF-8 newline-joined <sha256>  <relative path> entries, with no final newline",
+  "signing": "Same Android debug signer as 0.6.1, APK signature verified",
+  "installedDevice": "Quest 2",
+  "installedApkSha256": "9f76c6a92e58f50fbf23238f0a099415ef52755e399e2f0c3867adb37f050fce",
+  "upgrade": {
+    "earlierFilesUnchanged": 9,
+    "earlierReviewCards": 5
+  },
+  "companyKit": {
+    "name": "GhostLab-Quest3-FirstUse-0.6.2.zip",
+    "sha256": "926530848cd82145dd8337837f5d3a5775201b8a05ddc51b7b94cb2bbafb6334"
+  },
+  "gatewayTests": 5,
+  "publicEndpoint": "",
+  "EditMode": {
+    "passed": 85,
+    "failed": 0,
+    "endUtc": "2026-11-11 16:38:41Z"
+  },
+  "PlayMode": {
+    "passed": 26,
+    "failed": 0,
+    "endUtc": "2026-11-11 16:39:32Z"
+  }
+}

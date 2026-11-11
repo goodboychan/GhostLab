@@ -1,60 +1,39 @@
 {
-  "version": "0.6.1",
-  "versionCode": 18,
-  "package": "com.ghostlab.workbench",
+  "version": "0.6.2",
+  "versionCode": 19,
   "unity": "6000.3.28f1",
-  "gitCommit": "f86da3769ffd4613c783140b389a504db6701de9",
-  "gitNote": "Commit containing the exact Unity inputs used by this APK. Release evidence is committed separately.",
+  "package": "com.ghostlab.workbench",
+  "gitCommit": "74dbf689fc6a7698ae232dd97e29139453bbfa7f",
+  "gitNote": "Exact Unity inputs for the installed APK. The release tag also includes documentation and native evidence.",
+  "apkSha256": "9f76c6a92e58f50fbf23238f0a099415ef52755e399e2f0c3867adb37f050fce",
+  "apkBytes": 55170789,
   "platform": "Android ARM64 IL2CPP",
   "graphics": "Vulkan",
   "msaa": 4,
-  "apkBytes": 55163293,
-  "apkSha256": "85b9a9e1cb4d3be52352c9ba783535e18ea659b77afd3206105d278e7dfc9a94",
+  "sourceInputsSha256": "f20ca3ab8d6dff3676ddd33f4b77ae6576b2283d6395e30310f95227286ffc5e",
   "sourceInputFiles": 334,
-  "sourceInputsSha256": "294c367043a0d238f5aaa8520b891225329d60a22a95176b9ec1145f43a939c2",
   "sourceHashMethod": "SHA-256 of sorted UTF-8 newline-joined <sha256>  <relative path> entries, with no final newline",
-  "signing": "Android debug certificate for USB sideloading",
+  "signing": "Same Android debug signer as 0.6.1, APK signature verified",
   "installedDevice": "Quest 2",
-  "installedApkSha256": "85b9a9e1cb4d3be52352c9ba783535e18ea659b77afd3206105d278e7dfc9a94",
-  "existingPinnedClipSha256BeforeAndAfter": "c647bc1ceec804ce6b0acab6cbdab068b3b4ad4e00737f978b3aeaf72cf0c9bc",
-  "EditMode": {
-    "passed": 84,
-    "failed": 0,
-    "endUtc": "2026-11-11 15:58:14Z"
+  "installedApkSha256": "9f76c6a92e58f50fbf23238f0a099415ef52755e399e2f0c3867adb37f050fce",
+  "upgrade": {
+    "earlierFilesUnchanged": 9,
+    "earlierReviewCards": 5
   },
-  "PlayMode": {
-    "passed": 22,
-    "failed": 0,
-    "endUtc": "2026-11-11 15:52:11Z"
+  "companyKit": {
+    "name": "GhostLab-Quest3-FirstUse-0.6.2.zip",
+    "sha256": "926530848cd82145dd8337837f5d3a5775201b8a05ddc51b7b94cb2bbafb6334"
   },
   "gatewayTests": 5,
-  "pairedMetaResponse": {
-    "version": 1,
-    "model": "muse-ember-1.0",
-    "lines": [
-      {
-        "eventId": "e1",
-        "sentence": "Gripper reverses direction at 59.6 percent open."
-      },
-      {
-        "eventId": "e0",
-        "sentence": "Wrist bend reverses direction at -74.4 degrees."
-      }
-    ]
-  },
-  "isolatedJudgeImage": {
-    "health": 200,
-    "rangeStatus": 200,
-    "reference": "rollout_main012_1008_004335",
-    "model": "muse-ember-1.0",
-    "notes": 2,
-    "network": "none",
-    "localImage": "sha256:b11b0e77ec5b54eca0cdf3f08edd4ca87e0041cd5db2389e3d9a5c9b60d625ff"
-  },
   "publicEndpoint": "",
-  "externalQuest3": "Deferred to the company kit",
-  "competitionInstallation": "Pending",
-  "deviceEvidence": "Quest2-0.6.1-review.json",
-  "performance": "Quest2-0.6.1-five-minutes.json",
-  "film": "Quest2-0.6.1-film.json"
+  "EditMode": {
+    "passed": 85,
+    "failed": 0,
+    "endUtc": "2026-11-11 16:38:41Z"
+  },
+  "PlayMode": {
+    "passed": 26,
+    "failed": 0,
+    "endUtc": "2026-11-11 16:39:32Z"
+  }
 }

@@ -13,6 +13,12 @@ Each row has a source timestamp and joint on the first line. The second line des
 
 Move the white dot between your thumb and index finger onto a time row. The dot turns mint and the row lights up. Touch your thumb and index finger together, hold briefly, then open them over the same row to jump. If you arrived with your fingers already closed, open them over the row and pinch again. Moving off the row before opening cancels a button press. On the white timeline marker, keep your fingers together to drag and open them to leave the marker there. The illustration and English cue above the times follow the current gesture.
 
+## Save the moment you just watched
+
+Choose a time on a card, then pinch the front green **Replay moment** button. It shows **Pause** during playback. Only a completed replay reveals **Save this moment**. A new pinch publishes the review and opens its card on the shelf. **Play range** on the upper panel still plays the selected interval.
+
+A moment card stores the source run, clipped replay bounds, event time, tag, quarter speed, original evidence interval, selected English line and its provenance. A base reversal at 12.1417 s inside a 4.2084–17 s parent review saves 11.3417–13.3417 s and reopens paused at 12.1417 s. Near a range boundary the saved replay can be shorter. Repeated saves of the same note and tag reopen the same card. Saving uses the already displayed note, including offline or while a parent Meta request completes. Standard range reviews retain their saved cursor and speed.
+
 ## Evidence and replay
 
 GhostLab examines each continuous span of valid joint samples in the selected interval. A reversal requires at least 8° of angular excursion, or 8 percentage points of gripper travel, on **both** sides of the event. A smaller interior extremum with at least 2 on both sides can be described as a peak or local minimum. Endpoint increases, decreases, stable readings and individual poses have their own wording. Interpolation stops across gaps. Times are seconds from the original clip.
