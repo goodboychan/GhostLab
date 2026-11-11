@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="8" result="Passed" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-07 12:38:03Z" end-time="2026-11-07 12:38:14Z" duration="10.6362636">
+  <test-suite type="TestSuite" id="1018" name="GhostLab" fullname="GhostLab" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-11-07 12:38:03Z" end-time="2026-11-07 12:38:14Z" duration="10.636264" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1012" name="GhostLab.PlayTests.dll" fullname="C:/Users/kcsgo/Documents/Codex/2026-11-06/wl-3/outputs/GhostLab/Library/ScriptAssemblies/GhostLab.PlayTests.dll" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-11-07 12:38:04Z" end-time="2026-11-07 12:38:14Z" duration="10.628326" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="15088" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1013" name="GhostLab" fullname="GhostLab" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-11-07 12:38:04Z" end-time="2026-11-07 12:38:14Z" duration="10.627846" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1014" name="Tests" fullname="GhostLab.Tests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-11-07 12:38:04Z" end-time="2026-11-07 12:38:14Z" duration="10.627464" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="LiveWorkbenchTests" fullname="GhostLab.Tests.LiveWorkbenchTests" classname="GhostLab.Tests.LiveWorkbenchTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-07 12:38:04Z" end-time="2026-11-07 12:38:05Z" duration="1.709798" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1002" name="LiveViewFreezesOnLossAndRequiresReconnectAfterSuspend" fullname="GhostLab.Tests.LiveWorkbenchTests.LiveViewFreezesOnLossAndRequiresReconnectAfterSuspend" methodname="LiveViewFreezesOnLossAndRequiresReconnectAfterSuspend" classname="GhostLab.Tests.LiveWorkbenchTests" runstate="Runnable" seed="128489182" result="Passed" start-time="2026-11-07 12:38:04Z" end-time="2026-11-07 12:38:05Z" duration="1.698418" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[GhostLab recorded run loaded: rollout_main012_1008_004335 duration=59.9751; nominal model mapping unverified
+GhostLab table placed from head (0.00, 1.20, 0.00), front (0.00, 0.00, 1.00), table (0.00, 0.77, 0.50)
+GhostLab ready in 0.61s. 
+GhostLab table placed from head (0.00, 1.20, 0.00), front (0.00, 0.00, 1.00), table (0.00, 0.77, 0.50)
+GhostLab validation Blocked revision 0 evaluations 816
+GhostLab Android-compatible storage probe PASS: File.Replace + previous valid backup
+GhostLab action Live monitor
+GhostLab live Waiting session= seq=0 accepted=0 skipped=0 grip=0.0
+GhostLab live Live session=d498fd2e17004906b28b525d4103079d seq=1 accepted=1 skipped=0 grip=44.0
+GhostLab selected Recenter by hand 1
+GhostLab action Recenter
+GhostLab table placed from head (0.00, 1.20, 0.00), front (0.00, 0.00, 1.00), table (0.00, 0.77, 0.50)
+GhostLab live Stale session=d498fd2e17004906b28b525d4103079d seq=3 accepted=3 skipped=0 grip=44.0
+GhostLab live Disconnected session=d498fd2e17004906b28b525d4103079d seq=3 accepted=3 skipped=0 grip=44.0
+GhostLab action Live reconnect
+GhostLab live Waiting session= seq=0 accepted=0 skipped=0 grip=44.0
+GhostLab live Live session=d498fd2e17004906b28b525d4103079d seq=4 accepted=1 skipped=0 grip=44.0
+GhostLab action Live recorded
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1003" name="RecordedWorkbenchTests" fullname="GhostLab.Tests.RecordedWorkbenchTests" classname="GhostLab.Tests.RecordedWorkbenchTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-07 12:38:05Z" end-time="2026-11-07 12:38:08Z" duration="2.775975" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1004" name="BundledRunHandControlsSeekAndRenderedModel" fullname="GhostLab.Tests.RecordedWorkbenchTests.BundledRunHandControlsSeekAndRenderedModel" methodname="BundledRunHandControlsSeekAndRenderedModel" classname="GhostLab.Tests.RecordedWorkbenchTests" runstate="Runnable" seed="2065521626" result="Passed" start-time="2026-11-07 12:38:05Z" end-time="2026-11-07 12:38:06Z" duration="0.832824" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[GhostLab recorded run loaded: rollout_main012_1008_004335 duration=59.9751; nominal model mapping unverified
+GhostLab table placed from head (0.00, 1.20, 0.00), front (0.00, 0.00, 1.00), table (0.00, 0.77, 0.50)
+GhostLab ready in 0.45s. 
+GhostLab validation Blocked revision 0 evaluations 816
+GhostLab action Edit path
+GhostLab selected Recorded run by hand 0
+GhostLab action Recorded run
+GhostLab Android-compatible storage probe PASS: File.Replace + previous valid backup
+GhostLab selected Record play by hand 0
+GhostLab action Record play
+GhostLab selected Recenter by hand 0
+GhostLab action Recenter
+GhostLab table placed from head (0.00, 1.20, 0.00), front (0.00, 0.00, 1.00), table (0.00, 0.77, 0.50)
+GhostLab selected Record play by hand 0
+GhostLab action Record play
+GhostLab selected Record restart by hand 0
+GhostLab action Record restart
+GhostLab selected Seek by hand 1
+GhostLab selected Record back by hand 1
+GhostLab action Record back
+GhostLab selected Record forward by hand 1
+GhostLab action Record forward
+]]></output>
+            </test-case>
+            <test-case id="1005" name="RecordedLifecycleAndColdRestoreRemainPausedWithDurableCursor" fullname="GhostLab.Tests.RecordedWorkbenchTests.RecordedLifecycleAndColdRestoreRemainPausedWithDurableCursor" methodname="RecordedLifecycleAndColdRestoreRemainPausedWithDurableCursor" classname="GhostLab.Tests.RecordedWorkbenchTests" runstate="Runnable" seed="279608704" result="Passed" start-time="2026-11-07 12:38:06Z" end-time="2026-11-07 12:38:07Z" duration="0.964452" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[GhostLab recorded run loaded: rollout_main012_1008_004335 duration=59.9751; nominal model mapping unverified
+GhostLab table placed from head (0.00, 1.20, 0.00), front (0.00, 0.00, 1.00), table (0.00, 0.77, 0.50)
+GhostLab ready in 0.46s. 
+GhostLab validation Blocked revision 0 evaluations 816
+GhostLab action Recorded run
+GhostLab action Record play
+GhostLab Android-compatible storage probe PASS: File.Replace + previous valid backup
+GhostLab recorded run loaded: rollout_main012_1008_004335 duration=59.9751; nominal model mapping unverified
+GhostLab table placed from head (0.00, 1.20, 0.00), front (0.00, 0.00, 1.00), table (0.00, 0.77, 0.50)
+GhostLab ready in 0.45s. 
+GhostLab Android-compatible storage probe PASS: File.Replace + previous valid backup (cached previous probe)
+]]></output>
+            </test-case>
+            <test-case id="1006" name="SimulationDraftAndRecordedCursorSurviveSwitchesAndSimulationColdStart" fullname="GhostLab.Tests.RecordedWorkbenchTests.SimulationDraftAndRecordedCursorSurviveSwitchesAndSimulationColdStart" methodname="SimulationDraftAndRecordedCursorSurviveSwitchesAndSimulationColdStart" classname="GhostLab.Tests.RecordedWorkbenchTests" runstate="Runnable" seed="268877757" result="Passed" start-time="2026-11-07 12:38:07Z" end-time="2026-11-07 12:38:08Z" duration="0.977388" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[GhostLab recorded run loaded: rollout_main012_1008_004335 duration=59.9751; nominal model mapping unverified
+GhostLab table placed from head (0.00, 1.20, 0.00), front (0.00, 0.00, 1.00), table (0.00, 0.77, 0.50)
+GhostLab ready in 0.44s. 
+GhostLab validation Blocked revision 0 evaluations 816
+GhostLab action Edit path
+GhostLab Android-compatible storage probe PASS: File.Replace + previous valid backup
+GhostLab validation Pass revision 1 evaluations 1233
+GhostLab action Recorded run
+GhostLab action Record forward
+GhostLab action Simulation
+GhostLab recorded run loaded: rollout_main012_1008_004335 duration=59.9751; nominal model mapping unverified
+GhostLab table placed from head (0.00, 1.20, 0.00), front (0.00, 0.00, 1.00), table (0.00, 0.77, 0.50)
+GhostLab ready in 0.45s. 
+GhostLab Android-compatible storage probe PASS: File.Replace + previous valid backup (cached previous probe)
+GhostLab validation Pass revision 1 evaluations 1233
+GhostLab action Recorded run
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1007" name="WorkbenchTests" fullname="GhostLab.Tests.WorkbenchTests" classname="GhostLab.Tests.WorkbenchTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-07 12:38:08Z" end-time="2026-11-07 12:38:14Z" duration="6.140358" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1009" name="ActualSceneCancellationKeepsUncommittedDraft" fullname="GhostLab.Tests.WorkbenchTests.ActualSceneCancellationKeepsUncommittedDraft" methodname="ActualSceneCancellationKeepsUncommittedDraft" classname="GhostLab.Tests.WorkbenchTests" runstate="Runnable" seed="390805625" result="Passed" start-time="2026-11-07 12:38:08Z" end-time="2026-11-07 12:38:08Z" duration="0.471848" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[GhostLab recorded run loaded: rollout_main012_1008_004335 duration=59.9751; nominal model mapping unverified
+GhostLab table placed from head (0.00, 1.20, 0.00), front (0.00, 0.00, 1.00), table (0.00, 0.77, 0.50)
+GhostLab ready in 0.45s. 
+GhostLab validation Blocked revision 0 evaluations 816
+GhostLab action Edit path
+GhostLab selected Height by hand 1
+]]></output>
+            </test-case>
+            <test-case id="1011" name="FrontMenuRecenterSnapsToHeadYawAndKeepsTheDraft" fullname="GhostLab.Tests.WorkbenchTests.FrontMenuRecenterSnapsToHeadYawAndKeepsTheDraft" methodname="FrontMenuRecenterSnapsToHeadYawAndKeepsTheDraft" classname="GhostLab.Tests.WorkbenchTests" runstate="Runnable" seed="1484067909" result="Passed" start-time="2026-11-07 12:38:08Z" end-time="2026-11-07 12:38:09Z" duration="0.477691" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[GhostLab Android-compatible storage probe PASS: File.Replace + previous valid backup
+GhostLab recorded run loaded: rollout_main012_1008_004335 duration=59.9751; nominal model mapping unverified
+GhostLab table placed from head (0.00, 1.20, 0.00), front (0.00, 0.00, 1.00), table (0.00, 0.77, 0.50)
+GhostLab ready in 0.44s. 
+GhostLab validation Blocked revision 0 evaluations 816
+GhostLab selected Recenter by hand 0
+GhostLab action Recenter
+GhostLab table placed from head (0.00, 1.20, 0.00), front (0.94, 0.00, 0.34), table (0.51, 0.80, 0.18)
+GhostLab selected Recenter by hand 0
+GhostLab action Recenter
+GhostLab table placed from head (0.00, 1.20, 0.00), front (0.94, 0.00, 0.34), table (0.51, 0.80, 0.18)
+]]></output>
+            </test-case>
+            <test-case id="1008" name="SceneHandAdapterBoundaryAndReplayLifecycle" fullname="GhostLab.Tests.WorkbenchTests.SceneHandAdapterBoundaryAndReplayLifecycle" methodname="SceneHandAdapterBoundaryAndReplayLifecycle" classname="GhostLab.Tests.WorkbenchTests" runstate="Runnable" seed="782232050" result="Passed" start-time="2026-11-07 12:38:09Z" end-time="2026-11-07 12:38:10Z" duration="0.568132" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[GhostLab Android-compatible storage probe PASS: File.Replace + previous valid backup
+GhostLab recorded run loaded: rollout_main012_1008_004335 duration=59.9751; nominal model mapping unverified
+GhostLab table placed from head (0.00, 1.20, 0.00), front (0.00, 0.00, 1.00), table (0.00, 0.77, 0.50)
+GhostLab ready in 0.45s. 
+GhostLab validation Blocked revision 0 evaluations 816
+GhostLab action Edit path
+GhostLab selected Height by hand 0
+GhostLab height committed 0.2400 by hand 0
+GhostLab Android-compatible storage probe PASS: File.Replace + previous valid backup
+GhostLab validation Pass revision 1 evaluations 1233
+GhostLab action Preview
+GhostLab action Preview
+GhostLab action Edit path
+GhostLab action Table up
+GhostLab table placed from head (0.00, 1.20, 0.00), front (0.00, 0.00, 1.00), table (0.00, 0.80, 0.50)
+GhostLab action Recenter
+GhostLab table placed from head (0.00, 1.20, 0.00), front (0.00, 0.00, 1.00), table (0.00, 0.80, 0.50)
+]]></output>
+            </test-case>
+            <test-case id="1010" name="WorkbenchReturnsToCurrentSeatAndHasAnOffscreenRecoveryControl" fullname="GhostLab.Tests.WorkbenchTests.WorkbenchReturnsToCurrentSeatAndHasAnOffscreenRecoveryControl" methodname="WorkbenchReturnsToCurrentSeatAndHasAnOffscreenRecoveryControl" classname="GhostLab.Tests.WorkbenchTests" runstate="Runnable" seed="1460823600" result="Passed" start-time="2026-11-07 12:38:10Z" end-time="2026-11-07 12:38:14Z" duration="4.621291" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[GhostLab recorded run loaded: rollout_main012_1008_004335 duration=59.9751; nominal model mapping unverified
+GhostLab table placed from head (0.00, 1.20, 0.00), front (0.00, 0.00, 1.00), table (0.00, 0.77, 0.50)
+GhostLab ready in 0.45s. 
+GhostLab validation Blocked revision 0 evaluations 816
+GhostLab action Edit path
+GhostLab Android-compatible storage probe PASS: File.Replace + previous valid backup
+GhostLab table placed from head (0.00, 1.20, 0.00), front (0.00, 0.00, 1.00), table (0.00, 0.77, 0.50)
+GhostLab Find table available
+GhostLab selected Find table by hand 0
+GhostLab action Find table
+GhostLab table placed from head (0.00, 1.20, 0.00), front (0.00, 0.00, 1.00), table (0.00, 0.77, 0.50)
+GhostLab Find table available
+GhostLab table placed from head (0.00, 1.20, 0.00), front (0.00, 0.00, 1.00), table (0.00, 0.77, 0.50)
+Saving results to: C:/Users/kcsgo/AppData/LocalLow/GhostLab/GhostLab\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

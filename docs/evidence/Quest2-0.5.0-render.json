@@ -1,0 +1,397 @@
+{
+  "version": "0.5.0",
+  "code": 14,
+  "installedSha256": "d5b180b09384da538ce6eafad6a73c22934f812329e7c080f543d9f8550f6577",
+  "releaseSamples": 4,
+  "launch": "Starting: Intent { cmp=com.ghostlab.workbench/com.unity3d.player.UnityPlayerGameActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: com.ghostlab.workbench/com.unity3d.player.UnityPlayerGameActivity\r\nTotalTime: 309\r\nWaitTime: 370\r\nComplete",
+  "pipeline": "URP Forward / Vulkan / render scale 1 / one directional key; analytic contact on the stand and deck",
+  "comparison": {
+    "baseline4": {
+      "pass": "baseline4",
+      "pid": "27570",
+      "startEpoch": 1794323687.695,
+      "seconds": 30,
+      "count": 30,
+      "meanFps": 72,
+      "gpuMedianMs": 4.765000000000001,
+      "gpuP95Ms": 5.45,
+      "staleFrames": 1,
+      "actions": [
+        [
+          1794323605.096,
+          "GhostLab action Recenter"
+        ],
+        [
+          1794323618.74,
+          "GhostLab action Live recorded"
+        ],
+        [
+          1794323629.975,
+          "GhostLab action Review library"
+        ],
+        [
+          1794323633.831,
+          "GhostLab action Review card"
+        ],
+        [
+          1794323633.839,
+          "GhostLab review opened eedd6dc78e0d4f838604ebec926c4275 source=clip-48b800f2c0514afa8186cdbf9b0576f5 start=2.79 end=12.25 cursor=7.58 speed=0.25"
+        ],
+        [
+          1794323637.716,
+          "GhostLab action Record play"
+        ],
+        [
+          1794323652.166,
+          "GhostLab action Record details"
+        ],
+        [
+          1794323685.816,
+          "GhostLab action Record restart"
+        ],
+        [
+          1794323687.695,
+          "GhostLab action Record play"
+        ],
+        [
+          1794323702.035,
+          "GhostLab replay seek 12.94s id=clip-48b800f2c0514afa8186cdbf9b0576f5"
+        ]
+      ],
+      "extraActionsDuringWindow": [
+        "GhostLab replay seek 12.94s id=clip-48b800f2c0514afa8186cdbf9b0576f5"
+      ],
+      "installedApkSha256": "13ae53731111145dee2de3d117ce971de0c2691f14938eccca6048d722c68e2f",
+      "samples": 4
+    },
+    "aa2": {
+      "pass": "aa2",
+      "pid": "30412",
+      "startEpoch": 1794324886.923,
+      "seconds": 30,
+      "count": 30,
+      "meanFps": 72,
+      "gpuMedianMs": 4.005,
+      "gpuP95Ms": 4.32,
+      "staleFrames": 0,
+      "actions": [
+        [
+          1794324851.156,
+          "GhostLab XR renderer Vulkan qualityMsaa=2 eyeTargetMsaa=2"
+        ],
+        [
+          1794324860.094,
+          "GhostLab action Review library"
+        ],
+        [
+          1794324862.6,
+          "GhostLab action Review save"
+        ],
+        [
+          1794324872.778,
+          "GhostLab action Review card"
+        ],
+        [
+          1794324872.778,
+          "GhostLab review opened 31c7bd290548440b8e6a7eaee6343d27 source=clip-48b800f2c0514afa8186cdbf9b0576f5 start=2.79 end=12.25 cursor=12.94 speed=0.25"
+        ],
+        [
+          1794324885.586,
+          "GhostLab action Record restart"
+        ],
+        [
+          1794324886.923,
+          "GhostLab action Record play"
+        ]
+      ],
+      "extraActionsDuringWindow": [],
+      "installedApkSha256": "74d0952c643623328bf663ee0b8aba0e7e8c0da6eafca65cf9f36ebf0f206b8a",
+      "samples": 2
+    },
+    "aa4": {
+      "pass": "aa4",
+      "pid": "31366",
+      "startEpoch": 1794325102.324,
+      "seconds": 30,
+      "count": 30,
+      "meanFps": 72,
+      "gpuMedianMs": 5.81,
+      "gpuP95Ms": 5.92,
+      "staleFrames": 0,
+      "actions": [
+        [
+          1794325043.334,
+          "GhostLab XR renderer Vulkan qualityMsaa=4 eyeTargetMsaa=4"
+        ],
+        [
+          1794325093.609,
+          "GhostLab action Review library"
+        ],
+        [
+          1794325099.025,
+          "GhostLab action Review card"
+        ],
+        [
+          1794325099.025,
+          "GhostLab review opened 31c7bd290548440b8e6a7eaee6343d27 source=clip-48b800f2c0514afa8186cdbf9b0576f5 start=2.79 end=12.25 cursor=12.94 speed=0.25"
+        ],
+        [
+          1794325100.862,
+          "GhostLab action Record restart"
+        ],
+        [
+          1794325102.324,
+          "GhostLab action Record play"
+        ],
+        [
+          1794325110.747,
+          "GhostLab action Record details"
+        ],
+        [
+          1794325277.763,
+          "GhostLab action Simulation"
+        ],
+        [
+          1794325281.459,
+          "GhostLab action Live monitor"
+        ],
+        [
+          1794325283.013,
+          "GhostLab action Live wrist"
+        ],
+        [
+          1794325288.987,
+          "GhostLab action Recenter"
+        ],
+        [
+          1794325291.394,
+          "GhostLab action Recenter"
+        ],
+        [
+          1794325294.318,
+          "GhostLab action Live recorded"
+        ],
+        [
+          1794325297.618,
+          "GhostLab action Record play"
+        ],
+        [
+          1794325301.601,
+          "GhostLab action Review library"
+        ],
+        [
+          1794325303.98,
+          "GhostLab action Review card"
+        ],
+        [
+          1794325303.988,
+          "GhostLab review opened 31c7bd290548440b8e6a7eaee6343d27 source=clip-48b800f2c0514afa8186cdbf9b0576f5 start=2.79 end=12.25 cursor=12.94 speed=0.25"
+        ],
+        [
+          1794325306.459,
+          "GhostLab action Review library"
+        ],
+        [
+          1794325309.883,
+          "GhostLab action Review tag"
+        ],
+        [
+          1794325310.691,
+          "GhostLab action Review tag"
+        ],
+        [
+          1794325311.345,
+          "GhostLab action Review tag"
+        ],
+        [
+          1794325312.529,
+          "GhostLab action Review next"
+        ],
+        [
+          1794325313.239,
+          "GhostLab action Review next"
+        ],
+        [
+          1794325314.38,
+          "GhostLab action Review next"
+        ],
+        [
+          1794325316.97,
+          "GhostLab action Review card"
+        ],
+        [
+          1794325316.97,
+          "GhostLab review opened eedd6dc78e0d4f838604ebec926c4275 source=clip-48b800f2c0514afa8186cdbf9b0576f5 start=2.79 end=12.25 cursor=7.58 speed=0.25"
+        ],
+        [
+          1794325318.111,
+          "GhostLab action Record tools"
+        ],
+        [
+          1794325319.253,
+          "GhostLab action Record speed"
+        ],
+        [
+          1794325325.337,
+          "GhostLab replay seek 12.23s id=clip-48b800f2c0514afa8186cdbf9b0576f5"
+        ],
+        [
+          1794325326.952,
+          "GhostLab action Record in"
+        ],
+        [
+          1794325330.168,
+          "GhostLab replay seek 17.95s id=clip-48b800f2c0514afa8186cdbf9b0576f5"
+        ],
+        [
+          1794325331.56,
+          "GhostLab action Record out"
+        ],
+        [
+          1794325334.247,
+          "GhostLab action Record tools"
+        ],
+        [
+          1794325335.904,
+          "GhostLab action Record restart"
+        ],
+        [
+          1794325336.586,
+          "GhostLab action Record play"
+        ],
+        [
+          1794325367.2,
+          "GhostLab replay seek 12.96s id=clip-48b800f2c0514afa8186cdbf9b0576f5"
+        ],
+        [
+          1794325368.482,
+          "GhostLab action Record live"
+        ],
+        [
+          1794325372.41,
+          "GhostLab action Live details"
+        ],
+        [
+          1794325374.929,
+          "GhostLab action Live details"
+        ],
+        [
+          1794325379.397,
+          "GhostLab action Live side"
+        ],
+        [
+          1794325380.246,
+          "GhostLab action Live side"
+        ],
+        [
+          1794325382.515,
+          "GhostLab action Live side"
+        ],
+        [
+          1794325387.585,
+          "GhostLab action Live side"
+        ],
+        [
+          1794325402.409,
+          "GhostLab action Live simulation"
+        ]
+      ],
+      "extraActionsDuringWindow": [
+        "GhostLab action Record details"
+      ],
+      "installedApkSha256": "d5b180b09384da538ce6eafad6a73c22934f812329e7c080f543d9f8550f6577",
+      "samples": 4
+    }
+  },
+  "operator": {
+    "quest2": {
+      "first2x": "괜찮아.",
+      "second4xComparedWith2x": "조금 더 깔끔하게 보여",
+      "testOrder": [
+        "0.4.2 / 4x",
+        "0.5.0 / 2x",
+        "0.5.0 / 4x"
+      ],
+      "observation": "Same wearer, sequential comparison, not blinded. Both candidate passes restarted the same pinned clip and interval at 0.25x. The original baseline included a seek; the 4x candidate included a Details action."
+    },
+    "otherHardware": "Only Quest 2 was available. No independent first-time participant or Competition install was observed.",
+    "physicalF": "From the pan pivot upper center to the fixed jaw point, 35 cm forward, 32 cm left and 15 cm up."
+  },
+  "fiveMinute": "Quest2-0.5.0-five-minutes.json",
+  "fkIdentity": "Render-0.5.0-comparison.json",
+  "physicalF": "SO101-0.5.0-F-recheck.json",
+  "companyKit": {
+    "name": "GhostLab-Quest3-FirstUse-0.5.0.zip",
+    "sha256": "3d7a0bb9ab0880759594d3a4f5d125ba10ff50d938d9c25c8566239c3dfe3a62",
+    "quest2InstallSha256": "d5b180b09384da538ce6eafad6a73c22934f812329e7c080f543d9f8550f6577",
+    "quest3FirstUse": "pending access to company hardware and independent first-time participant"
+  },
+  "competitionChannel": "not tested; Quest 2 local sideload only",
+  "headsetDemo": {
+    "name": "GhostLab-0.5.0-Quest-Demo.mp4",
+    "sha256": "c4bcc6522f99b0f324d8778be60b73022a60f75415829fa8af3d59b6c9492256",
+    "sourceCaptureSha256": "1df3d8a00925159dcb8c84d137f3bc369fe1d81837eb15ca0bebd4cbac670c91",
+    "installedApkSha256": "d5b180b09384da538ce6eafad6a73c22934f812329e7c080f543d9f8550f6577",
+    "source": "native Quest 2 video from the 4x release APK",
+    "originalTake": {
+      "questFile": "com.ghostlab.workbench-20261111-004659-0.mp4",
+      "size": 44712314,
+      "modifiedDeviceEpoch": 1794325733,
+      "releaseInstallEpoch": 1794325037
+    },
+    "durationSeconds": 38.0,
+    "captions": "English",
+    "cuts": [
+      {
+        "start": 15.0,
+        "duration": 6.8,
+        "section": "SAVED REVIEWS",
+        "title": [
+          "Open a",
+          "saved pose."
+        ],
+        "caption": "The Share card keeps a thumbnail of the saved pose, its time range and playback speed."
+      },
+      {
+        "start": 27.1,
+        "duration": 10.5,
+        "section": "REVIEW TOOLS",
+        "title": [
+          "Choose",
+          "the interval."
+        ],
+        "caption": "Scrub the white timeline marker, then set the start and end of the section you want to review."
+      },
+      {
+        "start": 42.1,
+        "duration": 5.8,
+        "section": "PLAYBACK",
+        "title": [
+          "Replay at",
+          "quarter speed."
+        ],
+        "caption": "Play the selected motion slowly enough to see how the wrist and elbow change together."
+      },
+      {
+        "start": 57.0,
+        "duration": 7.3,
+        "section": "SO-101 MOTION",
+        "title": [
+          "Watch the",
+          "turn."
+        ],
+        "caption": "Near 6.4 seconds the base reverses direction. The measured gripper opening stays close to 30%."
+      },
+      {
+        "start": 91.1,
+        "duration": 7.6,
+        "section": "END OF RANGE",
+        "title": [
+          "Reach the",
+          "end frame."
+        ],
+        "caption": "Playback stops at the end of the selected range. The orange marker shows the estimated gripper tip."
+      }
+    ]
+  }
+}

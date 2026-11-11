@@ -1,0 +1,50 @@
+GhostLab 0.6.0 | 회사 Quest 3 설치 및 첫 사용 시험
+
+구성
+Quest 3에 직접 설치하는 Unity/OpenXR 테스트 빌드다. 동봉 예제는 로봇, GX10, Wi-Fi 없이 실행된다.
+실물 팔을 연결해 쓰는 Live monitor는 별도의 작업이다.
+
+Windows에서 설치하기
+1. ZIP을 폴더에 풀고, 개발자 모드와 손 추적이 켜진 Quest 3을 USB 데이터 케이블로 PC에 연결한다.
+2. 헤드셋에서 USB 디버깅을 허용한다. PC에는 Android SDK Platform-Tools 또는 Unity Android용 adb가 필요하다.
+3. 압축을 푼 폴더에서 PowerShell을 열고 아래 명령을 실행한다. APK의 해시를 확인한 뒤 앱이 열린다.
+
+   .\Quest-FirstUse.ps1 -Action Install
+
+   adb를 직접 지정할 때
+   .\Quest-FirstUse.ps1 -Action Install -AdbPath 'C:\Android\platform-tools\adb.exe'
+
+   헤드셋이 여러 대일 때
+   adb devices -l
+   .\Quest-FirstUse.ps1 -Action Install -Serial <목표 기기의 시리얼>
+
+macOS, Linux 또는 ADB로 직접 설치하기
+   adb devices -l
+   adb -s <시리얼> install -r GhostLab-0.6.0.apk
+   adb -s <시리얼> shell am start -n com.ghostlab.workbench/com.unity3d.player.UnityPlayerGameActivity
+
+이후 앱 라이브러리의 Unknown Sources에서 GhostLab을 다시 열 수 있다.
+다운로드한 파일은 APK.sha256과 비교할 수 있다. 기존 GhostLab 데이터는 업데이트 설치 시 보존된다.
+
+첫 사용자에게는 PARTICIPANT-KO.txt의 한 문장만 보여준다.
+평가자용 즉시 체험은 첫 화면의 Try motion notes다. 동봉된 실제 Meta 설명에서 4.21s 또는 12.61s를 집고 Replay moment를 누른다. 로봇·계정·별도 네트워크 설정 없이 작동한다.
+진행자는 OBSERVER-KO.txt에 시작·구간 지정·저장·재실행 결과와 실제로 멈춘 지점을 적는다.
+처음 쓰는 기기의 상태를 기록한다. 이미 GhostLab을 사용한 기기라면 기존 저장물의 유무도 적는다.
+
+메타 루프 시연
+작업대 또는 기록 화면 오른쪽의 Meta loop를 누르면 가상 SO-101이 약 12초 동안 파란 고리를 그린다. Draw again은 처음부터 다시 그린다. 실제 Follower와 GX10 없이 실행할 수 있다.
+
+5분 성능 시험
+앱을 연 상태에서 아래 명령을 시작하고, 헤드셋을 착용한 채 기록을 열고 탐색·구간 선택·느린 재생·상세 패널·잠시 벗었다 복귀·저장 카드 열기를 수행한다.
+   .\Quest-FirstUse.ps1 -Action Measure -Minutes 5
+결과 폴더에는 GhostLab의 동작 로그와 Meta VrApi 보고 구간별 frames.csv가 생긴다.
+FPS는 보고 구간의 앱 프레임률, display_hz는 설정 주사율, app_gpu_ms는 앱 GPU 시간, stale_frames는 해당 구간의 오래된 프레임 수다.
+앱이 백그라운드에 있거나 헤드셋을 벗은 시간은 따로 표시한다. 측정 PC와 참가자 이름은 필요하지 않다.
+
+설치 참고
+Meta Horizon OS Quick Start
+https://developers.meta.com/vr/essentials/quick-start/
+Android SDK Platform-Tools
+https://developer.android.com/tools/releases/platform-tools
+Meta Logcat Stats Definitions
+https://developers.meta.com/horizon/documentation/native/android/ts-logcat-stats/

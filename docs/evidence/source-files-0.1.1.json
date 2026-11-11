@@ -1,0 +1,882 @@
+[
+  {
+    "path": "Assets/CompositionLayers.meta",
+    "sha256": "3139040b460fc301eca5792957588446d56dccc023715c5a88a703243ad8e12c"
+  },
+  {
+    "path": "Assets/CompositionLayers/UserSettings.meta",
+    "sha256": "be673c4fe82acc7929cd52b48eab519c3f95d0b1449dd4d914726f19b1dfb116"
+  },
+  {
+    "path": "Assets/CompositionLayers/UserSettings/CompositionLayersPreferences.asset",
+    "sha256": "4119f872208fc7578f7cd42a3e387e0665cd2c66b464725e867a902f70ecbde2"
+  },
+  {
+    "path": "Assets/CompositionLayers/UserSettings/CompositionLayersPreferences.asset.meta",
+    "sha256": "b06f704f9e5b87eb406e96656977f900d8610eaa4df042a5ffdebfa46c372ebf"
+  },
+  {
+    "path": "Assets/CompositionLayers/UserSettings/Resources.meta",
+    "sha256": "c28ca41a5d80811db37b3b615787d01442c06096084048a74fc5e5e8ee393e76"
+  },
+  {
+    "path": "Assets/CompositionLayers/UserSettings/Resources/CompositionLayersRuntimeSettings.asset",
+    "sha256": "a4cae70985bfca916d193d381cdfe6d5a960710e76b6c1f0836a19b4c62acaa8"
+  },
+  {
+    "path": "Assets/CompositionLayers/UserSettings/Resources/CompositionLayersRuntimeSettings.asset.meta",
+    "sha256": "dee7ce246fd40811a0c6ed25821d252ac926e4d8d81fc40214e04e359fec5de7"
+  },
+  {
+    "path": "Assets/DefaultVolumeProfile.asset",
+    "sha256": "2620d7a0948800511ca28bb239b5750d0a6eab3f312af45b796ccc5825aa85e5"
+  },
+  {
+    "path": "Assets/DefaultVolumeProfile.asset.meta",
+    "sha256": "a9bf325f84123578ae8505498b1a86ad4e53ecc289ce54fe992165e9bf332ef1"
+  },
+  {
+    "path": "Assets/GhostLab.meta",
+    "sha256": "b07cf476a6ac3e22a981650b536869c22a10d7dbf9e9abd5108cb3ea5e50268e"
+  },
+  {
+    "path": "Assets/GhostLab/Content.meta",
+    "sha256": "37424bcaaec35edcf8fcec851bae612c542a2b76c59aa92b74bf24ef3389db58"
+  },
+  {
+    "path": "Assets/GhostLab/Content/GhostLabPipeline.asset",
+    "sha256": "0b360053a7b718d9689e82a9bfcc64e10c29a92450bbd6afdf0271eaa332e2ec"
+  },
+  {
+    "path": "Assets/GhostLab/Content/GhostLabPipeline.asset.meta",
+    "sha256": "34c6a9dc971d89f70fcd260d2896869b3591e05fad57c41667f5721c105d3277"
+  },
+  {
+    "path": "Assets/GhostLab/Content/GhostLabRenderer.asset",
+    "sha256": "a99d78a9aa23321934f7b848b425aca93160940f3f6973a1ff359c52f212e0e5"
+  },
+  {
+    "path": "Assets/GhostLab/Content/GhostLabRenderer.asset.meta",
+    "sha256": "4159d11d3a2ff4d2b87f08c62b9b25bdd26642da976756468c63692d278c48cf"
+  },
+  {
+    "path": "Assets/GhostLab/Editor.meta",
+    "sha256": "29bd7cd5ca51330721a3f4c0ff5a7b545b6df93fb7442f6700c5563073b2a740"
+  },
+  {
+    "path": "Assets/GhostLab/Editor/GhostLab.Editor.asmdef",
+    "sha256": "b12af8d149a9730ed38b36bb69f1cd7e9c202aebfda0eec2c427e549419e1020"
+  },
+  {
+    "path": "Assets/GhostLab/Editor/GhostLab.Editor.asmdef.meta",
+    "sha256": "51056d5b8ed27549e71078d78f1c0041f39c84ab5afca06264514e85918e5e10"
+  },
+  {
+    "path": "Assets/GhostLab/Editor/GhostLabSetup.cs",
+    "sha256": "728ce56536cd17547f0083ddb3c9daea14ddbfa95ea863fcc1792ae1941d4b80"
+  },
+  {
+    "path": "Assets/GhostLab/Editor/GhostLabSetup.cs.meta",
+    "sha256": "f6b83379a75bd7a38b1023ebd8ef3ac7404466c11e0a5e1b6c8b582106be6759"
+  },
+  {
+    "path": "Assets/GhostLab/Editor/MousePreview.cs",
+    "sha256": "9e76967a282ecbbfae4acf0c47f58a05c0a755995b9c031df78d4122b7c08855"
+  },
+  {
+    "path": "Assets/GhostLab/Editor/MousePreview.cs.meta",
+    "sha256": "5f2db3bf181cbf017ba62dbe03af9ab07b577fce940b7255cd136d9f2db4c749"
+  },
+  {
+    "path": "Assets/GhostLab/Runtime.meta",
+    "sha256": "63230d1a645cfc101225fed9210dc6295f93db52dd9a656a68b83617fce6cf0c"
+  },
+  {
+    "path": "Assets/GhostLab/Runtime/Core.meta",
+    "sha256": "f09c2bb9b71cf766d809c271fc904468b766f3ab795f9bdc69b7a57ce978bf33"
+  },
+  {
+    "path": "Assets/GhostLab/Runtime/Core/GhostLab.Core.asmdef",
+    "sha256": "83cc446ea94149bfef6f51ea83801d9df3f0f2a6d5b8b49003c8650ac43f9748"
+  },
+  {
+    "path": "Assets/GhostLab/Runtime/Core/GhostLab.Core.asmdef.meta",
+    "sha256": "20094f1232efe357a6a8ecc837f9ef2c5307c4e4c0c3b41920ef4ab9cf6d0395"
+  },
+  {
+    "path": "Assets/GhostLab/Runtime/Core/Model.cs",
+    "sha256": "4e487fcda4d9ecc22fc416eb50ef7dbebe2fec0ef2a745d21a9a040cff52f986"
+  },
+  {
+    "path": "Assets/GhostLab/Runtime/Core/Model.cs.meta",
+    "sha256": "ec3c5423e474b3cae98c888f07243f612f2fb636a85b203f51c8975711a45d17"
+  },
+  {
+    "path": "Assets/GhostLab/Runtime/Core/Session.cs",
+    "sha256": "56270762c8fb72865dbe85a4cdf531c4556c39f2c6cf28e3ab0dae5c29415f4a"
+  },
+  {
+    "path": "Assets/GhostLab/Runtime/Core/Session.cs.meta",
+    "sha256": "6e7fee66e8d358ec5512386979ae9ea4246ca5ad45cb7f3fae094db6ddce85aa"
+  },
+  {
+    "path": "Assets/GhostLab/Runtime/Core/TrajectoryValidator.cs",
+    "sha256": "fef2ad4feac145da9e646bb0b1d5881e5b1d21dd68fa47c6bb7fe3280a934142"
+  },
+  {
+    "path": "Assets/GhostLab/Runtime/Core/TrajectoryValidator.cs.meta",
+    "sha256": "11da2480ab3773dd7323183ce3f35ba39bff1bb3574e3ea16ab4154bd161d44f"
+  },
+  {
+    "path": "Assets/GhostLab/Runtime/Unity.meta",
+    "sha256": "b68e0a4ed01d40dfa91ede38e9253336c3e0f009b15d2b734b280ba049f612b8"
+  },
+  {
+    "path": "Assets/GhostLab/Runtime/Unity/GhostLab.Runtime.asmdef",
+    "sha256": "9dd6020023e58ae2466565933d04bec76e30a07699105a1b1ed323d2dd35fa45"
+  },
+  {
+    "path": "Assets/GhostLab/Runtime/Unity/GhostLab.Runtime.asmdef.meta",
+    "sha256": "2b665325aa14f8f37490024c20742678d05b41cd05f6e7c5ac4afea8b3778da5"
+  },
+  {
+    "path": "Assets/GhostLab/Runtime/Unity/GhostLabApp.cs",
+    "sha256": "ff9a87dc982b0c3ea14976e93873161978c6e5ebb7588ebe07a346e353d89ef4"
+  },
+  {
+    "path": "Assets/GhostLab/Runtime/Unity/GhostLabApp.cs.meta",
+    "sha256": "5c2ada09ffa209d715ec07ccc9b4793131b70ab81b28ce5174788332cc21cdb6"
+  },
+  {
+    "path": "Assets/GhostLab/Runtime/Unity/HandInputAdapter.cs",
+    "sha256": "2dba7ec1961b09251b78966fd478d56c8053c148e0267f7edac610be558fcc90"
+  },
+  {
+    "path": "Assets/GhostLab/Runtime/Unity/HandInputAdapter.cs.meta",
+    "sha256": "010ab10e6262fd99ad3b450dfaca6c167e03ab3ef5217dd605a9f54e018040e6"
+  },
+  {
+    "path": "Assets/GhostLab/Runtime/Unity/SaveStore.cs",
+    "sha256": "d2c90067bd1968b8f7b8cdcaf0579ef0de52881da8c3b0f265fe81c9a66718e6"
+  },
+  {
+    "path": "Assets/GhostLab/Runtime/Unity/SaveStore.cs.meta",
+    "sha256": "0681679180d9d4711bb227f3cb1df902d6e2998f447afa89c4bc75e2cd2ecfba"
+  },
+  {
+    "path": "Assets/GhostLab/Runtime/Unity/WorkbenchView.cs",
+    "sha256": "4882290ebbda71bf5d82cf0c96f4741977d9f5c9a352d0591305fd1fe37c1444"
+  },
+  {
+    "path": "Assets/GhostLab/Runtime/Unity/WorkbenchView.cs.meta",
+    "sha256": "4302cdface834e471a8a552984870f9b560a1343e5476aec17a11c21b85229f5"
+  },
+  {
+    "path": "Assets/GhostLab/Scenes.meta",
+    "sha256": "45c5f2e1dc95407c37565ac88322bc927351bcba3d625d432b5e3ecbc09ea02f"
+  },
+  {
+    "path": "Assets/GhostLab/Scenes/GhostLabMain.unity",
+    "sha256": "7e6b213b3a1b655d3cdd6c73f864d4b7984c5e287c867de5e12ede7275b276f5"
+  },
+  {
+    "path": "Assets/GhostLab/Scenes/GhostLabMain.unity.meta",
+    "sha256": "d4fc20ed28ba65e91341a2abce100a55ddb9ef7180626b47b0777d0dd35d5437"
+  },
+  {
+    "path": "Assets/GhostLab/Tests.meta",
+    "sha256": "b17f6304b6ce825dae7d817a43d8582e5441d8aacac70b4520b446195a00759d"
+  },
+  {
+    "path": "Assets/GhostLab/Tests/EditMode.meta",
+    "sha256": "a624bf6cd5b8851205c2780d85c0ce69736fc06cbe53676fae706ae84a909c79"
+  },
+  {
+    "path": "Assets/GhostLab/Tests/EditMode/DomainTests.cs",
+    "sha256": "19f2676db360cbab7e8cb9845427dcc208fd8f96b9dfdba2535f85403a67e025"
+  },
+  {
+    "path": "Assets/GhostLab/Tests/EditMode/DomainTests.cs.meta",
+    "sha256": "03e51c7a3911db533cdcc13f32d09af8b43752b745e1d263768719a010dd00ef"
+  },
+  {
+    "path": "Assets/GhostLab/Tests/EditMode/GhostLab.EditTests.asmdef",
+    "sha256": "a46f834d5b53667aa88a342bb4e3916bca23f1d794f3328bed47153ba7291690"
+  },
+  {
+    "path": "Assets/GhostLab/Tests/EditMode/GhostLab.EditTests.asmdef.meta",
+    "sha256": "0a784fbeeeb88e00d44bd84096b6f6a3c1055e89017e58af083e34306f8a1250"
+  },
+  {
+    "path": "Assets/GhostLab/Tests/PlayMode.meta",
+    "sha256": "7de6913b29630c144a5cc3a0411ef9db4431576e84c5915e545a8272cbd7b322"
+  },
+  {
+    "path": "Assets/GhostLab/Tests/PlayMode/GhostLab.PlayTests.asmdef",
+    "sha256": "c083b93eb8f43bf933876043897f25d5c77f1ab9345b212a7bd2b0fdb5868ede"
+  },
+  {
+    "path": "Assets/GhostLab/Tests/PlayMode/GhostLab.PlayTests.asmdef.meta",
+    "sha256": "c1fadc3ee7c4d89cccaeac7d55f24ff51644101257c613c49f2a83ba84625484"
+  },
+  {
+    "path": "Assets/GhostLab/Tests/PlayMode/WorkbenchTests.cs",
+    "sha256": "3d1df081cb8a02a14cf380eb2aa68e711afdad634648440dbfcdb5f11e134904"
+  },
+  {
+    "path": "Assets/GhostLab/Tests/PlayMode/WorkbenchTests.cs.meta",
+    "sha256": "a328d0d379f6081c8da283e2cdb62d3071c4c452792f4c837e2072f87f8fe228"
+  },
+  {
+    "path": "Assets/Settings.meta",
+    "sha256": "a63c8e132c2d6a011dca47bb9f924180caebcf665ac45a86390e0ff962bff6f3"
+  },
+  {
+    "path": "Assets/Settings/Project Configuration.meta",
+    "sha256": "cdb866ae7fcc44ea8da35f8369cd05479a543f3bb0a9c403ce4d2e87c16a13dd"
+  },
+  {
+    "path": "Assets/Settings/Project Configuration/Android Preset.asset",
+    "sha256": "7262da89578af3a232d688fe2fd6005035b6db0ef5abf5946f27da97ed60eede"
+  },
+  {
+    "path": "Assets/Settings/Project Configuration/Android Preset.asset.meta",
+    "sha256": "1a1eb0a89d503e8b4c1d772a4658b4b8195c8cad7bd9d3de8e2dcbf367b2e64b"
+  },
+  {
+    "path": "Assets/Settings/Project Configuration/BasicScene.scenetemplate",
+    "sha256": "e891b92ee18999d5fce207844d5cce2209568678a99b26ccabebf56c595cbbd5"
+  },
+  {
+    "path": "Assets/Settings/Project Configuration/BasicScene.scenetemplate.meta",
+    "sha256": "1331262191be8efa11e2409b66f5a8b0e3a12e3e3fcd640c019c49d88c50cc0e"
+  },
+  {
+    "path": "Assets/Settings/Project Configuration/Performance URP Config.asset",
+    "sha256": "5754be27eaf3da46c89787a6fa9a9d15d2039f026463879bbd320fc34f5225ff"
+  },
+  {
+    "path": "Assets/Settings/Project Configuration/Performance URP Config.asset.meta",
+    "sha256": "e89e7749062f73a28f27484d7d5c71925c0a4867ae1fb907fac0957ed4e12052"
+  },
+  {
+    "path": "Assets/Settings/Project Configuration/Quality URP Config.asset",
+    "sha256": "0dfc0539157f50536450ca95412b55347e6369f5676af72c94c6433f02c25043"
+  },
+  {
+    "path": "Assets/Settings/Project Configuration/Quality URP Config.asset.meta",
+    "sha256": "7994a3754591da3b3825bb8abbb28841364bdff460b7a23237937ad2751f6108"
+  },
+  {
+    "path": "Assets/Settings/Project Configuration/SampleScene.scenetemplate",
+    "sha256": "cc1f7d8d011e40b25a335c5381094d64a19b674d8c36777c99aa2e4c74aa30a0"
+  },
+  {
+    "path": "Assets/Settings/Project Configuration/SampleScene.scenetemplate.meta",
+    "sha256": "f09880528c4021b39f9035761cfa67aedf0ed10572aee0017bc7c5f2e44b3ed6"
+  },
+  {
+    "path": "Assets/Settings/Project Configuration/Standalone Preset.asset",
+    "sha256": "cc4237bef437539b176bf4d538bc3ea8144a521dfb68219d2058e201d13dbd18"
+  },
+  {
+    "path": "Assets/Settings/Project Configuration/Standalone Preset.asset.meta",
+    "sha256": "f070ac34a570d6c8ff795366104258d5e156816597ac5d2db1024cb6c7bdb4b1"
+  },
+  {
+    "path": "Assets/Settings/Project Configuration/UniversalRenderPipelineGlobalSettings.asset",
+    "sha256": "31859e489b0ad6b736ed42c85d77158b10396006e7cbe1dcc648dbc2ff17cf0d"
+  },
+  {
+    "path": "Assets/Settings/Project Configuration/UniversalRenderPipelineGlobalSettings.asset.meta",
+    "sha256": "14d0c4bc3a026a9c983f48c36a4311c2155f8e6dd270f58f39e748580f96b2ed"
+  },
+  {
+    "path": "Assets/TextMesh Pro.meta",
+    "sha256": "8529d84d190a68aeb1a16e0a90308081bd30a738dbcc63c63b2a93c53b9a11b3"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Fonts.meta",
+    "sha256": "11e80153fa39b86efadb8917ecde12a0402fe0729f2c88f6f8d1999f3fb04748"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt",
+    "sha256": "37f8552e9a874ec10710dc0ede6a9adf168e6609fbd02a507f35629373b85a48"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt.meta",
+    "sha256": "5dbec32c014c17d94674af5f1494d49b42ba00edd50397f895f088c868ccbf86"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Fonts/LiberationSans.ttf",
+    "sha256": "e5b0af421ea2bfbc1ac8d251d647268087ae82786234c57f757d1f0b90fa8b49"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Fonts/LiberationSans.ttf.meta",
+    "sha256": "e2e35a015703584fb119355fa02631764d111c3e112d32519801d46bd697b596"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Resources.meta",
+    "sha256": "167448559db07c9857b206a0f5a0aedcd6a6dad900d618b35b0702d636573805"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Resources/Fonts & Materials.meta",
+    "sha256": "8917470a9265beb1ef55a28c6a3718eb12ec8004554499998cc345056247995f"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Drop Shadow.mat",
+    "sha256": "b6b65c34e4907dd3006c2217fc8a4cef81b6da24df0a3de8e2288199eb6c5a9d"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Drop Shadow.mat.meta",
+    "sha256": "ef2eee63b288d47823da38109e3e8c879f4717a82dc662ac2d5e2460dacde698"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset",
+    "sha256": "e2d77876f2b90d98ba2424f6fc32b1403ea701de8fd24a8fe8e571ecc3cdc10a"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset.meta",
+    "sha256": "d6d86504040cf6e736767fda9bdef494afb06d5304384243e2dd703eba3a4a3d"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Outline.mat",
+    "sha256": "25874340976d40e9f9e8abf731b7f32e5a478541dead9288140bd60c7a3287d9"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Outline.mat.meta",
+    "sha256": "a8cf0ee9888a163e892368b4660b9c62a7375e7f8afdb8ee02e5c91ca1cdb355"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset",
+    "sha256": "cbf22f2c0e34ab489be4a3327424744ace07bb241daa4c1daf2252b09d406a20"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset.meta",
+    "sha256": "37233890984555987cb585551bc885069f2849a9b0d1c2191af073b9376aa10f"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Resources/LineBreaking Following Characters.txt",
+    "sha256": "3a73e5ffe2510756dd3c2e982fdc1218b4be82c6e21abde88070d6860e1bc8e6"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Resources/LineBreaking Following Characters.txt.meta",
+    "sha256": "d5a86d8b7db6aa3ca6f4a63750eb94e0c42a64909b47d8c6c6f2565845534490"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Resources/LineBreaking Leading Characters.txt",
+    "sha256": "62d3f4d5f64aaf885692d2d13a8313f6918e6e4c5aeb3990a43f614652bfd89c"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Resources/LineBreaking Leading Characters.txt.meta",
+    "sha256": "6a925814d5e251a0ced6de210db2bacf2de29b4f0dc2991e85c908632e9565e4"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Resources/Style Sheets.meta",
+    "sha256": "1fdf0423552f46284fb97894f36adcd34d32e595aaf5c7cf1ce38a2349faaf89"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Resources/Style Sheets/Default Style Sheet.asset",
+    "sha256": "93e073cdb91b7e3d2fa31e2dd13626d7b9d2f327904ba8c3c2b97a3eecfbabac"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Resources/Style Sheets/Default Style Sheet.asset.meta",
+    "sha256": "b832663ca09ec7af8c8e816fd91a718b2af6c21ab4f126fa818871ad53bce763"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Resources/TMP Settings.asset",
+    "sha256": "58da09d3485db2c82a147082aaecb85b94219921e0d576d2ca793a44dbcf0686"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Resources/TMP Settings.asset.meta",
+    "sha256": "a65193b095ec3606789a3191751a837704cf52d4f461993ae7903024c6d43f45"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders.meta",
+    "sha256": "c109eb7e331affedb377f7051df3d4881f8529b65f9593234585713e6e94ed30"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/SDFFunctions.hlsl",
+    "sha256": "88cf0f62e4000b71750c059d0886b19504cd1cf10f39bb61ddc11b77a882d417"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/SDFFunctions.hlsl.meta",
+    "sha256": "e1d0c5347b3c55930759f5bc0985e11611a4b2ff22eef24523eb108687bd1642"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader",
+    "sha256": "42892a52f22bdde6d482cf2da5f35e4b813063fc6fe42189eee5562080079494"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader.meta",
+    "sha256": "91be1d5618a7da33c878e20cf2be3e13b897d4976c70bde0cda7a67dbd502cd2"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_Bitmap-Mobile.shader",
+    "sha256": "b50afc7edc8a710f8b4159149b2391e7238b5e4076cc0ea2119090ed29e13b4a"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_Bitmap-Mobile.shader.meta",
+    "sha256": "7430f3e97ae1b46f34e1ca75508705bb7b944307c41dc568ea728011f327086d"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader",
+    "sha256": "1d32f34c71276c1321aa0540a2410e15808743a38b2026923045a4dec4a79b58"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader.meta",
+    "sha256": "3d462e6f8ba57f45dc5e6000020db066c36ed5a1a24f74f749727812373c2325"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_SDF Overlay.shader",
+    "sha256": "a0d318756cba0f95a7052c387e629d0add3e9a4125c8333f1d1ed591af5f17cb"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_SDF Overlay.shader.meta",
+    "sha256": "fb8fc84b612e19c169cdf3596195b416e68d227a8987a0eaa90d8c137fb69797"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_SDF SSD.shader",
+    "sha256": "2a991951b00b0c052363a1025f655450054325437b3d13c2623a987c8ec77c30"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_SDF SSD.shader.meta",
+    "sha256": "bea74d576f181a8bb04b8cf02eedd0136540325ecb2824928a3aa52c75adcb13"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP LIT.shadergraph",
+    "sha256": "bf68062f68b38b588abd1c354f64e905f824d9a2c47f92ebdd70a32989eb2097"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP LIT.shadergraph.meta",
+    "sha256": "d1b70558e8b974d918e13c010db6d375fef815ba530bc2421ab031aa3a784ee8"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP UNLIT.shadergraph",
+    "sha256": "8a969c2d775079cce4e1c45d5eb6d3964b27d44dc884178363050c74fd5e9742"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP UNLIT.shadergraph.meta",
+    "sha256": "8cd498ce8f6ed2e7c0560d605eb912455cd6fdaf09a4d545d9743f63b3426bd0"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader",
+    "sha256": "41cff58473557bf760d03513a8c098f43a24e4eeb4c8ccd7d828c045a338a9ed"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader.meta",
+    "sha256": "3744d078f9a8b6d3c5d9bca51e43f9223544fcafaf9396e121f49ea84a0609d3"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader",
+    "sha256": "fb286386d0592ce6d63eb736f180b4b0f638ec538b0855aa54767a438ebd1173"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader.meta",
+    "sha256": "1eeca1536c7506f79d4d877b866a5fb88db8f402634e091b6d78aa9d21c9d18b"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader",
+    "sha256": "8b30c140f6af9134392fe6ecf4c0676db73f873489ac52adfb47bbd288cb51b8"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader.meta",
+    "sha256": "e3412891b9306b017e60cba4ae4f6d258ee8b161d986dcde9cefb3d60345514d"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile-2-Pass.shader",
+    "sha256": "4bc2db64befbd0e37e23539f21096ad2fcd9d61b36d2174d208a7d831a0883f7"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile-2-Pass.shader.meta",
+    "sha256": "65ecbce6f1621f2d7ddc5e6004dda5e55e1f58ec6e01178f3691e1e81e01de55"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader",
+    "sha256": "44c39aabc7e88e7e1feffc1880df754f4adf86b62e9512aa89e9d2d65171aff4"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader.meta",
+    "sha256": "f2112f50c72762d4e6731391495ea11f76975d677b698e9bcfdd38275ea18f9d"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader",
+    "sha256": "f9fae5906dd37d89298338953294459975de58a5421e68dd9e82a79794b95509"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader.meta",
+    "sha256": "95aa060f371ee503a22c0a0b018e029c0328bd82b9317feaa784432b0a787343"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Surface.shader",
+    "sha256": "5dadb68b56429547918b392626e9af8fd5173936d20bb43cfca58dfa00947257"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Surface.shader.meta",
+    "sha256": "42439f5ac7491998f562e8ede73d64c3512953eb99fb1b49e833f5d9999a7660"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-URP Lit.shadergraph",
+    "sha256": "e0148ce8e5904232a4e711376a45b7af2a007fb9690c5a69c1cb4952a696cdbf"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-URP Lit.shadergraph.meta",
+    "sha256": "4c36abf5f2611c9d2cb04e7da8c30e42077503a17cb218020e171b6d3ff664f7"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-URP Unlit.shadergraph",
+    "sha256": "dc15b6819ad87a4b34ed888ae2c274624efc0ada902d1a9e7752d87922414dcc"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-URP Unlit.shadergraph.meta",
+    "sha256": "f1ef815e2672fd770f47ee424c64f7ecdbdc642b7475828c29db032586aa10b6"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_SDF.shader",
+    "sha256": "10efe6d4728474a09970b857faf37913793e168dc13dbd4d7316b54b37615d97"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_SDF.shader.meta",
+    "sha256": "0897fb06d170043fffa2d28783b347bbaee87a3f09f08374ca44b2c3848697d6"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_Sprite.shader",
+    "sha256": "af669bb9ae136c8099f8e0a94a6933fd2f1e1fb0a6842129939a319fab4b8dbb"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMP_Sprite.shader.meta",
+    "sha256": "9609584c5249687f3765f0018a93dfd6445c7e35d5aee4e87556f111c8852819"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMPro_Mobile.cginc",
+    "sha256": "d9d43ddd9810476162f21b42477d9ce2cdc4e6cc7571d354c3253aafc6673ead"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMPro_Mobile.cginc.meta",
+    "sha256": "2e16fa15ef884a60a402d8b696f8b09e5315cbb468ba223d256030c7fe2b0667"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMPro_Properties.cginc",
+    "sha256": "66db1f03e8d7a413eba79bcb6602fdb2de710b586f34a6f2584ed6f68f028e90"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMPro_Properties.cginc.meta",
+    "sha256": "edace33591894d86d9a4144466fb3606e538d3341030fe22f908551755120ea5"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMPro_Surface.cginc",
+    "sha256": "244b442520282a66363d121c8d2aeeb30bb1e72cbbadbf41ce68d9100322ade5"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMPro_Surface.cginc.meta",
+    "sha256": "247746f3a4e39dd24d1ad99e4fae03ae8976586307948b2846529a876dcb0a63"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMPro.cginc",
+    "sha256": "14edb7d7b88caf2b82cae68200abe895e5b5b3474c3fffbf0e9b4b09a4e2467e"
+  },
+  {
+    "path": "Assets/TextMesh Pro/Shaders/TMPro.cginc.meta",
+    "sha256": "a9cf9d5431b809e36b8ffff4377b5ebda7d386a36d48838cd134bc09f3caec6c"
+  },
+  {
+    "path": "Assets/XR.meta",
+    "sha256": "47facd546bffd758040909073cfb41d36e57bf027513caed52105349cfa23e45"
+  },
+  {
+    "path": "Assets/XR/Loaders.meta",
+    "sha256": "dec44a6f24191160cc68025aa338a92685c9048f46b9f024fb9f4ec191e736f5"
+  },
+  {
+    "path": "Assets/XR/Loaders/OpenXRLoader.asset",
+    "sha256": "6489cd5500c64a356888e57846a3b8580b288e18b5bbe7472bc13a10405d7915"
+  },
+  {
+    "path": "Assets/XR/Loaders/OpenXRLoader.asset.meta",
+    "sha256": "3a12a6a19e09367455bedb3add4ddb136aa6750d741702fa9a966962a6e3a919"
+  },
+  {
+    "path": "Assets/XR/Loaders/SimulationLoader.asset",
+    "sha256": "6cf9f4eac7cb5f18efa943450f30bdd85378cfbdbe244ae6d13e55085c2b9d08"
+  },
+  {
+    "path": "Assets/XR/Loaders/SimulationLoader.asset.meta",
+    "sha256": "d2c17ad6955893217a6e0520470f8809519c90c71d472486fea75112cd2e2dc4"
+  },
+  {
+    "path": "Assets/XR/Resources.meta",
+    "sha256": "d9bf6b3b2513f107d433e2f7565234962b68e73bb421e9f9ab3123abdc4a265d"
+  },
+  {
+    "path": "Assets/XR/Resources/XRSimulationRuntimeSettings.asset",
+    "sha256": "b5d862588e148e5370808d52abc0f8ec584ec8549a436dddc7044fb14faea9d5"
+  },
+  {
+    "path": "Assets/XR/Resources/XRSimulationRuntimeSettings.asset.meta",
+    "sha256": "f8f66ac79491192e5392382b7e8766ba7de7ee5b6b74016108bdab1455478ee9"
+  },
+  {
+    "path": "Assets/XR/Settings.meta",
+    "sha256": "737823c0cd4e378e5d21fc6fb36dc92dbb408de15f5c547f2f00a326880be854"
+  },
+  {
+    "path": "Assets/XR/Settings/OpenXR Editor Settings.asset",
+    "sha256": "14bf34e752ceec9eeaf79f941073696f9cf880ab070c062aab463f0ed1ff506b"
+  },
+  {
+    "path": "Assets/XR/Settings/OpenXR Editor Settings.asset.meta",
+    "sha256": "52cca3e351ce8ca29ad71a7774ff0374fad178e0b962e35d153161990e14c19a"
+  },
+  {
+    "path": "Assets/XR/Settings/OpenXRPackageSettings.asset",
+    "sha256": "24e24bb90ea365a5bc0c1b5eb565beadef4ff63330d4ddbfecc1abe3bb508890"
+  },
+  {
+    "path": "Assets/XR/Settings/OpenXRPackageSettings.asset.meta",
+    "sha256": "b8420db9c1e0a1835c65e67e4414e84ce5fe6a920070d8fc56e73abb950689a2"
+  },
+  {
+    "path": "Assets/XR/Settings/XRSimulationSettings.asset",
+    "sha256": "2ccaa9bd5cc17b374e68c3907dd5cef4a5f1643786b7dfa875b1bf4ea742bf8d"
+  },
+  {
+    "path": "Assets/XR/Settings/XRSimulationSettings.asset.meta",
+    "sha256": "a21572c892a45689ba7a5baab6f3b20b9d41ec363025d3a57e4ae47efd6f911f"
+  },
+  {
+    "path": "Assets/XR/Temp.meta",
+    "sha256": "cffed2a093ad844f1f534d463aabce3ff9e4e8a56da33f3d4566f5456416c098"
+  },
+  {
+    "path": "Assets/XR/Temp/XRSimulationPreferences.asset",
+    "sha256": "34c3bba22bda70717e3ffde77996eefb3f5d4cbd0032838c8654ca9cc8d5cf66"
+  },
+  {
+    "path": "Assets/XR/Temp/XRSimulationPreferences.asset.meta",
+    "sha256": "69a4a3de2c18a28109b07d331dfcd647456936de14455f9a5481f15057a65ac1"
+  },
+  {
+    "path": "Assets/XR/Temp/XRSimulationRuntimeSettings.asset",
+    "sha256": "874020069cb804237c5ee53296252b4d465169414316331b929fce5d1da64ff0"
+  },
+  {
+    "path": "Assets/XR/Temp/XRSimulationRuntimeSettings.asset.meta",
+    "sha256": "b2b1a5a9a81bf4eb8696615ec4c231fe7c426f0624e9a77ab1c233aedc85e9b6"
+  },
+  {
+    "path": "Assets/XR/UserSimulationSettings.meta",
+    "sha256": "f9c37a1328530f2a876900f7cbb887436d13465c6d848c38bc75332fed12e1e5"
+  },
+  {
+    "path": "Assets/XR/UserSimulationSettings/Resources.meta",
+    "sha256": "37a35df99f22c49282c24db7120b75d17afbe0c77bb6c99fe9ba72b8e0e5780a"
+  },
+  {
+    "path": "Assets/XR/UserSimulationSettings/Resources/XRSimulationPreferences.asset",
+    "sha256": "d60ab84506a30e4296011af0cd34e207220b63790b76928c95ef60d3a6e5411f"
+  },
+  {
+    "path": "Assets/XR/UserSimulationSettings/Resources/XRSimulationPreferences.asset.meta",
+    "sha256": "23ee3dafe5e09d975eebf96b39cb2c64ec7c2499a6572f3fe92312faa26b16f2"
+  },
+  {
+    "path": "Assets/XR/UserSimulationSettings/SimulationEnvironmentAssetsManager.asset",
+    "sha256": "87aa75aa5d967a93b6fe2c2545400f8e9e569f899af3839fdc37de75d9610927"
+  },
+  {
+    "path": "Assets/XR/UserSimulationSettings/SimulationEnvironmentAssetsManager.asset.meta",
+    "sha256": "4376b2bb5974a787ab18c40d70aeaf6ff0590112055cd242c827f1453dce8408"
+  },
+  {
+    "path": "Assets/XR/XRGeneralSettingsPerBuildTarget.asset",
+    "sha256": "bcccbe8414e21b6989815c3d345312f1ccf0d9be7d6d4d17671304174688acde"
+  },
+  {
+    "path": "Assets/XR/XRGeneralSettingsPerBuildTarget.asset.meta",
+    "sha256": "41d169ba0dc9322951d740f1feaf106b9e9b29938580e9a1ef8de08861513ad8"
+  },
+  {
+    "path": "Assets/XRI.meta",
+    "sha256": "6dc3ff831fd15bbc53ea11c12e9c5e9bb68c9da1a1a289344e28e776d97d522a"
+  },
+  {
+    "path": "Assets/XRI/Settings.meta",
+    "sha256": "5ed6c3c94b01385079f99f4ca6eb75a7bf1fbb1d6cb6a063bacc9a220d948980"
+  },
+  {
+    "path": "Assets/XRI/Settings/Resources.meta",
+    "sha256": "8c2b105d001b0d6b91e8214013e07a121f25f7d083f6d631d92eab4fa225fbc7"
+  },
+  {
+    "path": "Assets/XRI/Settings/Resources/InteractionLayerSettings.asset",
+    "sha256": "d816024d94d3969237a90ec80d77de13341bf0ddb75527649922a391745000a6"
+  },
+  {
+    "path": "Assets/XRI/Settings/Resources/InteractionLayerSettings.asset.meta",
+    "sha256": "b0934d4e8cb099bd93690b11449e3338cdde4c6e89cd89ec9ae06b25492aa119"
+  },
+  {
+    "path": "Assets/XRI/Settings/Resources/XRDeviceSimulatorSettings.asset",
+    "sha256": "2bcf4032dccdb60972e9a9f19b35b47f0979f7f25fab94f56dbbb3ff767218a8"
+  },
+  {
+    "path": "Assets/XRI/Settings/Resources/XRDeviceSimulatorSettings.asset.meta",
+    "sha256": "f1b4e682b45a00e78430b22011fd946bd1cd19da28485b3a68cebf6d1c536c49"
+  },
+  {
+    "path": "Assets/XRI/Settings/Resources/XRInteractionRuntimeSettings.asset",
+    "sha256": "621eee77a77bddd458addfb2c4e4264786b5eb846d5882ad45ee3fcd58084210"
+  },
+  {
+    "path": "Assets/XRI/Settings/Resources/XRInteractionRuntimeSettings.asset.meta",
+    "sha256": "b0d3573dfaaaa7eefc50aa6331a69f627c5f4b17419101a114051bd7d8746531"
+  },
+  {
+    "path": "Assets/XRI/Settings/XRInteractionEditorSettings.asset",
+    "sha256": "476c223ec4af4a61805c100afb7436fee514d610affe4682328e13ab2e9989b2"
+  },
+  {
+    "path": "Assets/XRI/Settings/XRInteractionEditorSettings.asset.meta",
+    "sha256": "a5f193f11b7d48fe347ccf777412120a0b78a1b8d54fb0dc69a2bea3c97ff929"
+  },
+  {
+    "path": "Packages/manifest.json",
+    "sha256": "144ad5d79d2b3c82e514967ceb0ece13196009e9fefb0750b4c7316379f4eb7b"
+  },
+  {
+    "path": "Packages/packages-lock.json",
+    "sha256": "c902e2e6c6bbf79dab466e53568c331802f8739cfa70b19d60b0b5aa25f926bb"
+  },
+  {
+    "path": "ProjectSettings/AndroidXRSettingsManager.asset",
+    "sha256": "7e2d21fe84d51430881b2fff04c8f1efbddb30ac1d51faa7970ee8b29d2c87d4"
+  },
+  {
+    "path": "ProjectSettings/AudioManager.asset",
+    "sha256": "f2ed914f70919b6434c647bd820850be731b408f0f0c31e3bf7f98c8cafb617f"
+  },
+  {
+    "path": "ProjectSettings/BurstAotSettings_Android.json",
+    "sha256": "606d5cdb0c0bfb280add0b78435466fd898c844d3e8848aa41989e95cb6e97ba"
+  },
+  {
+    "path": "ProjectSettings/ClusterInputManager.asset",
+    "sha256": "40e65dd214bf254955d2c8829ca8ce2130fd3510485560ce012e9a1ddd93e623"
+  },
+  {
+    "path": "ProjectSettings/CommonBurstAotSettings.json",
+    "sha256": "fc1437674d2b2f3be577f3e556e70bce300753d75e82a5adc8aef98d37a3a180"
+  },
+  {
+    "path": "ProjectSettings/DynamicsManager.asset",
+    "sha256": "c4959f39db07051c9aeb41c9e4995390b2086cee12b2dc5d4b0fa536f24fa201"
+  },
+  {
+    "path": "ProjectSettings/EditorBuildSettings.asset",
+    "sha256": "2141fce89f1fc1ef857061de97a0908163d504793e42d09911b03cefc5a6ad70"
+  },
+  {
+    "path": "ProjectSettings/EditorSettings.asset",
+    "sha256": "cd7d364af1b19553884a15f77e6794ba4733cf5dc23b1f3e446ec6fdce7b3794"
+  },
+  {
+    "path": "ProjectSettings/GraphicsSettings.asset",
+    "sha256": "4c45e133d2ad323533a52685b477b0dc85dd55d224c2c1f84900931a790a1a2e"
+  },
+  {
+    "path": "ProjectSettings/InputManager.asset",
+    "sha256": "f910a3f1f46764d993260a9d35599457ef1fd7367a15b8710350670773b00a2b"
+  },
+  {
+    "path": "ProjectSettings/MemorySettings.asset",
+    "sha256": "1e8379a461b10ae09f3f696911088c16875d63e87ed5f2d95df9e1892703f9fd"
+  },
+  {
+    "path": "ProjectSettings/MultiplayerManager.asset",
+    "sha256": "aba89fd1a1ddad182727ad82727e536d27372e90328a8196da2a4560398983dd"
+  },
+  {
+    "path": "ProjectSettings/NavMeshAreas.asset",
+    "sha256": "80106cfa7e6181a1928b142c075f3e510d527441e3d79bc83590e4ac91e7cd66"
+  },
+  {
+    "path": "ProjectSettings/PackageManagerSettings.asset",
+    "sha256": "235d23811d3118a1e997b73aced57b8843c35668106e7913c83ac83e3cdd7f6e"
+  },
+  {
+    "path": "ProjectSettings/Packages/com.unity.learn.iet-framework/Settings.json",
+    "sha256": "a9e4ce24607304dbdf55acf453705514a0402b2369db030471ca53d0a64a73ea"
+  },
+  {
+    "path": "ProjectSettings/Packages/com.unity.testtools.codecoverage/Settings.json",
+    "sha256": "a40f81b0dcc795e422f5ca0881fe7dad4e26cb8fdb33244a70f110835c1a8d44"
+  },
+  {
+    "path": "ProjectSettings/Physics2DSettings.asset",
+    "sha256": "d57a0fe55659c33879e8b70bc01c5ea9cdf082069dab649905c6c5138531e6eb"
+  },
+  {
+    "path": "ProjectSettings/PresetManager.asset",
+    "sha256": "29c125923fe6e29f90190d4fce1c82d660e7051546e2c9d02908d18c9cf2436c"
+  },
+  {
+    "path": "ProjectSettings/ProjectAuditorSettings.asset",
+    "sha256": "0e3f57977840a2797a2382bbddfb1ed682dba79ca9d363d6df62a3ef323e8598"
+  },
+  {
+    "path": "ProjectSettings/ProjectSettings.asset",
+    "sha256": "2d5913f1f7cdd38e3bae4bbf972a19e49dd37b75d597ea0a2e20f9b3fb78dbcb"
+  },
+  {
+    "path": "ProjectSettings/ProjectVersion.txt",
+    "sha256": "20b3bb74525d0fb3b0dc169a242e99f8a462f1bc7ae486767e2419b1fea4a39c"
+  },
+  {
+    "path": "ProjectSettings/QualitySettings.asset",
+    "sha256": "6265afcb9d23aa7335466494f1fed60d643d444abbe4980c1797679c1a886e34"
+  },
+  {
+    "path": "ProjectSettings/SceneTemplateSettings.json",
+    "sha256": "cc162d7cbfe1df7c0c126c3ebe69cc461c6ddba825a30559dc79efd7dafb0414"
+  },
+  {
+    "path": "ProjectSettings/ShaderGraphSettings.asset",
+    "sha256": "cdba1e5d65bcf6e3269d76ed3e60b6c21f98322002996642c9d74f1eb89f6b91"
+  },
+  {
+    "path": "ProjectSettings/TagManager.asset",
+    "sha256": "fe19e8834fcf7de3473ee504bc95f496265d39cb0d4777f99769fb421349314a"
+  },
+  {
+    "path": "ProjectSettings/TimelineSettings.asset",
+    "sha256": "1c63fbda5a79fb6a2ee33f5c664a234633dd0f9524e8669cb28dc82132047309"
+  },
+  {
+    "path": "ProjectSettings/TimeManager.asset",
+    "sha256": "1a83e54adbbda7c9f4851103a0c6ab7f6448a3343d4ea5b7620452fa08416ecd"
+  },
+  {
+    "path": "ProjectSettings/UnityConnectSettings.asset",
+    "sha256": "d6034acbef6c9e3179866486c31eab81fcbe5e7ed350ce71e0fa2b1449b77109"
+  },
+  {
+    "path": "ProjectSettings/URPProjectSettings.asset",
+    "sha256": "c317fe22b9488785c0611f0642429922e5d324430d929bffb41648130f30c218"
+  },
+  {
+    "path": "ProjectSettings/VersionControlSettings.asset",
+    "sha256": "e7bda45bf7a394745fee1316e6c71fa676004d591ad1f3aa247fd3e4ceb86071"
+  },
+  {
+    "path": "ProjectSettings/VFXManager.asset",
+    "sha256": "f066c6483919961332415ee64204f74fe52f38c02e82892eb02b7a5b2e381f0e"
+  },
+  {
+    "path": "ProjectSettings/XRPackageSettings.asset",
+    "sha256": "4cbc8f79d73d844f75ebe7c4d9dead01e72bd68e8ed901e926c7e58dd41d56e5"
+  },
+  {
+    "path": "ProjectSettings/XRSettings.asset",
+    "sha256": "f3eee3ecabe28cd2d5c5159f62beb1a4db27fac852f490c27b654a1638d87781"
+  }
+]

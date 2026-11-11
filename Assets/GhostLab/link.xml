@@ -1,0 +1,4 @@
+<linker>
+  <assembly fullname="GhostLab.Core" preserve="all" />
+  <assembly fullname="GhostLab.Runtime" preserve="all" />
+</linker>

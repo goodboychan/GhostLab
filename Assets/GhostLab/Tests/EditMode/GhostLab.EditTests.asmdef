@@ -1,0 +1,8 @@
+{
+  "name": "GhostLab.EditTests",
+  "references": ["GhostLab.Core", "GhostLab.Runtime"],
+  "includePlatforms": ["Editor"],
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll", "Newtonsoft.Json.dll"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}

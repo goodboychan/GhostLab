@@ -1,0 +1,20 @@
+{
+  "beforeSchema": 1,
+  "afterSchema": 2,
+  "draftsEquivalent": true,
+  "placementEquivalent": true,
+  "selectedTaskEquivalent": true,
+  "states": [
+    4,
+    4
+  ],
+  "elapsed": [
+    10.5,
+    10.5
+  ],
+  "heights": [
+    0.2824480295181274,
+    0.24988511800765992
+  ],
+  "recoveredBy": "Cold-loaded the previously verified v1 snapshot after preserving the first upgraded snapshot and confirming no intervening edits."
+}

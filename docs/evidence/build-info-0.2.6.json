@@ -1,0 +1,77 @@
+{
+  "generatedUtc": "2026-11-07T16:07:12.858897+00:00",
+  "app": "GhostLab",
+  "package": "com.ghostlab.workbench",
+  "version": "0.2.6",
+  "versionCode": 9,
+  "signing": "Android Debug certificate; apksigner verify passed; local testing build",
+  "unity": "6000.3.28f1",
+  "unityRevision": "8f082d2fe476",
+  "gitCommit": null,
+  "gitNote": "No Git repository existed in this workspace",
+  "apk": "Builds/GhostLab.apk",
+  "apkBytes": 54982565,
+  "apkSha256": "f16ae176f267d4d571df063e20d7bb78fc18de1e906d54ac65f3777fd217aa3d",
+  "sourceInputsSha256": "841701f2c9fb1b56d8ba413ff61f576607230864301cc2f9914dbfa21cca2e16",
+  "sourceInputFiles": 294,
+  "sourceHashMethod": "SHA256 of sorted UTF-8 newline-joined <sha256>  <relative path> entries; no final newline",
+  "platform": "Android",
+  "scriptingBackend": "IL2CPP",
+  "architectures": [
+    "ARM64"
+  ],
+  "minSdk": 32,
+  "targetSdk": 34,
+  "graphics": "Vulkan",
+  "colorSpace": "Linear",
+  "msaa": 4,
+  "renderScale": 1,
+  "editMode": {
+    "passed": 67,
+    "failed": 0,
+    "finishedUtc": "2026-11-07 16:03:25Z"
+  },
+  "playMode": {
+    "passed": 11,
+    "failed": 0,
+    "finishedUtc": "2026-11-07 16:04:59Z"
+  },
+  "deviceEvidence": {
+    "model": "Quest 2",
+    "androidApi": 34,
+    "version": "0.2.6",
+    "install": "Success",
+    "installedApkSha256": "f16ae176f267d4d571df063e20d7bb78fc18de1e906d54ac65f3777fd217aa3d",
+    "startLog": "Quest2-0.2.6-start.log",
+    "passthroughAndRange": "Quest2-0.2.5-live-room.log",
+    "jointAndTcp": "Quest2-0.2.2-live-joint-directions.json",
+    "session": "Quest2-0.2.6-session.json",
+    "wristCamera": "Quest2-0.2.6-wrist.json"
+  },
+  "notRun": [
+    "Multi-pose absolute SO-101 calibration",
+    "Full headset S0 recorded-run hand flow",
+    "Quest 3/3S and five-minute performance",
+    "Cable-disconnected complete flow",
+    "Five-user study or Competition submission",
+    "S2/S3 physical execution"
+  ],
+  "specification": {
+    "version": "1.2",
+    "archiveSha256": "6e69a37b3ffd51091b554ea4254d926943955f32d92b66ab1aab24177c783126",
+    "robotHost": "GX10"
+  },
+  "so101": {
+    "runId": "rollout_main012_1008_004335",
+    "samples": 1797,
+    "durationSeconds": 59.9751,
+    "mappingVerified": false,
+    "sourceUrdfSha256": "3a65d2d35e68a8d2f0c2cc176d19b884506543c93ba72980145b80abe276022c",
+    "readOnlyTestsPassed": 13,
+    "importerTestsPassed": 6,
+    "followerCalibrationMatched": 6,
+    "followerSource": "Follower-powered-read.json",
+    "questNetworkEvidence": "Quest2-S1-UDP.json",
+    "physicalTcpDifferenceCm": 33.905
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "analysisVersion": 1,
+  "cardId": "f471c08442ff4d0784bf2c69dd6714df",
+  "runId": "rollout_main012_1008_004335",
+  "sourceType": "Recorded",
+  "robotProfile": "so101-new-calib-a758567c-nominal-v1",
+  "mappingId": "lerobot-degrees-to-urdf-nominal-unverified-v1",
+  "modelHash": "3a65d2d35e68a8d2f0c2cc176d19b884506543c93ba72980145b80abe276022c",
+  "calibrationId": "c0065a1448284e2c2594438928cc150268e29b2aa5f55c3dbcd6cd18dc66b982",
+  "mappingVerified": false,
+  "start": 3.0,
+  "end": 12.6084,
+  "facts": [
+    {
+      "id": "e0",
+      "joint": "shoulder",
+      "kind": "turn_high",
+      "time": 6.7417,
+      "from": -28.7,
+      "value": 40.5,
+      "to": -12.1
+    },
+    {
+      "id": "e1",
+      "joint": "elbow",
+      "kind": "turn_low",
+      "time": 5.9417,
+      "from": 74.2,
+      "value": 41.3,
+      "to": 78.6
+    },
+    {
+      "id": "e2",
+      "joint": "gripper",
+      "kind": "turn_high",
+      "time": 4.2084,
+      "from": 1.3,
+      "value": 59.6,
+      "to": 38.6
+    },
+    {
+      "id": "e3",
+      "joint": "base",
+      "kind": "turn_low",
+      "time": 12.1417,
+      "from": 22.7,
+      "value": -21.8,
+      "to": -10.8
+    }
+  ],
+  "reply": {
+    "version": 1,
+    "model": "muse-ember-1.0",
+    "lines": [
+      {
+        "eventId": "e0",
+        "sentence": "Shoulder turned high at 40.5 degrees."
+      },
+      {
+        "eventId": "e3",
+        "sentence": "Base rotation turned low at -21.8 degrees."
+      }
+    ]
+  }
+}

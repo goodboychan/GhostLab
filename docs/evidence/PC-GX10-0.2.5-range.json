@@ -1,0 +1,83 @@
+{
+  "source": "PC, same GX10 observer used by Quest",
+  "queries": 12,
+  "validResponses": 11,
+  "first": {
+    "kind": "measured_outside_range",
+    "valid": true,
+    "robotId": "5AA9017076",
+    "sessionId": "7c672677c476486287a73a036773a733",
+    "sequence": 1,
+    "clockDomain": "gx10.monotonic.fda8587d-53ee-439b-97c5-ebd6916fd523",
+    "readStartMonotonicSeconds": 948646.262990319,
+    "robotMonotonicSeconds": 948646.269801476,
+    "sampledUtc": "2026-11-07T15:32:42.475430+00:00",
+    "profileId": "so101-new-calib-a758567c-nominal-v1",
+    "modelHash": "3a65d2d35e68a8d2f0c2cc176d19b884506543c93ba72980145b80abe276022c",
+    "mappingId": "lerobot-degrees-to-urdf-nominal-unverified-v1",
+    "calibrationId": "c0065a1448284e2c2594438928cc150268e29b2aa5f55c3dbcd6cd18dc66b982",
+    "jointSchema": "so101.arm5.rad.gripperPercent.v1",
+    "qMeasRad": [
+      0.17261498096647215,
+      1.533588208675457,
+      -1.490626257857135,
+      1.6655427719031601,
+      0.2738824364668025
+    ],
+    "gripperPercent": 30.52302888368462,
+    "mappingVerified": false,
+    "outsideRangeJoints": [
+      "elbow_flex"
+    ],
+    "ageSeconds": 0.03462974797002971,
+    "protocolVersion": 1,
+    "observerId": "9beda1dbdb6e4bb19a070e32497962cb",
+    "poll": 2
+  },
+  "last": {
+    "kind": "measured_outside_range",
+    "valid": true,
+    "robotId": "5AA9017076",
+    "sessionId": "7c672677c476486287a73a036773a733",
+    "sequence": 13,
+    "clockDomain": "gx10.monotonic.fda8587d-53ee-439b-97c5-ebd6916fd523",
+    "readStartMonotonicSeconds": 948647.467707766,
+    "robotMonotonicSeconds": 948647.477876988,
+    "sampledUtc": "2026-11-07T15:32:43.683503+00:00",
+    "profileId": "so101-new-calib-a758567c-nominal-v1",
+    "modelHash": "3a65d2d35e68a8d2f0c2cc176d19b884506543c93ba72980145b80abe276022c",
+    "mappingId": "lerobot-degrees-to-urdf-nominal-unverified-v1",
+    "calibrationId": "c0065a1448284e2c2594438928cc150268e29b2aa5f55c3dbcd6cd18dc66b982",
+    "jointSchema": "so101.arm5.rad.gripperPercent.v1",
+    "qMeasRad": [
+      0.17261498096647215,
+      1.533588208675457,
+      -1.490626257857135,
+      1.6655427719031601,
+      0.2738824364668025
+    ],
+    "gripperPercent": 30.52302888368462,
+    "mappingVerified": false,
+    "outsideRangeJoints": [
+      "elbow_flex"
+    ],
+    "ageSeconds": 0.03136609902139753,
+    "protocolVersion": 1,
+    "observerId": "9beda1dbdb6e4bb19a070e32497962cb",
+    "poll": 12
+  },
+  "kinds": [
+    "waiting",
+    "measured_outside_range",
+    "measured_outside_range",
+    "measured_outside_range",
+    "measured_outside_range",
+    "measured_outside_range",
+    "measured_outside_range",
+    "measured_outside_range",
+    "measured_outside_range",
+    "measured_outside_range",
+    "measured_outside_range",
+    "measured_outside_range"
+  ]
+}

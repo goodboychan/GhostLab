@@ -1,0 +1,172 @@
+{
+  "device": "Quest 2",
+  "app": "com.ghostlab.workbench",
+  "version": "0.5.0",
+  "appPid": "31366",
+  "method": "VrApi per-second app reports from the first Play on the matched Share interval; final APK; no video capture",
+  "startEpoch": 1794325102.324,
+  "wallSeconds": 300,
+  "reportingIntervals": 207,
+  "frameRateMean": 71.69,
+  "frameRateMedian": 72,
+  "frameRateMin": 16,
+  "appGpuMedianMs": 5.82,
+  "appGpuP95Ms": 6.36,
+  "sumReportedStale": 27,
+  "longestGapSeconds": 94.008,
+  "coverageNote": "No values assigned to missing app intervals. First 30 s matched replay, remainder free interaction.",
+  "actions": [
+    [
+      0.0,
+      "GhostLab action Record play"
+    ],
+    [
+      8.42,
+      "GhostLab action Record details"
+    ],
+    [
+      175.44,
+      "GhostLab action Simulation"
+    ],
+    [
+      179.14,
+      "GhostLab action Live monitor"
+    ],
+    [
+      180.69,
+      "GhostLab action Live wrist"
+    ],
+    [
+      186.66,
+      "GhostLab action Recenter"
+    ],
+    [
+      189.07,
+      "GhostLab action Recenter"
+    ],
+    [
+      191.99,
+      "GhostLab action Live recorded"
+    ],
+    [
+      195.29,
+      "GhostLab action Record play"
+    ],
+    [
+      199.28,
+      "GhostLab action Review library"
+    ],
+    [
+      201.66,
+      "GhostLab action Review card"
+    ],
+    [
+      201.66,
+      "GhostLab review opened 31c7bd290548440b8e6a7eaee6343d27 source=clip-48b800f2c0514afa8186cdbf9b0576f5 start=2.79 end=12.25 cursor=12.94 speed=0.25"
+    ],
+    [
+      204.14,
+      "GhostLab action Review library"
+    ],
+    [
+      207.56,
+      "GhostLab action Review tag"
+    ],
+    [
+      208.37,
+      "GhostLab action Review tag"
+    ],
+    [
+      209.02,
+      "GhostLab action Review tag"
+    ],
+    [
+      210.21,
+      "GhostLab action Review next"
+    ],
+    [
+      210.92,
+      "GhostLab action Review next"
+    ],
+    [
+      212.06,
+      "GhostLab action Review next"
+    ],
+    [
+      214.65,
+      "GhostLab action Review card"
+    ],
+    [
+      214.65,
+      "GhostLab review opened eedd6dc78e0d4f838604ebec926c4275 source=clip-48b800f2c0514afa8186cdbf9b0576f5 start=2.79 end=12.25 cursor=7.58 speed=0.25"
+    ],
+    [
+      215.79,
+      "GhostLab action Record tools"
+    ],
+    [
+      216.93,
+      "GhostLab action Record speed"
+    ],
+    [
+      223.01,
+      "GhostLab replay seek 12.23s id=clip-48b800f2c0514afa8186cdbf9b0576f5"
+    ],
+    [
+      224.63,
+      "GhostLab action Record in"
+    ],
+    [
+      227.84,
+      "GhostLab replay seek 17.95s id=clip-48b800f2c0514afa8186cdbf9b0576f5"
+    ],
+    [
+      229.24,
+      "GhostLab action Record out"
+    ],
+    [
+      231.92,
+      "GhostLab action Record tools"
+    ],
+    [
+      233.58,
+      "GhostLab action Record restart"
+    ],
+    [
+      234.26,
+      "GhostLab action Record play"
+    ],
+    [
+      264.88,
+      "GhostLab replay seek 12.96s id=clip-48b800f2c0514afa8186cdbf9b0576f5"
+    ],
+    [
+      266.16,
+      "GhostLab action Record live"
+    ],
+    [
+      270.09,
+      "GhostLab action Live details"
+    ],
+    [
+      272.61,
+      "GhostLab action Live details"
+    ],
+    [
+      277.07,
+      "GhostLab action Live side"
+    ],
+    [
+      277.92,
+      "GhostLab action Live side"
+    ],
+    [
+      280.19,
+      "GhostLab action Live side"
+    ],
+    [
+      285.26,
+      "GhostLab action Live side"
+    ]
+  ]
+}

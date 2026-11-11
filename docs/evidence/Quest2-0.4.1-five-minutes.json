@@ -1,0 +1,19 @@
+{
+  "version": "0.4.1",
+  "device": "Quest 2",
+  "source": "Meta VrApi per-second app process reports",
+  "windowBeginsAtFirstHandActionEpoch": 1794243959.528,
+  "requestedWallSeconds": 300,
+  "observedThroughEndOfWindow": true,
+  "appReportingIntervals": 200,
+  "secondsWithReport": 200,
+  "largestReportGapSeconds": 91.01,
+  "frameRateMean": 70.58,
+  "frameRateMedian": 72.0,
+  "frameRateMin": 2,
+  "appGpuMedianMs": 4.23,
+  "appGpuP95Ms": 5.31,
+  "sumReportedStale": 142,
+  "reportsBelowRefresh": 7,
+  "coverageNote": "System shell, off-head and cold-restart gaps do not produce GhostLab reporting intervals. No zero or synthetic FPS was assigned to missing intervals."
+}

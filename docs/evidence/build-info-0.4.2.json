@@ -1,0 +1,107 @@
+{
+  "generatedUtc": "2026-11-09T17:36:12.844098+00:00",
+  "app": "GhostLab",
+  "package": "com.ghostlab.workbench",
+  "version": "0.4.2",
+  "versionCode": 13,
+  "signing": "Android Debug certificate; apksigner verify passed; local testing build",
+  "unity": "6000.3.28f1",
+  "unityRevision": "8f082d2fe476",
+  "gitCommit": null,
+  "gitNote": "No Git repository existed in this workspace",
+  "apk": "Builds/GhostLab.apk",
+  "apkBytes": 55036495,
+  "apkSha256": "13ae53731111145dee2de3d117ce971de0c2691f14938eccca6048d722c68e2f",
+  "sourceInputsSha256": "31c3e5190d0375bd47455768c2e18b29b9c2b50430c3a57ed2229009b8723aa2",
+  "sourceInputFiles": 308,
+  "sourceHashMethod": "SHA256 of sorted UTF-8 newline-joined <sha256>  <relative path> entries; no final newline",
+  "platform": "Android",
+  "scriptingBackend": "IL2CPP",
+  "architectures": [
+    "ARM64"
+  ],
+  "minSdk": 32,
+  "targetSdk": 34,
+  "graphics": "Vulkan",
+  "colorSpace": "Linear",
+  "msaa": 4,
+  "renderScale": 1,
+  "editMode": {
+    "passed": 74,
+    "failed": 0,
+    "finishedUtc": "2026-11-09 17:17:11Z"
+  },
+  "playMode": {
+    "passed": 16,
+    "failed": 0,
+    "finishedUtc": "2026-11-09 17:17:53Z"
+  },
+  "deviceEvidence": {
+    "model": "Quest 2",
+    "androidApi": 34,
+    "version": "0.4.2",
+    "install": "Success",
+    "installedApkSha256": "13ae53731111145dee2de3d117ce971de0c2691f14938eccca6048d722c68e2f",
+    "startLog": "Quest2-0.4.2-start.log",
+    "passthroughAndRange": "Quest2-0.2.5-live-room.log",
+    "jointAndTcp": "Quest2-0.2.2-live-joint-directions.json",
+    "session": "Quest2-0.4.2-session.json",
+    "wristCamera": "Quest2-0.2.6-wrist.json",
+    "recordReview": "Quest2-0.4.2-review.json",
+    "fiveMinuteQuest2": "Quest2-0.4.2-five-minutes.json",
+    "calibration": "SO101-0.4.0-bench-errors.json"
+  },
+  "notRun": [
+    "Precision TCP calibration across the workspace",
+    "Quest 3/3S hardware and independent first-time participant",
+    "Dedicated physical hand-tracking loss during a drag",
+    "Cable-disconnected complete flow",
+    "Competition channel installation or external submission",
+    "S2/S3 physical execution"
+  ],
+  "specification": {
+    "version": "1.2",
+    "archiveSha256": "6e69a37b3ffd51091b554ea4254d926943955f32d92b66ab1aab24177c783126",
+    "robotHost": "GX10"
+  },
+  "so101": {
+    "runId": "rollout_main012_1008_004335",
+    "samples": 1797,
+    "durationSeconds": 59.9751,
+    "mappingVerified": false,
+    "sourceUrdfSha256": "3a65d2d35e68a8d2f0c2cc176d19b884506543c93ba72980145b80abe276022c",
+    "readOnlyTestsPassed": 13,
+    "importerTestsPassed": 6,
+    "followerCalibrationMatched": 6,
+    "followerSource": "Follower-powered-read.json",
+    "questNetworkEvidence": "Quest2-S1-UDP.json",
+    "historicalSinglePoseTcpDifferenceCm": 33.905,
+    "holdoutBeforeAfterCm": [
+      [
+        22.901,
+        7.63
+      ],
+      [
+        28.521,
+        19.051
+      ]
+    ]
+  },
+  "companyKit": {
+    "file": "GhostLab-Quest3-FirstUse-0.4.2.zip",
+    "archiveSha256": "33294d877a23a2a1f83367de6a4cfd6480a2a789dad175fc1f66a084bda9f03c",
+    "installedOn": "Quest 2",
+    "apkDeclaresQuest3": "eureka",
+    "apkDeclaresQuest3S": "quest3s",
+    "firstTimeParticipantCompleted": false,
+    "quest3HardwareTestCompleted": false
+  },
+  "video": {
+    "name": "GhostLab-Review-Demo.mp4",
+    "seconds": 60.5,
+    "frames": 1815,
+    "size": 22171006,
+    "sha256": "e9caa9064da13904e53e7f8cda850e8554772ecc99d51606b129633879ae29cd",
+    "sources": "Bench camera, Quest 2 live and review footage from 0.4.0 and 0.4.1; English burned-in captions"
+  }
+}

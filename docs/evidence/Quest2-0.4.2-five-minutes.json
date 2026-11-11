@@ -1,0 +1,26 @@
+{
+  "startEpoch": "1794245366",
+  "wallSeconds": 301.0540971,
+  "endEpoch": "1794245667",
+  "version": "0.4.2",
+  "device": "Quest 2",
+  "method": "VrApi reports scoped to GhostLab PIDs, Quest-FirstUse.ps1 -Action Measure -Minutes 5",
+  "appReportingIntervals": 297,
+  "secondsWithReport": 297,
+  "displayHz": [
+    72
+  ],
+  "medianFPS": 72.0,
+  "meanFPS": 71.98,
+  "minFPS": 60.0,
+  "appGpuMedianMs": 4.58,
+  "appGpuP95Ms": 5.03,
+  "sumReportedStale": 20,
+  "longestGapSeconds": 2.98,
+  "sourceDefinition": "https://developers.meta.com/horizon/documentation/native/android/ts-logcat-stats/",
+  "coverageNote": "Rates and GPU statistics describe the recorded intervals only. Shell/standby intervals without GhostLab reports are not imputed.",
+  "earlierFinalBuildRun": {
+    "requestedSeconds": 300,
+    "appReportingIntervals": 90
+  }
+}

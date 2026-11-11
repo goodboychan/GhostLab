@@ -1,0 +1,10 @@
+**
+!tools/
+!tools/motion_notes/
+!tools/motion_notes/gateway.py
+!tools/motion_notes/judge_service.py
+!Assets/
+!Assets/GhostLab/
+!Assets/GhostLab/Resources/
+!Assets/GhostLab/Resources/SO101/
+!Assets/GhostLab/Resources/SO101/run.json

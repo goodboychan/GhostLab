@@ -1,0 +1,63 @@
+{
+  "generatedUtc": "2026-11-06T15:43:35.7893353Z",
+  "app": "GhostLab",
+  "package": "com.ghostlab.workbench",
+  "version": "0.1.1",
+  "versionCode": 2,
+  "signing": "Android Debug certificate; apksigner verify passed; local testing build",
+  "unity": "6000.3.28f1",
+  "unityRevision": "8f082d2fe476",
+  "gitCommit": null,
+  "gitNote": "No Git repository existed in this workspace",
+  "apk": "Builds/GhostLab.apk",
+  "apkBytes": 48541214,
+  "apkSha256": "8e63138cbf8d0305c1fb39012cf6085df5feed86eeca5a5b724f120213aae3cf",
+  "sourceInputsSha256": "9e8d53aa46f4277118d44e094c008526c1d84ec83fbc0c98632d41bc1e0ea70e",
+  "sourceInputFiles": 220,
+  "sourceHashMethod": "SHA256 of sorted UTF-8 newline-joined <sha256>  <relative path> entries; no final newline",
+  "platform": "Android",
+  "scriptingBackend": "IL2CPP",
+  "architectures": [
+    "ARM64"
+  ],
+  "minSdk": 32,
+  "targetSdk": 34,
+  "graphics": "Vulkan",
+  "colorSpace": "Linear",
+  "msaa": 4,
+  "renderScale": 1,
+  "editMode": {
+    "passed": 30,
+    "failed": 0,
+    "finishedUtc": "2026-11-06 15:35:01Z"
+  },
+  "playMode": {
+    "passed": 2,
+    "failed": 0,
+    "finishedUtc": "2026-11-06 15:35:26Z"
+  },
+  "deviceEvidence": {
+    "model": "Quest 2",
+    "androidApi": 34,
+    "version": "0.1.1",
+    "install": "Success",
+    "installedApkSha256": "Matches local APK",
+    "log": "Quest2-0.1.1-regression-2026-11-07.log",
+    "humanHandOnlyFlow": "Right-hand Edit/Reset/Show issue/Undo/Preview/completion/save verified on 0.1.1",
+    "validation": "Blocked revision 627, then Pass revision 628",
+    "finalSavedState": "Both tasks Completed, elapsed 10.5",
+    "storageProbe": "Actual File.Replace and backup recovery verified on 0.1.0; startup probe output not retained in 0.1.1 bounded log",
+    "humanEvidence": "Quest2-human-observations-2026-11-07.json",
+    "priorVersionEvidence": "0.1.0: left Lift Over, right Higher Obstacle, both-completed cold reopen, Reset/Undo, headset interruption/Continue verified"
+  },
+  "notRun": [
+    "Quest 3",
+    "Quest 3S",
+    "Full both-preset control matrix for each hand, including Undo/Reset/reopen editing",
+    "Five-minute representative performance",
+    "Cable-disconnected complete flow",
+    "Five-user usability",
+    "Competition channel install",
+    "Demonstration video"
+  ]
+}

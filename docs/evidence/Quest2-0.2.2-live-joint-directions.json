@@ -1,0 +1,203 @@
+{
+  "dateKST": "2026-11-07",
+  "version": "GhostLab 0.2.2 / Quest 2 / GX10",
+  "followerUsbSerial": "5AA9017076",
+  "jointOrder": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll"
+  ],
+  "method": "Read-only observer. The operator moved the real arm. The PC cross-sampled the same publisher session. Quest logs report accepted counters and sequence, while the operator reports the direction of the rendered model.",
+  "jointChecks": [
+    {
+      "joint": "shoulder_pan",
+      "publisherSession": "614b588a09d745568097108515af50bf",
+      "comparedSequences": [
+        883,
+        1088
+      ],
+      "pcSamples": 206,
+      "sourceValueUnit": "degree",
+      "valueMinMax": [
+        -23.604,
+        28.879
+      ],
+      "span": 52.484,
+      "operatorObservation": "Pan이 같은 방향으로 돌았어요",
+      "appLogAnchors": [
+        "11-07 22:22:27.894 I/Unity   (  628): GhostLab live Live session=614b588a09d745568097108515af50bf seq=883 accepted=1 skipped=0 grip=0.8",
+        "11-07 22:22:37.904 I/Unity   (  628): GhostLab live Live session=614b588a09d745568097108515af50bf seq=982 accepted=99 skipped=1 grip=0.8",
+        "11-07 22:22:47.914 I/Unity   (  628): GhostLab live Live session=614b588a09d745568097108515af50bf seq=1082 accepted=199 skipped=1 grip=0.8",
+        "11-07 22:22:48.604 I/Unity   (  628): GhostLab live Disconnected session=614b588a09d745568097108515af50bf seq=1088 accepted=205 skipped=1 grip=0.8"
+      ]
+    },
+    {
+      "joint": "shoulder_lift",
+      "publisherSession": "614b588a09d745568097108515af50bf",
+      "comparedSequences": [
+        1514,
+        1609
+      ],
+      "pcSamples": 96,
+      "sourceValueUnit": "degree",
+      "valueMinMax": [
+        27.473,
+        76.088
+      ],
+      "span": 48.615,
+      "operatorObservation": "Lift도 같은 방향으로 올라가요",
+      "appLogAnchors": [
+        "11-07 22:23:31.401 I/Unity   (  628): GhostLab live Live session=614b588a09d745568097108515af50bf seq=1514 accepted=1 skipped=0 grip=0.8",
+        "11-07 22:23:41.017 I/Unity   (  628): GhostLab live Disconnected session=614b588a09d745568097108515af50bf seq=1609 accepted=95 skipped=1 grip=0.8"
+      ]
+    },
+    {
+      "joint": "elbow_flex",
+      "publisherSession": "dc3d14f461b942e3b708fc7ee1e057bf",
+      "comparedSequences": [
+        3843,
+        3929
+      ],
+      "pcSamples": 87,
+      "sourceValueUnit": "degree",
+      "valueMinMax": [
+        -52.088,
+        -15.253
+      ],
+      "span": 36.835,
+      "operatorObservation": "팔꿈치도 같은 방향으로 접혀요",
+      "appLogAnchors": [
+        "11-07 22:38:38.097 I/Unity   (  628): GhostLab live Live session=dc3d14f461b942e3b708fc7ee1e057bf seq=3843 accepted=1 skipped=0 grip=30.8",
+        "11-07 22:38:46.788 I/Unity   (  628): GhostLab live Disconnected session=dc3d14f461b942e3b708fc7ee1e057bf seq=3929 accepted=87 skipped=0 grip=30.8"
+      ]
+    }
+  ],
+  "interruption": {
+    "reason": "Three joints outside existing calibrated ranges; all six motors replied with torque flags zero, matched calibration and status register zero.",
+    "sampleUtc": "2026-11-07T13:25:40.669060+00:00",
+    "ticksMinMax": {
+      "shoulder_lift": [
+        2953,
+        875,
+        2880
+      ],
+      "elbow_flex": [
+        1363,
+        1500,
+        3285
+      ],
+      "gripper": [
+        2018,
+        2030,
+        3311
+      ]
+    },
+    "recoveredPublisherSession": "dc3d14f461b942e3b708fc7ee1e057bf"
+  },
+  "fixedJawReference": {
+    "nominalProfile": "so101-new-calib-a758567c-nominal-v1",
+    "urdfSha256": "3a65d2d35e68a8d2f0c2cc176d19b884506543c93ba72980145b80abe276022c",
+    "tcpLink": "gripper_frame_link",
+    "localToGripperLinkMm": [
+      -7.9,
+      -0.218121,
+      -98.1274
+    ],
+    "distanceAlongFingerBehindFixedJawNoseMm": 6.298,
+    "location": "Width center of the fixed jaw's inside surface in the pinned mesh."
+  },
+  "gripperDisplay": "Grip opening is reported in percent. In this APK the moving jaw is rendered at the URDF reference angle.",
+  "tcpComparison": {
+    "status": "Mismatch at one operator-confirmed matching pose",
+    "method": "Operator measured the fixed-jaw reference relative to the pan output pivot. Coordinates are forward, left, up. The operator recalls right for the lateral component; treat that sign as approximate.",
+    "reference": "gripper_frame_link, the fixed-jaw inside face about 6 mm behind the nose.",
+    "measurementResolution": "reported approximately in whole cm; ruler uncertainty not independently measured",
+    "modelHold": {
+      "session": "dc3d14f461b942e3b708fc7ee1e057bf",
+      "sequenceRange": [
+        8020,
+        8059
+      ],
+      "publisherUtc": [
+        "2026-11-07T13:45:36.627950+00:00",
+        "2026-11-07T13:45:40.552747+00:00"
+      ],
+      "samples": 40,
+      "durationSeconds": 3.925,
+      "modelTipFromPanPivotCm": [
+        20.316,
+        -6.269,
+        -11.512
+      ],
+      "modelSpreadCm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lastArmMeasuredRad": [
+        0.30303518880780667,
+        0.8461969955823057,
+        -0.280019858012277,
+        1.19142695751525,
+        -0.10203463319351465
+      ]
+    },
+    "physicalTipFromPanPivotCm": [
+      40,
+      -4,
+      16
+    ],
+    "modelMinusPhysicalCm": [
+      -19.684,
+      -2.269,
+      -27.512
+    ],
+    "axes": "forward, left, up",
+    "operatorMeasurement": "좌우 4cm, 앞, 40cm, 위 16cm. 같은자세였고, 오른쪽인거 같아.",
+    "euclideanDifferenceCm": 33.905
+  },
+  "awaitingPhysicalObservation": [],
+  "operatorOnlyJointChecks": [
+    {
+      "joint": "wrist_flex",
+      "direction": "same",
+      "operatorObservation": "Wrist와 Roll 모두 같은 방향이에요",
+      "instrumentation": "No isolated interval for this joint in the saved Quest and PC trace."
+    },
+    {
+      "joint": "wrist_roll",
+      "direction": "same",
+      "operatorObservation": "Wrist와 Roll 모두 같은 방향이에요",
+      "instrumentation": "No isolated interval for this joint in the saved Quest and PC trace."
+    }
+  ],
+  "gripperOpening": {
+    "operatorObservation": "팔을 받치고 집게를 벌린 채 유지하고 있어요",
+    "samples": [
+      {
+        "publisherSession": "614b588a09d745568097108515af50bf",
+        "sequence": 1609,
+        "measuredPercent": 0.78064012490242,
+        "questLog": "11-07 22:23:41.017 I/Unity   (  628): GhostLab live Disconnected session=614b588a09d745568097108515af50bf seq=1609 accepted=95 skipped=1 grip=0.8"
+      },
+      {
+        "publisherSession": "dc3d14f461b942e3b708fc7ee1e057bf",
+        "sequence": 3843,
+        "measuredPercent": 30.83528493364559,
+        "questLog": "11-07 22:38:38.097 I/Unity   (  628): GhostLab live Live session=dc3d14f461b942e3b708fc7ee1e057bf seq=3843 accepted=1 skipped=0 grip=30.8"
+      }
+    ]
+  },
+  "localTraces": [
+    {
+      "relativeToEvidence": "../../../SO101-integration/s1-directions-1794057663409.jsonl",
+      "sha256": "28fa585db9e1fb8ed29db3e33f94b10722b2093ce1592a7d0d06f4c1dba374da"
+    },
+    {
+      "relativeToEvidence": "../../../SO101-integration/s1-directions-1794057663409.quest.log",
+      "sha256": "d3c7d72a7092cbb9bb227b7aa2befdaa89c38233efbe803512b8fb90a1f29aad"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+openmv==1.0.7
+Pillow==10.2.0
+pyserial==3.5

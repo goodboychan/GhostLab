@@ -1,0 +1,78 @@
+{
+  "generatedUtc": "2026-11-07T11:51:14.9357669Z",
+  "app": "GhostLab",
+  "package": "com.ghostlab.workbench",
+  "version": "0.2.1",
+  "versionCode": 4,
+  "signing": "Android Debug certificate; apksigner verify passed; local testing build",
+  "unity": "6000.3.28f1",
+  "unityRevision": "8f082d2fe476",
+  "gitCommit": null,
+  "gitNote": "No Git repository existed in this workspace",
+  "apk": "Builds/GhostLab.apk",
+  "apkBytes": 54664850,
+  "apkSha256": "682c1b3dee89ad63e23371427cebdddd23537624a155ed48ac662c812e6bf4dc",
+  "sourceInputsSha256": "3cf5bcc3fbb8e5533b718c9cde16ece29a0a91b253eee8d61cdb69f4540fc780",
+  "sourceInputFiles": 285,
+  "sourceHashMethod": "SHA256 of sorted UTF-8 newline-joined <sha256>  <relative path> entries; no final newline",
+  "platform": "Android",
+  "scriptingBackend": "IL2CPP",
+  "architectures": [
+    "ARM64"
+  ],
+  "minSdk": 32,
+  "targetSdk": 34,
+  "graphics": "Vulkan",
+  "colorSpace": "Linear",
+  "msaa": 4,
+  "renderScale": 1,
+  "editMode": {
+    "passed": 65,
+    "failed": 0,
+    "finishedUtc": "2026-11-07 11:40:37Z"
+  },
+  "playMode": {
+    "passed": 7,
+    "failed": 0,
+    "finishedUtc": "2026-11-07 11:41:09Z"
+  },
+  "deviceEvidence": {
+    "model": "Quest 2",
+    "androidApi": 34,
+    "version": "0.2.1",
+    "install": "Success",
+    "installedApkSha256": "682c1b3dee89ad63e23371427cebdddd23537624a155ed48ac662c812e6bf4dc",
+    "appStartup": "OpenXR FOCUSED, real recording loaded, higher_obstacle completed fingerprint matched, storage probe PASS",
+    "log": "Quest2-0.2.1-start.log",
+    "migration": "Verified complete taskDrafts, placement and selected task against pre-update schema1 backup; both completed at 10.5 seconds",
+    "migrationEvidence": "Quest2-schema-migration.json",
+    "liveProtocol": "Validated actual GX10 data on PC and Quest Android shell; app transport/scene tested with loopback fixture",
+    "humanVisual": "0.2.0 black screen reported. In 0.2.1 the Quest Guardian dialog took foreground; optical workbench and Live joints confirmation after resolving the boundary is pending.",
+    "boundaryDiagnostic": "Quest2-boundary-focus.json"
+  },
+  "notRun": [
+    "Physical pose/TCP/gripper mapping validation",
+    "Headset visual confirmation of S0/S1 and black-screen recovery in 0.2.1",
+    "Quest 3/3S and five-minute performance",
+    "Cable-disconnected complete flow",
+    "Five-user study or Competition submission",
+    "S2/S3 physical execution"
+  ],
+  "specification": {
+    "version": "1.2",
+    "archiveSha256": "6e69a37b3ffd51091b554ea4254d926943955f32d92b66ab1aab24177c783126",
+    "robotHost": "GX10"
+  },
+  "so101": {
+    "runId": "rollout_main012_1008_004335",
+    "samples": 1797,
+    "durationSeconds": 59.9751,
+    "mappingVerified": false,
+    "sourceUrdfSha256": "3a65d2d35e68a8d2f0c2cc176d19b884506543c93ba72980145b80abe276022c",
+    "readOnlyTestsPassed": 11,
+    "importerTestsPassed": 6,
+    "followerCalibrationMatched": 6,
+    "followerSource": "Follower-powered-read.json",
+    "questNetworkEvidence": "Quest2-S1-UDP.json"
+  }
+}

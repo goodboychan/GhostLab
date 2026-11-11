@@ -1,0 +1,165 @@
+{
+  "date": "2026-11-10",
+  "reference": "Pan output pivot to fixed jaw inner center 6 mm behind nose. Forward, RIGHT, up in cm. Approximate ruler readings.",
+  "poseANote": "Operator also reported a 40 cm direct distance; xyz imply 44.8 cm. Direct distance is not used as another constraint. Reduced weight on A.",
+  "priorDegrees": [
+    0.0,
+    -7.35,
+    -19.1,
+    3.8,
+    -90.0
+  ],
+  "priorSource": "GX10 ~/workspace/neubius/sim/twin_calibration_v6.json; independent historical prior only; fixed roll zero is not identifiable from tip locations.",
+  "rows": [
+    {
+      "id": "A",
+      "use": "fit",
+      "radians": [
+        -0.05446961621608677,
+        0.6942958123318103,
+        -0.24779839489853556,
+        -0.04372912851150628,
+        0.27848550262590843
+      ],
+      "physical": [
+        40,
+        -3,
+        20
+      ],
+      "weight": 0.5,
+      "session": "d0968537d2b24861b8bc1742442cdc90",
+      "seq": [
+        1,
+        16
+      ],
+      "sampleUtc": "2026-11-09T16:27:58.262615+00:00",
+      "sampleCount": 16,
+      "maxSpreadDegrees": 0.0
+    },
+    {
+      "id": "B",
+      "use": "fit",
+      "radians": [
+        -0.02071379771597666,
+        1.5197790101981394,
+        -1.4461299516524446,
+        -1.0840220804694451,
+        0.26927937030769655
+      ],
+      "physical": [
+        33,
+        -3,
+        25
+      ],
+      "weight": 1.0,
+      "session": "8b95ba0eaa0743e49f41a8e9ce63152d",
+      "seq": [
+        1,
+        16
+      ],
+      "sampleUtc": "2026-11-09T16:31:04.959462+00:00",
+      "sampleCount": 16,
+      "maxSpreadDegrees": 0.08791208791208781
+    },
+    {
+      "id": "C",
+      "use": "fit",
+      "radians": [
+        -0.6145093322406409,
+        1.4108397777659656,
+        -1.4384581747206013,
+        0.48255476901293776,
+        0.2769511472395398
+      ],
+      "physical": [
+        39,
+        -22,
+        17
+      ],
+      "weight": 1.0,
+      "session": "30adb6345fd94af1bff445227be1f333",
+      "seq": [
+        1,
+        17
+      ],
+      "sampleUtc": "2026-11-09T16:33:02.563391+00:00",
+      "sampleCount": 16,
+      "maxSpreadDegrees": 0.17582417582418278
+    },
+    {
+      "id": "D",
+      "use": "fit",
+      "radians": [
+        0.27848550262590843,
+        1.452267373197919,
+        -1.255869883742733,
+        0.4886921905584123,
+        -0.3950965119899252
+      ],
+      "physical": [
+        40,
+        7,
+        13
+      ],
+      "weight": 1.0,
+      "session": "8307b6ad61ea48dab1fb96904c0896bb",
+      "seq": [
+        1,
+        16
+      ],
+      "sampleUtc": "2026-11-09T16:34:26.767293+00:00",
+      "sampleCount": 16,
+      "maxSpreadDegrees": 0.08791208791207866
+    },
+    {
+      "id": "E",
+      "use": "check",
+      "radians": [
+        0.049866550056980846,
+        1.320312809970216,
+        -1.255869883742733,
+        1.1453962959241906,
+        0.24166097335306103
+      ],
+      "physical": [
+        39,
+        0,
+        12
+      ],
+      "weight": 1.0,
+      "session": "75442596614d4e749b9a4437a6019cd8",
+      "seq": [
+        1,
+        16
+      ],
+      "sampleUtc": "2026-11-09T16:35:28.949475+00:00",
+      "sampleCount": 16,
+      "maxSpreadDegrees": 0.0
+    },
+    {
+      "id": "F",
+      "use": "check",
+      "radians": [
+        -1.0763503035376019,
+        1.2251827760153602,
+        -1.2650760160609447,
+        1.1300527420605042,
+        0.23552355180758644
+      ],
+      "physical": [
+        35,
+        -30,
+        15
+      ],
+      "weight": 1.0,
+      "session": "11e452c5309443bfb8efc8c3164bc3ac",
+      "seq": [
+        1,
+        16
+      ],
+      "sampleUtc": "2026-11-09T16:36:54.745552+00:00",
+      "sampleCount": 16,
+      "maxSpreadDegrees": 0.17582417582417006
+    }
+  ]
+}

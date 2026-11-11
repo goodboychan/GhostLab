@@ -1,0 +1,123 @@
+{
+  "hardware": "Quest 2, GX10 USB Follower and OpenMV, physical commands disabled",
+  "testedBuilds": {
+    "0.4.0": {
+      "sha256": "c0cedc90cc397828d751880c910edc5633832f9ba0ba6a7136a8c5aa02505681",
+      "version": "0.4.0",
+      "code": 11
+    },
+    "0.4.1": {
+      "sha256": "aa4f038491aee5dfeccb0c462c3134398dd29e715b74c0b90a320994f8f8fc58",
+      "version": "0.4.1",
+      "code": 12
+    },
+    "0.4.2": {
+      "installer": "Quest-FirstUse.ps1 from the extracted package",
+      "sha256": "13ae53731111145dee2de3d117ce971de0c2691f14938eccca6048d722c68e2f",
+      "code": 13,
+      "version": "0.4.2",
+      "device": "Quest 2"
+    }
+  },
+  "bookmarks": {
+    "createdOn": "0.4.0",
+    "savedCard": {
+      "version": 1,
+      "id": "eedd6dc78e0d4f838604ebec926c4275",
+      "runId": "clip-48b800f2c0514afa8186cdbf9b0576f5",
+      "tag": "Share",
+      "start": 2.794788940414215,
+      "end": 12.251633612289265,
+      "cursor": 7.580642202939266,
+      "speed": 0.25,
+      "duration": 19.94490755791776,
+      "savedUtc": "2026-11-09T16:54:34.793422Z"
+    },
+    "offlineColdLaunchOn0_4_0": true,
+    "offlineRouteResult": "RTNETLINK answers: Network is unreachable",
+    "wifiRestored": true,
+    "pinnedClipEqualsOriginalIncludingEverySample": true,
+    "pinnedSamples": 199,
+    "bothRecentSlotsReplacedOn": "0.4.1",
+    "reopenedSessionRunId": "clip-48b800f2c0514afa8186cdbf9b0576f5",
+    "reopenedSessionReviewId": "eedd6dc78e0d4f838604ebec926c4275",
+    "reopenedSessionCursor": 7.580642202939266,
+    "operatorConfirmedAfterBothSlotsRotated": true
+  },
+  "captures": {
+    "interruptedOn0_4_1": {
+      "reason": "Headset paused",
+      "seconds": 0.6999006590340286,
+      "samples": 8
+    },
+    "fullOn0_4_1": {
+      "seconds": 19.977410200983286,
+      "samples": 200,
+      "rollSpanDeg": 10.989
+    },
+    "manualStopOn0_4_2": {
+      "secondsFromLog": 3.52,
+      "samples": 36,
+      "operatorConfirmedExplicitReconnectAndSeparateStop": true
+    }
+  },
+  "geometry": {
+    "trainingPoses": 4,
+    "holdoutPoses": 2,
+    "untouchedPoseErrorsCm": [
+      [
+        22.901,
+        7.63
+      ],
+      [
+        28.521,
+        19.051
+      ]
+    ],
+    "mappingVerified": false,
+    "note": "Nominal and corrected absolute errors from the same fixed-jaw reference. These are approximate ruler measurements, not a precision TCP calibration.",
+    "workbenchCameraCapture": {
+      "observerSamples": 1089,
+      "validPercentMinMax": [
+        0.39032006245121,
+        72.91178766588602
+      ],
+      "outsideGripperTicksMinMax": [
+        2007,
+        2022
+      ],
+      "closedMidOpenOperatorCompared": true,
+      "rollSpanDegDuringBenchCameraTake": 0.967
+    }
+  },
+  "ui": {
+    "whiteTimelineVisuallyBelowArmConfirmed": true,
+    "observedOverlapOn": "0.4.0",
+    "detailTextAfterRecenterConfirmedOn": "0.4.1",
+    "lostDragRegression": "PlayMode simulated tracking loss and reacquisition; dedicated physical drag-loss test pending"
+  },
+  "automated": {
+    "editMode": 74,
+    "playMode": 16,
+    "importer": 6
+  },
+  "fiveMinuteDeviceReport": "Quest2-0.4.2-five-minutes.json",
+  "companyKit": {
+    "file": "GhostLab-Quest3-FirstUse-0.4.2.zip",
+    "archiveSha256": "33294d877a23a2a1f83367de6a4cfd6480a2a789dad175fc1f66a084bda9f03c",
+    "installedOn": "Quest 2",
+    "apkDeclaresQuest3": "eureka",
+    "apkDeclaresQuest3S": "quest3s",
+    "firstTimeParticipantCompleted": false,
+    "quest3HardwareTestCompleted": false
+  },
+  "video": {
+    "name": "GhostLab-Review-Demo.mp4",
+    "seconds": 60.5,
+    "frames": 1815,
+    "size": 22171006,
+    "sha256": "e9caa9064da13904e53e7f8cda850e8554772ecc99d51606b129633879ae29cd",
+    "sources": "Bench camera, Quest 2 live and review footage from 0.4.0 and 0.4.1; English burned-in captions"
+  },
+  "competitionChannelInstallVerified": false
+}

@@ -1,0 +1,131 @@
+{
+  "test": "PRD v1.2 S1 - physical Follower elbow change displayed in Quest Live monitor",
+  "app": {
+    "device": "Quest 2",
+    "version": "0.2.2",
+    "versionCode": 5
+  },
+  "hardware": {
+    "robot": "SO-101 Follower",
+    "usbSerial": "5AA9017076",
+    "publisherHost": "GX10",
+    "publisherSession": "846586e1186d4008bdac8d14dda1a47f",
+    "torqueFlagsBeforeManualMotion": {
+      "sampledUtc": "2026-11-07T13:09:28.476101+00:00",
+      "ids1to6": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "method": "The operator moved the physical arm by hand. A second read-only OBS1 observer on the PC sampled the same GX10 publisher as the Quest. Match by publisher session and sequence. Joint angles below are the publisher measurements. The Quest log records accepted counters and sequence; the headset operator confirmed the visible model and number.",
+  "jointOrder": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll"
+  ],
+  "preObservationBaseline": {
+    "sequence": 1,
+    "publisherSampledUtc": "2026-11-07T13:10:04.360489+00:00",
+    "armMeasuredRad": [
+      0.9014337894915768,
+      0.7740822924229795,
+      -0.1373248070799934,
+      0.9827546249691148,
+      -0.10203463319351465
+    ],
+    "elbowDegrees": -7.868
+  },
+  "samplesAtQuestLogSequences": [
+    {
+      "sequence": 592,
+      "publisherSampledUtc": "2026-11-07T13:11:03.703930+00:00",
+      "armMeasuredRad": [
+        0.8998994341052082,
+        0.9735484926509029,
+        -0.4135087766263489,
+        0.9934951126736952,
+        -0.10203463319351465
+      ],
+      "elbowDegrees": -23.692
+    },
+    {
+      "sequence": 691,
+      "publisherSampledUtc": "2026-11-07T13:11:13.649939+00:00",
+      "armMeasuredRad": [
+        0.8998994341052082,
+        0.9735484926509029,
+        -0.4135087766263489,
+        0.9934951126736952,
+        -0.10203463319351465
+      ],
+      "elbowDegrees": -23.692
+    },
+    {
+      "sequence": 787,
+      "publisherSampledUtc": "2026-11-07T13:11:23.293106+00:00",
+      "armMeasuredRad": [
+        0.4733486366947259,
+        1.2497324621972583,
+        -0.9520675172417419,
+        1.3740152484931185,
+        -0.10203463319351465
+      ],
+      "elbowDegrees": -54.549
+    }
+  ],
+  "reception": {
+    "firstSequence": 592,
+    "lastSequence": 787,
+    "questAccepted": 195,
+    "skippedSequences": 1,
+    "matchingRangeSamplesOnPC": 196,
+    "questLogLocalTimezone": "Asia/Seoul"
+  },
+  "motion": {
+    "elbowStartDegrees": -23.692,
+    "elbowEndDegrees": -54.549,
+    "elbowEndpointChangeDegrees": -30.857,
+    "lowestPublisherSampleInRange": {
+      "sequence": 729,
+      "publisherSampledUtc": "2026-11-07T13:11:17.465410+00:00",
+      "armMeasuredRad": [
+        0.8600061940596235,
+        0.9704797818781656,
+        -0.9643423603326912,
+        1.3740152484931185,
+        -0.10203463319351465
+      ],
+      "elbowDegrees": -55.253
+    },
+    "heldWithinOneDegreeAtEndSeconds": 6.03
+  },
+  "questLogLines": [
+    "11-07 22:11:04.890 I/Unity   (  628): GhostLab action Live reconnect",
+    "11-07 22:11:04.918 I/Unity   (  628): GhostLab live Live session=846586e1186d4008bdac8d14dda1a47f seq=592 accepted=1 skipped=0 grip=0.8",
+    "11-07 22:11:14.929 I/Unity   (  628): GhostLab live Live session=846586e1186d4008bdac8d14dda1a47f seq=691 accepted=100 skipped=0 grip=0.8",
+    "11-07 22:11:24.626 I/Unity   (  628): GhostLab live Disconnected session=846586e1186d4008bdac8d14dda1a47f seq=787 accepted=195 skipped=1 grip=0.8"
+  ],
+  "operatorObservation": "모델과 Elbow 숫자가 함께 움직여요",
+  "scope": "Visible elbow response in this movement. Several joints moved. Full axis, zero and TCP alignment were not measured.",
+  "end": {
+    "publisherLoggedSessionClosed": true,
+    "serialOwnerAfterLease": null
+  },
+  "localTraces": [
+    {
+      "relativeToEvidence": "../../../SO101-integration/s1-follow-1794057008534.jsonl",
+      "sha256": "a299b83a3804abc1fe461001f747d333bb2c48b2b1dbfc24df9c0aeee0306716"
+    },
+    {
+      "relativeToEvidence": "../../../SO101-integration/s1-follow-1794057008534-quest.log",
+      "sha256": "2b12ec147513e1358714d201e1da813860c2405759bcab35e304f5044f471276"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+GhostLab | Hands-only evaluator instructions
+
+Sit down facing the workbench and pinch Try motion notes.
+Pinch 4.21s to find the gripper reversal or 12.61s to find the wrist bend. The arm pauses at the original pose and the corresponding joint briefly turns gold.
+Choose Replay moment to see the motion on either side at quarter speed.
+Open Saved reviews, choose a tag and select Save range to keep your own review. Use Review tools to pick different start and end points.
+
+The included Meta notes were generated from this recorded interval and work offline. Fresh ranges also have on-device notes. A paired GX10 generates new Meta notes when connected.

@@ -1,0 +1,21 @@
+{
+  "sourceRun": "clip-48b800f2c0514afa8186cdbf9b0576f5",
+  "frames": 900,
+  "durationSeconds": 30,
+  "rate": 30,
+  "view": "Unity PlayMode camera, fixed pose, identical render matrices and source times for both versions",
+  "sameTimeAndTipCsvSha256": "b79485e67284421dbddd2ea452f24f007070639e2c835603fbf644bcbb794070",
+  "posesSeconds": {
+    "extended": 19.4,
+    "folded": 0.55,
+    "turned": 6.2
+  },
+  "poses": {
+    "name": "GhostLab-0.5.0-Poses.jpg",
+    "sha256": "1c35627068762e28769f75a097036247b3cc747c40dc3e0ffe7ba5cbae6e4d69"
+  },
+  "video": {
+    "name": "GhostLab-0.5.0-Render-Comparison.mp4",
+    "sha256": "567d6e3c03884fa257f68cb4ed765a20d4f40fd03c38583c17224f2d05c57124"
+  }
+}

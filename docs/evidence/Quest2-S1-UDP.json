@@ -1,0 +1,102 @@
+{
+  "evidence": "Quest 2 Android shell UDP request, independent of application UI",
+  "address": "192.168.50.215",
+  "count": 4,
+  "measured": 3,
+  "frames": [
+    {
+      "kind": "waiting",
+      "valid": false,
+      "protocolVersion": 1,
+      "observerId": "dae280dace164a4492ad6f96a2c68205",
+      "poll": 1
+    },
+    {
+      "kind": "measured",
+      "valid": true,
+      "robotId": "5AA9017076",
+      "sessionId": "bb84d4052d6449789c333b6c5e47b410",
+      "sequence": 11,
+      "clockDomain": "gx10.monotonic.fda8587d-53ee-439b-97c5-ebd6916fd523",
+      "readStartMonotonicSeconds": 933478.558229262,
+      "robotMonotonicSeconds": 933478.571537388,
+      "sampledUtc": "2026-11-07T20:19:54.777157+09:00",
+      "profileId": "so101-new-calib-a758567c-nominal-v1",
+      "modelHash": "3a65d2d35e68a8d2f0c2cc176d19b884506543c93ba72980145b80abe276022c",
+      "mappingId": "lerobot-degrees-to-urdf-nominal-unverified-v1",
+      "calibrationId": "c0065a1448284e2c2594438928cc150268e29b2aa5f55c3dbcd6cd18dc66b982",
+      "jointSchema": "so101.arm5.rad.gripperPercent.v1",
+      "qMeasRad": [
+        0.9014337894915768,
+        0.7740822924229795,
+        -0.1373248070799934,
+        0.9842889803554834,
+        -0.10203463319351465
+      ],
+      "gripperPercent": 0.78064012490242,
+      "mappingVerified": false,
+      "ageSeconds": 0.06504098093137145,
+      "protocolVersion": 1,
+      "observerId": "dae280dace164a4492ad6f96a2c68205",
+      "poll": 2
+    },
+    {
+      "kind": "measured",
+      "valid": true,
+      "robotId": "5AA9017076",
+      "sessionId": "bb84d4052d6449789c333b6c5e47b410",
+      "sequence": 22,
+      "clockDomain": "gx10.monotonic.fda8587d-53ee-439b-97c5-ebd6916fd523",
+      "readStartMonotonicSeconds": 933479.661951515,
+      "robotMonotonicSeconds": 933479.67230317,
+      "sampledUtc": "2026-11-07T20:19:55.877924+09:00",
+      "profileId": "so101-new-calib-a758567c-nominal-v1",
+      "modelHash": "3a65d2d35e68a8d2f0c2cc176d19b884506543c93ba72980145b80abe276022c",
+      "mappingId": "lerobot-degrees-to-urdf-nominal-unverified-v1",
+      "calibrationId": "c0065a1448284e2c2594438928cc150268e29b2aa5f55c3dbcd6cd18dc66b982",
+      "jointSchema": "so101.arm5.rad.gripperPercent.v1",
+      "qMeasRad": [
+        0.9014337894915768,
+        0.7740822924229795,
+        -0.1373248070799934,
+        0.9842889803554834,
+        -0.10203463319351465
+      ],
+      "gripperPercent": 0.78064012490242,
+      "mappingVerified": false,
+      "ageSeconds": 0.039969819015823305,
+      "protocolVersion": 1,
+      "observerId": "dae280dace164a4492ad6f96a2c68205",
+      "poll": 3
+    },
+    {
+      "kind": "measured",
+      "valid": true,
+      "robotId": "5AA9017076",
+      "sessionId": "bb84d4052d6449789c333b6c5e47b410",
+      "sequence": 33,
+      "clockDomain": "gx10.monotonic.fda8587d-53ee-439b-97c5-ebd6916fd523",
+      "readStartMonotonicSeconds": 933480.768094718,
+      "robotMonotonicSeconds": 933480.775602463,
+      "sampledUtc": "2026-11-07T20:19:56.981225+09:00",
+      "profileId": "so101-new-calib-a758567c-nominal-v1",
+      "modelHash": "3a65d2d35e68a8d2f0c2cc176d19b884506543c93ba72980145b80abe276022c",
+      "mappingId": "lerobot-degrees-to-urdf-nominal-unverified-v1",
+      "calibrationId": "c0065a1448284e2c2594438928cc150268e29b2aa5f55c3dbcd6cd18dc66b982",
+      "jointSchema": "so101.arm5.rad.gripperPercent.v1",
+      "qMeasRad": [
+        0.9014337894915768,
+        0.7740822924229795,
+        -0.1373248070799934,
+        0.9842889803554834,
+        -0.10203463319351465
+      ],
+      "gripperPercent": 0.78064012490242,
+      "mappingVerified": false,
+      "ageSeconds": 0.00642033398617059,
+      "protocolVersion": 1,
+      "observerId": "dae280dace164a4492ad6f96a2c68205",
+      "poll": 4
+    }
+  ]
+}

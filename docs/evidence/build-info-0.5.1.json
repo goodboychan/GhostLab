@@ -1,0 +1,107 @@
+{
+  "generatedUtc": "2026-11-10T16:18:39.531144+00:00",
+  "app": "GhostLab",
+  "package": "com.ghostlab.workbench",
+  "version": "0.5.1",
+  "versionCode": 15,
+  "signing": "Android Debug certificate; apksigner verify passed; local testing build",
+  "unity": "6000.3.28f1",
+  "unityRevision": "8f082d2fe476",
+  "gitCommit": null,
+  "gitNote": "No Git repository existed in this workspace",
+  "apk": "Builds/GhostLab.apk",
+  "apkBytes": 55085953,
+  "apkSha256": "894ce139b1d3cc6a87daa02d02f78fe486fba580b9b461b98fdb19a5b467e246",
+  "sourceInputsSha256": "01d0225cd39bf6060206a8639d206e804599bc4c3cec962d9b11252bd8c8c348",
+  "sourceInputFiles": 320,
+  "sourceHashMethod": "SHA256 of sorted UTF-8 newline-joined <sha256>  <relative path> entries; no final newline",
+  "platform": "Android",
+  "scriptingBackend": "IL2CPP",
+  "architectures": [
+    "ARM64"
+  ],
+  "minSdk": 32,
+  "targetSdk": 34,
+  "graphics": "Vulkan",
+  "colorSpace": "Linear",
+  "msaa": 4,
+  "renderScale": 1,
+  "editMode": {
+    "passed": 74,
+    "failed": 0,
+    "finishedUtc": "2026-11-10 16:08:51Z"
+  },
+  "playMode": {
+    "passed": 18,
+    "failed": 0,
+    "finishedUtc": "2026-11-10 16:09:41Z"
+  },
+  "deviceEvidence": {
+    "model": "Quest 2",
+    "version": "0.5.1",
+    "installedApkSha256": "894ce139b1d3cc6a87daa02d02f78fe486fba580b9b461b98fdb19a5b467e246",
+    "metaLoop": "Quest2-0.5.1-meta-loop.json",
+    "session": "Quest2-0.5.1-session.json",
+    "startLog": "Quest2-0.5.1-start.log",
+    "rendererReference": "Quest2-0.5.0-render.json",
+    "fiveMinuteReferenceVersion": "0.5.0",
+    "calibration": "SO101-0.5.0-F-recheck.json"
+  },
+  "notRun": [
+    "Company Quest 3 first-time participant",
+    "Competition-channel install and permissions",
+    "Physical tracing of the logo",
+    "S2/S3 physical execution"
+  ],
+  "specification": {
+    "version": "1.2",
+    "archiveSha256": "6e69a37b3ffd51091b554ea4254d926943955f32d92b66ab1aab24177c783126",
+    "robotHost": "GX10"
+  },
+  "so101": {
+    "runId": "rollout_main012_1008_004335",
+    "samples": 1797,
+    "durationSeconds": 59.9751,
+    "mappingVerified": false,
+    "sourceUrdfSha256": "3a65d2d35e68a8d2f0c2cc176d19b884506543c93ba72980145b80abe276022c",
+    "readOnlyTestsPassed": 13,
+    "importerTestsPassed": 6,
+    "followerCalibrationMatched": 6,
+    "followerSource": "Follower-powered-read.json",
+    "questNetworkEvidence": "Quest2-S1-UDP.json",
+    "holdoutEcm": 7.63,
+    "holdoutFcm": {
+      "initial": 19.051,
+      "repeat": 18.233
+    }
+  },
+  "companyKit": {
+    "name": "GhostLab-Quest3-FirstUse-0.5.1.zip",
+    "sha256": "02b5861c41ebca241e1072fec765877fee43256dc16df436b4c22bcbed7bbd2c",
+    "quest2InstallSha256": "894ce139b1d3cc6a87daa02d02f78fe486fba580b9b461b98fdb19a5b467e246"
+  },
+  "video": {
+    "name": "GhostLab-0.5.1-Meta-Loop.mp4",
+    "seconds": 20.833333333333332,
+    "frames": 625,
+    "rate": 30,
+    "unityFrames": 421,
+    "headsetCuts": [
+      {
+        "start": 68.5,
+        "duration": 6.8,
+        "caption": "On Quest 2, the wearer replays a selected section of the same loop at quarter speed."
+      }
+    ],
+    "version": "0.5.1",
+    "language": "English",
+    "sha256": "b59dda22c3a99a108dfa683938e5ccb6586321ae583f9fb4c3ca721c92a301e9",
+    "questCapture": {
+      "questFile": "com.ghostlab.workbench-20261111-011308-0.mp4",
+      "size": 33926540,
+      "modifiedDeviceEpoch": 1794327275,
+      "releaseInstallEpoch": 1794327144
+    },
+    "sourceCaptureSha256": "13fc562130930204a1ac31dc555eb2baddf218b34280e22ca1c22f19f6b8dfb2"
+  }
+}

@@ -1,0 +1,505 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="74" result="Passed" total="74" passed="74" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-09 17:17:10Z" end-time="2026-11-09 17:17:11Z" duration="1.2800969">
+  <test-suite type="TestSuite" id="1000" name="GhostLab" fullname="GhostLab" runstate="Runnable" testcasecount="74" result="Passed" start-time="2026-11-09 17:17:10Z" end-time="2026-11-09 17:17:11Z" duration="1.280097" total="74" passed="74" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1087" name="GhostLab.EditTests.dll" fullname="C:/Users/kcsgo/Documents/Codex/2026-11-06/wl-3/outputs/GhostLab/Library/ScriptAssemblies/GhostLab.EditTests.dll" runstate="Runnable" testcasecount="74" result="Passed" start-time="2026-11-09 17:17:10Z" end-time="2026-11-09 17:17:11Z" duration="1.272787" total="74" passed="74" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="71668" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1088" name="GhostLab" fullname="GhostLab" runstate="Runnable" testcasecount="74" result="Passed" start-time="2026-11-09 17:17:10Z" end-time="2026-11-09 17:17:11Z" duration="1.271828" total="74" passed="74" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1089" name="Tests" fullname="GhostLab.Tests" runstate="Runnable" testcasecount="74" result="Passed" start-time="2026-11-09 17:17:10Z" end-time="2026-11-09 17:17:11Z" duration="1.270922" total="74" passed="74" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="DomainTests" fullname="GhostLab.Tests.DomainTests" classname="GhostLab.Tests.DomainTests" runstate="Runnable" testcasecount="30" result="Passed" start-time="2026-11-09 17:17:10Z" end-time="2026-11-09 17:17:11Z" duration="0.913141" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1011" name="BudgetExhaustionAndJointLimitsCannotPass" fullname="GhostLab.Tests.DomainTests.BudgetExhaustionAndJointLimitsCannotPass" methodname="BudgetExhaustionAndJointLimitsCannotPass" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="1523466796" result="Passed" start-time="2026-11-09 17:17:10Z" end-time="2026-11-09 17:17:10Z" duration="0.017741" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1024" name="ColdLoadRevalidatesPausedReplayAndFingerprintMismatchResets" fullname="GhostLab.Tests.DomainTests.ColdLoadRevalidatesPausedReplayAndFingerprintMismatchResets" methodname="ColdLoadRevalidatesPausedReplayAndFingerprintMismatchResets" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="482577401" result="Passed" start-time="2026-11-09 17:17:10Z" end-time="2026-11-09 17:17:10Z" duration="0.152093" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1030" name="CompletedWorkReopensAtRestWithoutLosingResult" fullname="GhostLab.Tests.DomainTests.CompletedWorkReopensAtRestWithoutLosingResult" methodname="CompletedWorkReopensAtRestWithoutLosingResult" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="1644398782" result="Passed" start-time="2026-11-09 17:17:10Z" end-time="2026-11-09 17:17:10Z" duration="0.039464" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1029" name="CompletionRequiresReplayAndDetachesAtEvaluatedTcp" fullname="GhostLab.Tests.DomainTests.CompletionRequiresReplayAndDetachesAtEvaluatedTcp" methodname="CompletionRequiresReplayAndDetachesAtEvaluatedTcp" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="347634546" result="Passed" start-time="2026-11-09 17:17:10Z" end-time="2026-11-09 17:17:10Z" duration="0.027483" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1007" name="ContentHasFailurePassAndUnreachable" fullname="GhostLab.Tests.DomainTests.ContentHasFailurePassAndUnreachable" classname="GhostLab.Tests.DomainTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-11-09 17:17:10Z" end-time="2026-11-09 17:17:10Z" duration="0.057285" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1002" name="ContentHasFailurePassAndUnreachable(0,0.1d,Blocked)" fullname="GhostLab.Tests.DomainTests.ContentHasFailurePassAndUnreachable(0,0.1d,Blocked)" methodname="ContentHasFailurePassAndUnreachable" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="689397900" result="Passed" start-time="2026-11-09 17:17:10Z" end-time="2026-11-09 17:17:10Z" duration="0.010290" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1003" name="ContentHasFailurePassAndUnreachable(1,0.1d,Blocked)" fullname="GhostLab.Tests.DomainTests.ContentHasFailurePassAndUnreachable(1,0.1d,Blocked)" methodname="ContentHasFailurePassAndUnreachable" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="73660599" result="Passed" start-time="2026-11-09 17:17:10Z" end-time="2026-11-09 17:17:10Z" duration="0.010054" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1004" name="ContentHasFailurePassAndUnreachable(0,0.24d,Pass)" fullname="GhostLab.Tests.DomainTests.ContentHasFailurePassAndUnreachable(0,0.24d,Pass)" methodname="ContentHasFailurePassAndUnreachable" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="1737111316" result="Passed" start-time="2026-11-09 17:17:10Z" end-time="2026-11-09 17:17:10Z" duration="0.014640" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1005" name="ContentHasFailurePassAndUnreachable(1,0.28d,Pass)" fullname="GhostLab.Tests.DomainTests.ContentHasFailurePassAndUnreachable(1,0.28d,Pass)" methodname="ContentHasFailurePassAndUnreachable" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="1731065285" result="Passed" start-time="2026-11-09 17:17:10Z" end-time="2026-11-09 17:17:10Z" duration="0.018742" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1006" name="ContentHasFailurePassAndUnreachable(0,0.57d,Unreachable)" fullname="GhostLab.Tests.DomainTests.ContentHasFailurePassAndUnreachable(0,0.57d,Unreachable)" methodname="ContentHasFailurePassAndUnreachable" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="1787000858" result="Passed" start-time="2026-11-09 17:17:10Z" end-time="2026-11-09 17:17:10Z" duration="0.000194" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1034" name="CorruptionUnknownSchemaAndInvalidNumbersRecover" fullname="GhostLab.Tests.DomainTests.CorruptionUnknownSchemaAndInvalidNumbersRecover" methodname="CorruptionUnknownSchemaAndInvalidNumbersRecover" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="1152071122" result="Passed" start-time="2026-11-09 17:17:10Z" end-time="2026-11-09 17:17:10Z" duration="0.029841" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1017" name="DragUndoAndResetAreSingleReversibleCommands" fullname="GhostLab.Tests.DomainTests.DragUndoAndResetAreSingleReversibleCommands" methodname="DragUndoAndResetAreSingleReversibleCommands" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="1396792090" result="Passed" start-time="2026-11-09 17:17:10Z" end-time="2026-11-09 17:17:10Z" duration="0.049868" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1028" name="EditDuringRestoreCannotBeOverriddenByPendingValidation" fullname="GhostLab.Tests.DomainTests.EditDuringRestoreCannotBeOverriddenByPendingValidation" classname="GhostLab.Tests.DomainTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-09 17:17:10Z" end-time="2026-11-09 17:17:11Z" duration="0.079047" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1026" name="EditDuringRestoreCannotBeOverriddenByPendingValidation(False)" fullname="GhostLab.Tests.DomainTests.EditDuringRestoreCannotBeOverriddenByPendingValidation(False)" methodname="EditDuringRestoreCannotBeOverriddenByPendingValidation" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="984675723" result="Passed" start-time="2026-11-09 17:17:10Z" end-time="2026-11-09 17:17:11Z" duration="0.039470" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1027" name="EditDuringRestoreCannotBeOverriddenByPendingValidation(True)" fullname="GhostLab.Tests.DomainTests.EditDuringRestoreCannotBeOverriddenByPendingValidation(True)" methodname="EditDuringRestoreCannotBeOverriddenByPendingValidation" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="826397488" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.038846" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1014" name="EditingAfterIssueReplayReleasesPreviewLock" fullname="GhostLab.Tests.DomainTests.EditingAfterIssueReplayReleasesPreviewLock" classname="GhostLab.Tests.DomainTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.093713" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1012" name="EditingAfterIssueReplayReleasesPreviewLock(False)" fullname="GhostLab.Tests.DomainTests.EditingAfterIssueReplayReleasesPreviewLock(False)" methodname="EditingAfterIssueReplayReleasesPreviewLock" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="953937105" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.048815" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1013" name="EditingAfterIssueReplayReleasesPreviewLock(True)" fullname="GhostLab.Tests.DomainTests.EditingAfterIssueReplayReleasesPreviewLock(True)" methodname="EditingAfterIssueReplayReleasesPreviewLock" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="472004513" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.044218" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1008" name="EvaluatorIsOrderIndependentAndUsesCartesianSegments" fullname="GhostLab.Tests.DomainTests.EvaluatorIsOrderIndependentAndUsesCartesianSegments" methodname="EvaluatorIsOrderIndependentAndUsesCartesianSegments" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="1259390178" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.000951" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1031" name="FailedWriteCannotLaterBecomeSaved" fullname="GhostLab.Tests.DomainTests.FailedWriteCannotLaterBecomeSaved" methodname="FailedWriteCannotLaterBecomeSaved" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="44062679" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.022299" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1015" name="FingerprintCoversGeometryTaskAndEdits" fullname="GhostLab.Tests.DomainTests.FingerprintCoversGeometryTaskAndEdits" methodname="FingerprintCoversGeometryTaskAndEdits" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="1507761321" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.000900" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1010" name="InitialIssueStopsAndAllowsImmediateHandleEditing" fullname="GhostLab.Tests.DomainTests.InitialIssueStopsAndAllowsImmediateHandleEditing" methodname="InitialIssueStopsAndAllowsImmediateHandleEditing" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="272004821" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.010091" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1023" name="LifecycleIsIdempotentAndNeverAutoResumes" fullname="GhostLab.Tests.DomainTests.LifecycleIsIdempotentAndNeverAutoResumes" methodname="LifecycleIsIdempotentAndNeverAutoResumes" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="677218702" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.025266" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1018" name="LostDragRetainsCandidateWithoutCommitting" fullname="GhostLab.Tests.DomainTests.LostDragRetainsCandidateWithoutCommitting" methodname="LostDragRetainsCandidateWithoutCommitting" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="926918508" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.039720" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1009" name="MiddleOfTransferCollisionIsDetected" fullname="GhostLab.Tests.DomainTests.MiddleOfTransferCollisionIsDetected" methodname="MiddleOfTransferCollisionIsDetected" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="1613580441" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.010569" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1020" name="PassingRecoveredPreviewAcceptsExactlyOneCommand" fullname="GhostLab.Tests.DomainTests.PassingRecoveredPreviewAcceptsExactlyOneCommand" methodname="PassingRecoveredPreviewAcceptsExactlyOneCommand" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="1457527967" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.024745" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1022" name="PauseAndEditHaveDifferentReplaySemantics" fullname="GhostLab.Tests.DomainTests.PauseAndEditHaveDifferentReplaySemantics" methodname="PauseAndEditHaveDifferentReplaySemantics" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="898377580" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.024867" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1033" name="PlacementRoundTripDoesNotChangeCanonicalPath" fullname="GhostLab.Tests.DomainTests.PlacementRoundTripDoesNotChangeCanonicalPath" methodname="PlacementRoundTripDoesNotChangeCanonicalPath" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="836907749" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.002289" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1032" name="PresetsPreserveIndependentDrafts" fullname="GhostLab.Tests.DomainTests.PresetsPreserveIndependentDrafts" methodname="PresetsPreserveIndependentDrafts" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="246355781" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.086291" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1025" name="SecondColdLaunchDuringRevalidationPreservesPausedProgress" fullname="GhostLab.Tests.DomainTests.SecondColdLaunchDuringRevalidationPreservesPausedProgress" methodname="SecondColdLaunchDuringRevalidationPreservesPausedProgress" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="1905377435" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.039442" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1016" name="StaleReportCannotReplaceNewerEdit" fullname="GhostLab.Tests.DomainTests.StaleReportCannotReplaceNewerEdit" methodname="StaleReportCannotReplaceNewerEdit" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="495566195" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.010331" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1021" name="TrackingRequiresNeutralThenFreshPinch" fullname="GhostLab.Tests.DomainTests.TrackingRequiresNeutralThenFreshPinch" methodname="TrackingRequiresNeutralThenFreshPinch" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="1903269070" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.000556" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1019" name="UndoBeforeRegrabAndResetPreserveRecoveredSemantics" fullname="GhostLab.Tests.DomainTests.UndoBeforeRegrabAndResetPreserveRecoveredSemantics" methodname="UndoBeforeRegrabAndResetPreserveRecoveredSemantics" classname="GhostLab.Tests.DomainTests" runstate="Runnable" seed="743789402" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.052195" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1035" name="LiveCaptureTests" fullname="GhostLab.Tests.LiveCaptureTests" classname="GhostLab.Tests.LiveCaptureTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.116876" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1039" name="ANewSessionOrTimeLimitCannotExtendACapture" fullname="GhostLab.Tests.LiveCaptureTests.ANewSessionOrTimeLimitCannotExtendACapture" methodname="ANewSessionOrTimeLimitCannotExtendACapture" classname="GhostLab.Tests.LiveCaptureTests" runstate="Runnable" seed="656284882" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.003275" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1038" name="CapturesSourceTimeQualityAndNeverBridgesMissingSamples" fullname="GhostLab.Tests.LiveCaptureTests.CapturesSourceTimeQualityAndNeverBridgesMissingSamples" methodname="CapturesSourceTimeQualityAndNeverBridgesMissingSamples" classname="GhostLab.Tests.LiveCaptureTests" runstate="Runnable" seed="488983481" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.004126" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1041" name="DamagedReplacementOrInvalidCaptureKeepsThePreviousClip" fullname="GhostLab.Tests.LiveCaptureTests.DamagedReplacementOrInvalidCaptureKeepsThePreviousClip" methodname="DamagedReplacementOrInvalidCaptureKeepsThePreviousClip" classname="GhostLab.Tests.LiveCaptureTests" runstate="Runnable" seed="1063109564" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.046853" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1037" name="MissingSourceCannotPublishADanglingReview" fullname="GhostLab.Tests.LiveCaptureTests.MissingSourceCannotPublishADanglingReview" methodname="MissingSourceCannotPublishADanglingReview" classname="GhostLab.Tests.LiveCaptureTests" runstate="Runnable" seed="470388559" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.004586" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1036" name="SavedRangePinsOriginalAcrossTwoSlotRotationsAndKeepsExactCursor" fullname="GhostLab.Tests.LiveCaptureTests.SavedRangePinsOriginalAcrossTwoSlotRotationsAndKeepsExactCursor" methodname="SavedRangePinsOriginalAcrossTwoSlotRotationsAndKeepsExactCursor" classname="GhostLab.Tests.LiveCaptureTests" runstate="Runnable" seed="407062876" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.055530" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1040" name="SelectedIntervalAndQuarterSpeedUseOnePlaybackClock" fullname="GhostLab.Tests.LiveCaptureTests.SelectedIntervalAndQuarterSpeedUseOnePlaybackClock" methodname="SelectedIntervalAndQuarterSpeedUseOnePlaybackClock" classname="GhostLab.Tests.LiveCaptureTests" runstate="Runnable" seed="1969200767" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.000618" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1042" name="LiveMonitorTests" fullname="GhostLab.Tests.LiveMonitorTests" classname="GhostLab.Tests.LiveMonitorTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.009136" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1044" name="ClientPauseAndOldSourceSamplesFreezeLastPose" fullname="GhostLab.Tests.LiveMonitorTests.ClientPauseAndOldSourceSamplesFreezeLastPose" methodname="ClientPauseAndOldSourceSamplesFreezeLastPose" classname="GhostLab.Tests.LiveMonitorTests" runstate="Runnable" seed="817070119" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.003972" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1043" name="DuplicatesAndOutOfOrderFramesDoNotRefreshOrReplaceThePose" fullname="GhostLab.Tests.LiveMonitorTests.DuplicatesAndOutOfOrderFramesDoNotRefreshOrReplaceThePose" methodname="DuplicatesAndOutOfOrderFramesDoNotRefreshOrReplaceThePose" classname="GhostLab.Tests.LiveMonitorTests" runstate="Runnable" seed="963153146" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.000326" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1049" name="LiveSessionCannotRestoreNetworkAccessOrChangeDemoArmDraft" fullname="GhostLab.Tests.LiveMonitorTests.LiveSessionCannotRestoreNetworkAccessOrChangeDemoArmDraft" methodname="LiveSessionCannotRestoreNetworkAccessOrChangeDemoArmDraft" classname="GhostLab.Tests.LiveMonitorTests" runstate="Runnable" seed="2066248040" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.001324" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1045" name="NewSessionRestartsSequenceAndRetiredSessionCannotReturn" fullname="GhostLab.Tests.LiveMonitorTests.NewSessionRestartsSequenceAndRetiredSessionCannotReturn" methodname="NewSessionRestartsSequenceAndRetiredSessionCannotReturn" classname="GhostLab.Tests.LiveMonitorTests" runstate="Runnable" seed="190717796" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.000295" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1047" name="OutOfRangeFeedbackUpdatesThePoseAndExpiresLikeNormalFeedback" fullname="GhostLab.Tests.LiveMonitorTests.OutOfRangeFeedbackUpdatesThePoseAndExpiresLikeNormalFeedback" methodname="OutOfRangeFeedbackUpdatesThePoseAndExpiresLikeNormalFeedback" classname="GhostLab.Tests.LiveMonitorTests" runstate="Runnable" seed="518160641" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.000438" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1048" name="UnknownChannelsOrClippedGripperValuesCannotMasqueradeAsMeasured" fullname="GhostLab.Tests.LiveMonitorTests.UnknownChannelsOrClippedGripperValuesCannotMasqueradeAsMeasured" methodname="UnknownChannelsOrClippedGripperValuesCannotMasqueradeAsMeasured" classname="GhostLab.Tests.LiveMonitorTests" runstate="Runnable" seed="1890636473" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.000421" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1046" name="WrongModelClockObserverOrMissingChannelCannotLookLive" fullname="GhostLab.Tests.LiveMonitorTests.WrongModelClockObserverOrMissingChannelCannotLookLive" methodname="WrongModelClockObserverOrMissingChannelCannotLookLive" classname="GhostLab.Tests.LiveMonitorTests" runstate="Runnable" seed="842318480" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.000304" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1050" name="RecordedCoordinatesTests" fullname="GhostLab.Tests.RecordedCoordinatesTests" classname="GhostLab.Tests.RecordedCoordinatesTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.006418" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1063" name="JawDisplayUsesMeasuredAnchorsAndKeepsOutOfRangeTicksBounded" fullname="GhostLab.Tests.RecordedCoordinatesTests.JawDisplayUsesMeasuredAnchorsAndKeepsOutOfRangeTicksBounded" methodname="JawDisplayUsesMeasuredAnchorsAndKeepsOutOfRangeTicksBounded" classname="GhostLab.Tests.RecordedCoordinatesTests" runstate="Runnable" seed="112927436" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.001220" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1062" name="JointRotationUsesLocalAxisBeforeOriginAndCorrectReflectionSign" fullname="GhostLab.Tests.RecordedCoordinatesTests.JointRotationUsesLocalAxisBeforeOriginAndCorrectReflectionSign" classname="GhostLab.Tests.RecordedCoordinatesTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.002445" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1058" name="JointRotationUsesLocalAxisBeforeOriginAndCorrectReflectionSign(0.6d,1,0,0)" fullname="GhostLab.Tests.RecordedCoordinatesTests.JointRotationUsesLocalAxisBeforeOriginAndCorrectReflectionSign(0.6d,1,0,0)" methodname="JointRotationUsesLocalAxisBeforeOriginAndCorrectReflectionSign" classname="GhostLab.Tests.RecordedCoordinatesTests" runstate="Runnable" seed="2086902089" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.001646" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1059" name="JointRotationUsesLocalAxisBeforeOriginAndCorrectReflectionSign(-0.8d,0,1,0)" fullname="GhostLab.Tests.RecordedCoordinatesTests.JointRotationUsesLocalAxisBeforeOriginAndCorrectReflectionSign(-0.8d,0,1,0)" methodname="JointRotationUsesLocalAxisBeforeOriginAndCorrectReflectionSign" classname="GhostLab.Tests.RecordedCoordinatesTests" runstate="Runnable" seed="1578490187" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.000072" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1060" name="JointRotationUsesLocalAxisBeforeOriginAndCorrectReflectionSign(1.1d,0,0,1)" fullname="GhostLab.Tests.RecordedCoordinatesTests.JointRotationUsesLocalAxisBeforeOriginAndCorrectReflectionSign(1.1d,0,0,1)" methodname="JointRotationUsesLocalAxisBeforeOriginAndCorrectReflectionSign" classname="GhostLab.Tests.RecordedCoordinatesTests" runstate="Runnable" seed="2040559439" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.000053" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1061" name="JointRotationUsesLocalAxisBeforeOriginAndCorrectReflectionSign(0.7d,2,-3,4)" fullname="GhostLab.Tests.RecordedCoordinatesTests.JointRotationUsesLocalAxisBeforeOriginAndCorrectReflectionSign(0.7d,2,-3,4)" methodname="JointRotationUsesLocalAxisBeforeOriginAndCorrectReflectionSign" classname="GhostLab.Tests.RecordedCoordinatesTests" runstate="Runnable" seed="285819945" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.000047" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1051" name="RosBasisMapsForwardLeftUpAndChangesHandedness" fullname="GhostLab.Tests.RecordedCoordinatesTests.RosBasisMapsForwardLeftUpAndChangesHandedness" methodname="RosBasisMapsForwardLeftUpAndChangesHandedness" classname="GhostLab.Tests.RecordedCoordinatesTests" runstate="Runnable" seed="981680983" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.000368" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1057" name="UrdfRpyConjugationMatchesIndependentRosMatrix" fullname="GhostLab.Tests.RecordedCoordinatesTests.UrdfRpyConjugationMatchesIndependentRosMatrix" classname="GhostLab.Tests.RecordedCoordinatesTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.001323" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1052" name="UrdfRpyConjugationMatchesIndependentRosMatrix(0,0,0)" fullname="GhostLab.Tests.RecordedCoordinatesTests.UrdfRpyConjugationMatchesIndependentRosMatrix(0,0,0)" methodname="UrdfRpyConjugationMatchesIndependentRosMatrix" classname="GhostLab.Tests.RecordedCoordinatesTests" runstate="Runnable" seed="1220234958" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.000329" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1053" name="UrdfRpyConjugationMatchesIndependentRosMatrix(0.5d,-0.7d,1.2d)" fullname="GhostLab.Tests.RecordedCoordinatesTests.UrdfRpyConjugationMatchesIndependentRosMatrix(0.5d,-0.7d,1.2d)" methodname="UrdfRpyConjugationMatchesIndependentRosMatrix" classname="GhostLab.Tests.RecordedCoordinatesTests" runstate="Runnable" seed="2114758624" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.000082" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1054" name="UrdfRpyConjugationMatchesIndependentRosMatrix(1.5707963267949d,0,0)" fullname="GhostLab.Tests.RecordedCoordinatesTests.UrdfRpyConjugationMatchesIndependentRosMatrix(1.5707963267949d,0,0)" methodname="UrdfRpyConjugationMatchesIndependentRosMatrix" classname="GhostLab.Tests.RecordedCoordinatesTests" runstate="Runnable" seed="2014647089" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.000057" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1055" name="UrdfRpyConjugationMatchesIndependentRosMatrix(0,1.5707963267949d,0)" fullname="GhostLab.Tests.RecordedCoordinatesTests.UrdfRpyConjugationMatchesIndependentRosMatrix(0,1.5707963267949d,0)" methodname="UrdfRpyConjugationMatchesIndependentRosMatrix" classname="GhostLab.Tests.RecordedCoordinatesTests" runstate="Runnable" seed="355087286" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.000073" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1056" name="UrdfRpyConjugationMatchesIndependentRosMatrix(0,0,1.5707963267949d)" fullname="GhostLab.Tests.RecordedCoordinatesTests.UrdfRpyConjugationMatchesIndependentRosMatrix(0,0,1.5707963267949d)" methodname="UrdfRpyConjugationMatchesIndependentRosMatrix" classname="GhostLab.Tests.RecordedCoordinatesTests" runstate="Runnable" seed="1550413748" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.000053" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1064" name="RecordedRunTests" fullname="GhostLab.Tests.RecordedRunTests" classname="GhostLab.Tests.RecordedRunTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.005450" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1071" name="EditingSourceOrReturnedArraysCannotChangeAnExistingPlayback" fullname="GhostLab.Tests.RecordedRunTests.EditingSourceOrReturnedArraysCannotChangeAnExistingPlayback" methodname="EditingSourceOrReturnedArraysCannotChangeAnExistingPlayback" classname="GhostLab.Tests.RecordedRunTests" runstate="Runnable" seed="673262628" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.000555" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1070" name="EndpointsClampWithActualSampleTimeWithoutExtrapolating" fullname="GhostLab.Tests.RecordedRunTests.EndpointsClampWithActualSampleTimeWithoutExtrapolating" methodname="EndpointsClampWithActualSampleTimeWithoutExtrapolating" classname="GhostLab.Tests.RecordedRunTests" runstate="Runnable" seed="287155402" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.000671" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1067" name="LongOrMissingIntervalsNeverBecomeMeasuredMotion" fullname="GhostLab.Tests.RecordedRunTests.LongOrMissingIntervalsNeverBecomeMeasuredMotion" methodname="LongOrMissingIntervalsNeverBecomeMeasuredMotion" classname="GhostLab.Tests.RecordedRunTests" runstate="Runnable" seed="1009236854" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.000309" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1072" name="MalformedTimesUnitsChannelsAndUnknownSchemasAreRejected" fullname="GhostLab.Tests.RecordedRunTests.MalformedTimesUnitsChannelsAndUnknownSchemasAreRejected" methodname="MalformedTimesUnitsChannelsAndUnknownSchemasAreRejected" classname="GhostLab.Tests.RecordedRunTests" runstate="Runnable" seed="1016928427" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.001259" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1065" name="MeasuredInterpolationAndHeldTargetKeepDifferentMeanings" fullname="GhostLab.Tests.RecordedRunTests.MeasuredInterpolationAndHeldTargetKeepDifferentMeanings" methodname="MeasuredInterpolationAndHeldTargetKeepDifferentMeanings" classname="GhostLab.Tests.RecordedRunTests" runstate="Runnable" seed="972308328" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.000358" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1068" name="MissingTargetIsNotCopiedFromMeasuredAndChannelsFailIndependently" fullname="GhostLab.Tests.RecordedRunTests.MissingTargetIsNotCopiedFromMeasuredAndChannelsFailIndependently" methodname="MissingTargetIsNotCopiedFromMeasuredAndChannelsFailIndependently" classname="GhostLab.Tests.RecordedRunTests" runstate="Runnable" seed="2003664865" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.000289" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1069" name="PauseSuspendAndResumeNeverAutoplay" fullname="GhostLab.Tests.RecordedRunTests.PauseSuspendAndResumeNeverAutoplay" methodname="PauseSuspendAndResumeNeverAutoplay" classname="GhostLab.Tests.RecordedRunTests" runstate="Runnable" seed="2111309639" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.000312" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1066" name="SeekEvaluatesExactSamplesWithoutPriorPlaybackOrEvents" fullname="GhostLab.Tests.RecordedRunTests.SeekEvaluatesExactSamplesWithoutPriorPlaybackOrEvents" methodname="SeekEvaluatesExactSamplesWithoutPriorPlaybackOrEvents" classname="GhostLab.Tests.RecordedRunTests" runstate="Runnable" seed="1428422843" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.000363" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1073" name="SchemaMigrationTests" fullname="GhostLab.Tests.SchemaMigrationTests" classname="GhostLab.Tests.SchemaMigrationTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.217456" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1074" name="BothCompletedPlansFromTheActualLegacyQuestSaveCanReopen" fullname="GhostLab.Tests.SchemaMigrationTests.BothCompletedPlansFromTheActualLegacyQuestSaveCanReopen" methodname="BothCompletedPlansFromTheActualLegacyQuestSaveCanReopen" classname="GhostLab.Tests.SchemaMigrationTests" runstate="Runnable" seed="41095089" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.041616" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1085" name="FutureSchemaIsPreservedWhenOlderAppLoadsAndAutosaves" fullname="GhostLab.Tests.SchemaMigrationTests.FutureSchemaIsPreservedWhenOlderAppLoadsAndAutosaves" methodname="FutureSchemaIsPreservedWhenOlderAppLoadsAndAutosaves" classname="GhostLab.Tests.SchemaMigrationTests" runstate="Runnable" seed="972898405" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.022332" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1081" name="IncompleteVersionTwoMetadataIsRejected" fullname="GhostLab.Tests.SchemaMigrationTests.IncompleteVersionTwoMetadataIsRejected" classname="GhostLab.Tests.SchemaMigrationTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.009088" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1078" name="IncompleteVersionTwoMetadataIsRejected(&quot;sourceMode&quot;)" fullname="GhostLab.Tests.SchemaMigrationTests.IncompleteVersionTwoMetadataIsRejected(&quot;sourceMode&quot;)" methodname="IncompleteVersionTwoMetadataIsRejected" classname="GhostLab.Tests.SchemaMigrationTests" runstate="Runnable" seed="1195250265" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.002502" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1079" name="IncompleteVersionTwoMetadataIsRejected(&quot;selectedRunId&quot;)" fullname="GhostLab.Tests.SchemaMigrationTests.IncompleteVersionTwoMetadataIsRejected(&quot;selectedRunId&quot;)" methodname="IncompleteVersionTwoMetadataIsRejected" classname="GhostLab.Tests.SchemaMigrationTests" runstate="Runnable" seed="2136724223" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.001880" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1080" name="IncompleteVersionTwoMetadataIsRejected(&quot;recordedPlaybackSeconds&quot;)" fullname="GhostLab.Tests.SchemaMigrationTests.IncompleteVersionTwoMetadataIsRejected(&quot;recordedPlaybackSeconds&quot;)" methodname="IncompleteVersionTwoMetadataIsRejected" classname="GhostLab.Tests.SchemaMigrationTests" runstate="Runnable" seed="1217583553" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.001758" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1076" name="LegacyExtensionsCannotRestoreRecordedOrPhysicalExecutionIntent" fullname="GhostLab.Tests.SchemaMigrationTests.LegacyExtensionsCannotRestoreRecordedOrPhysicalExecutionIntent" methodname="LegacyExtensionsCannotRestoreRecordedOrPhysicalExecutionIntent" classname="GhostLab.Tests.SchemaMigrationTests" runstate="Runnable" seed="100924544" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.003189" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1075" name="LegacyMigrationPreservesBothDraftsRecoveryHistoryAndPlacement" fullname="GhostLab.Tests.SchemaMigrationTests.LegacyMigrationPreservesBothDraftsRecoveryHistoryAndPlacement" methodname="LegacyMigrationPreservesBothDraftsRecoveryHistoryAndPlacement" classname="GhostLab.Tests.SchemaMigrationTests" runstate="Runnable" seed="1951482509" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.035782" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1082" name="RecordedMetadataRejectsUnknownSourceMissingRunAndInvalidTimes" fullname="GhostLab.Tests.SchemaMigrationTests.RecordedMetadataRejectsUnknownSourceMissingRunAndInvalidTimes" methodname="RecordedMetadataRejectsUnknownSourceMissingRunAndInvalidTimes" classname="GhostLab.Tests.SchemaMigrationTests" runstate="Runnable" seed="791342623" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.000573" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1077" name="RecordedSelectionAndCursorRoundTripWithoutExecutionState" fullname="GhostLab.Tests.SchemaMigrationTests.RecordedSelectionAndCursorRoundTripWithoutExecutionState" methodname="RecordedSelectionAndCursorRoundTripWithoutExecutionState" classname="GhostLab.Tests.SchemaMigrationTests" runstate="Runnable" seed="581552202" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.001657" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1083" name="SourceSwitchPreservesDemoDraftPausesPreviewAndRejectsLateValidation" fullname="GhostLab.Tests.SchemaMigrationTests.SourceSwitchPreservesDemoDraftPausesPreviewAndRejectsLateValidation" methodname="SourceSwitchPreservesDemoDraftPausesPreviewAndRejectsLateValidation" classname="GhostLab.Tests.SchemaMigrationTests" runstate="Runnable" seed="750418196" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.063175" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1084" name="SourceSwitchPreservesInterruptedDragForLaterUndo" fullname="GhostLab.Tests.SchemaMigrationTests.SourceSwitchPreservesInterruptedDragForLaterUndo" methodname="SourceSwitchPreservesInterruptedDragForLaterUndo" classname="GhostLab.Tests.SchemaMigrationTests" runstate="Runnable" seed="73073019" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.025009" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1086" name="WritingLegacyPayloadUpgradesItAndKeepsOriginalAsBackup" fullname="GhostLab.Tests.SchemaMigrationTests.WritingLegacyPayloadUpgradesItAndKeepsOriginalAsBackup" methodname="WritingLegacyPayloadUpgradesItAndKeepsOriginalAsBackup" classname="GhostLab.Tests.SchemaMigrationTests" runstate="Runnable" seed="2136878415" result="Passed" start-time="2026-11-09 17:17:11Z" end-time="2026-11-09 17:17:11Z" duration="0.010851" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/kcsgo/AppData/LocalLow/GhostLab/GhostLab\TestResults.xml
+Saving results to: C:/Users/kcsgo/AppData/LocalLow/GhostLab/GhostLab\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

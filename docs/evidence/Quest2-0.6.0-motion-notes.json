@@ -1,0 +1,150 @@
+{
+  "version": "0.6.0",
+  "code": 16,
+  "device": "Quest 2",
+  "installedSha256": "43055d27b686a2e4bbc5cd865ee15a4b142e52a6998f5e2a01ab3b98bb235ce5",
+  "interactionTestApkSha256": "25d5b70c095876e2e90cc33888e0d2e01eb4121337bf2475a69df6e5ed19b040",
+  "revisionDifference": "The final APK labels the evidence time independently of whether the user is paused or playing.",
+  "preChangeBaseline": "../BASELINE_0.5.1_BEFORE_MOTION_NOTES.md",
+  "originalPinnedClipBeforeAfterSha256": "c647bc1ceec804ce6b0acab6cbdab068b3b4ad4e00737f978b3aeaf72cf0c9bc",
+  "offlineTwoJumps": {
+    "mode": "offline",
+    "deviceStart": 1794330359.0,
+    "wifiBefore": "Wifi is enabled",
+    "wifiAfter": "Wifi is enabled",
+    "offlineRouteExit": 2,
+    "jumpEvents": [
+      "         1794330399.357  9129  9151 I Unity   : GhostLab note jump card=6d6b11e089ba473d9480349a268104b1 source=rollout_main012_1008_004335 time=4.20840 joint=gripper",
+      "         1794330450.352  9129  9151 I Unity   : GhostLab note jump card=6d6b11e089ba473d9480349a268104b1 source=rollout_main012_1008_004335 time=12.60840 joint=wrist"
+    ],
+    "generatedCard": null
+  },
+  "liveNewReview": {
+    "verification": {
+      "mode": "online",
+      "deviceStart": 1794330502.0,
+      "wifiBefore": "Wifi is enabled",
+      "wifiAfter": "Wifi is enabled",
+      "offlineRouteExit": null,
+      "jumpEvents": [
+        "         1794330623.179  9129  9151 I Unity   : GhostLab note jump card=6d6b11e089ba473d9480349a268104b1 source=rollout_main012_1008_004335 time=12.60840 joint=wrist",
+        "         1794330656.512  9129  9151 I Unity   : GhostLab note jump card=f471c08442ff4d0784bf2c69dd6714df source=rollout_main012_1008_004335 time=6.74170 joint=shoulder"
+      ],
+      "generatedCard": "f471c08442ff4d0784bf2c69dd6714df"
+    },
+    "range": [
+      3.0,
+      12.6084
+    ],
+    "card": "f471c08442ff4d0784bf2c69dd6714df",
+    "run": "rollout_main012_1008_004335",
+    "model": "muse-ember-1.0",
+    "returnedLines": [
+      {
+        "eventId": "e0",
+        "sentence": "Shoulder turned high at 40.5 degrees."
+      },
+      {
+        "eventId": "e3",
+        "sentence": "Base rotation turned low at -21.8 degrees."
+      }
+    ],
+    "savedEvidenceFile": "Quest2-0.6.0-saved-note.json"
+  },
+  "bundledActualProviderResponse": {
+    "version": 1,
+    "model": "muse-ember-1.0",
+    "lines": [
+      {
+        "eventId": "e1",
+        "sentence": "Gripper reversed direction at 59.6 percent open."
+      },
+      {
+        "eventId": "e0",
+        "sentence": "Wrist bend reversed direction at -74.4 degrees."
+      }
+    ]
+  },
+  "backendTestsPassed": 4,
+  "publicContainer": {
+    "health": 200,
+    "rangeStatus": 200,
+    "reference": "rollout_main012_1008_004335",
+    "model": "muse-ember-1.0",
+    "notes": 2,
+    "network": "none",
+    "localImage": "sha256:4dead73a2b7fd724cc298faa8ddced26ddadc6777f1028d60d2669963c1e500f"
+  },
+  "publicEndpointConfigured": false,
+  "publicDeployment": "prepared, no external deployment or invitation",
+  "cacheAfterRestart": {
+    "mode": "cached",
+    "deviceStart": 1794408098.0,
+    "wifiBefore": "Wifi is enabled",
+    "wifiAfter": "Wifi is enabled",
+    "offlineRouteExit": 2,
+    "jumpEvents": [
+      "         1794408272.437 29170 29207 I Unity   : GhostLab note jump card=f471c08442ff4d0784bf2c69dd6714df source=rollout_main012_1008_004335 time=6.74170 joint=shoulder"
+    ],
+    "generatedCard": null
+  },
+  "contextReplayStopSeconds": 7.9417,
+  "blackRectangle": {
+    "olderSource": "Quest2-0.5.0-raw-vs-export.jpg",
+    "finding": "Present in original Quest native recordings before editing. Wearer reported no rectangle in the 0.6.0 headset view. Exact capture/compositor origin unconfirmed."
+  },
+  "companyKit": {
+    "name": "GhostLab-Quest3-FirstUse-0.6.0.zip",
+    "sha256": "d91cfde6d5f5ba0f7e8af3a803b623f0cdbb08477163a6ef72a11f436f25fc7d",
+    "apkSha256": "43055d27b686a2e4bbc5cd865ee15a4b142e52a6998f5e2a01ab3b98bb235ce5"
+  },
+  "notRun": [
+    "Company Quest 3 independent first-time participant",
+    "Competition channel install and external account permissions",
+    "Public video upload and hosted evaluator endpoint"
+  ],
+  "movie": {
+    "name": "GhostLab-0.6.0-Motion-Notes.mp4",
+    "sha256": "d82a35b42829940ae2cb688d32b769c39a693f2c2a0c1c51bb7515cfe4df2704",
+    "seconds": 20.3,
+    "frames": 609,
+    "nativeOnly": true,
+    "captionLanguage": "English",
+    "cuts": [
+      {
+        "file": "com.ghostlab.workbench-20261111-234422-0.mp4",
+        "start": 7.35,
+        "duration": 4.4,
+        "caption": "Pinch 6.74 s to jump straight to the shoulder reversal."
+      },
+      {
+        "file": "com.ghostlab.workbench-20261111-234422-0.mp4",
+        "start": 5.65,
+        "duration": 2.3,
+        "caption": "Meta generated two English notes for this saved section of a real SO-101 recording."
+      },
+      {
+        "file": "com.ghostlab.workbench-20261111-234422-0.mp4",
+        "start": 12.4,
+        "duration": 6.4,
+        "caption": "Replay moment starts just before the event and plays it at quarter speed."
+      },
+      {
+        "file": "com.ghostlab.workbench-20261111-234422-0.mp4",
+        "start": 23.45,
+        "duration": 4.1,
+        "caption": "The timeline and the arm follow the same measured joint samples."
+      },
+      {
+        "file": "com.ghostlab.workbench-20261111-234422-0.mp4",
+        "start": 30.0,
+        "duration": 3.1,
+        "caption": "The replay stops at 7.94 s. This review was reopened offline."
+      }
+    ],
+    "originalCaptureSha256": {
+      "com.ghostlab.workbench-20261111-234422-0.mp4": "3b2a3448d7c4a5544cd347cd121936077e208d4bdaea20273ca8959abd9f8810"
+    },
+    "installedApkSha256": "43055d27b686a2e4bbc5cd865ee15a4b142e52a6998f5e2a01ab3b98bb235ce5"
+  }
+}

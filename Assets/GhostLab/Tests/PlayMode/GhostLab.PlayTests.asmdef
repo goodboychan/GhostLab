@@ -1,0 +1,1 @@
+{"name":"GhostLab.PlayTests","references":["GhostLab.Core","GhostLab.Runtime","Unity.TextMeshPro"],"optionalUnityReferences":["TestAssemblies"]}

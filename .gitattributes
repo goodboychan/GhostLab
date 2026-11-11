@@ -1,0 +1,12 @@
+* text=auto
+# Keep the exact bytes used by the Unity build and the recorded source hashes.
+Assets/** -text
+Packages/** -text
+ProjectSettings/** -text
+*.bytes binary
+*.png binary
+*.jpg binary
+*.zip binary
+*.ttf binary
+*.ps1 text eol=crlf
+*.py text eol=lf

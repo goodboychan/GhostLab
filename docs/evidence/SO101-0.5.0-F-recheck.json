@@ -1,0 +1,52 @@
+{
+  "dateKST": "2026-11-11",
+  "orientation": "forward, right, up cm from the pan output-pivot upper center to inside of fixed jaw 6 mm behind nose",
+  "priorPoseId": "F",
+  "role": "independent repeated ruler check, not used for fitting",
+  "priorJointRadians": [
+    -1.0763503035376019,
+    1.2251827760153602,
+    -1.2650760160609447,
+    1.1300527420605042,
+    0.23552355180758644
+  ],
+  "jointRadians": [
+    -1.0533349727420722,
+    1.222114065242623,
+    -1.220579709856254,
+    1.1085717666513435,
+    0.2447296841257983
+  ],
+  "jointDeltaDegrees": [
+    1.319,
+    -0.176,
+    2.549,
+    -1.231,
+    0.527
+  ],
+  "stableCount": 16,
+  "maxHoldSpreadDegrees": 0.0,
+  "session": "3c93255dbc2f4e74a29477d2e0729548",
+  "sourceSequence": [
+    101,
+    117
+  ],
+  "measuredCm": [
+    35.0,
+    -32.0,
+    15.0
+  ],
+  "predictedCm": [
+    18.399,
+    -33.473,
+    7.605
+  ],
+  "residualXYZCm": [
+    -16.601,
+    -1.473,
+    -7.395
+  ],
+  "distanceCm": 18.233,
+  "baselineFResidualCm": 19.051,
+  "mappingVerified": false
+}

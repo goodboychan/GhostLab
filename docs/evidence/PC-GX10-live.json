@@ -1,0 +1,76 @@
+{
+  "receiver": "Windows LAN",
+  "received": 24,
+  "measured": 23,
+  "timeout": 0,
+  "sessions": [
+    "17e412257bf749a38b6a3278ee55f2f8"
+  ],
+  "first": {
+    "roundTripMs": 3.3806,
+    "frame": {
+      "kind": "measured",
+      "valid": true,
+      "robotId": "5AA9017076",
+      "sessionId": "17e412257bf749a38b6a3278ee55f2f8",
+      "sequence": 1,
+      "clockDomain": "gx10.monotonic.fda8587d-53ee-439b-97c5-ebd6916fd523",
+      "readStartMonotonicSeconds": 933264.490258591,
+      "robotMonotonicSeconds": 933264.496031005,
+      "sampledUtc": "2026-11-07T20:16:20.701653+09:00",
+      "profileId": "so101-new-calib-a758567c-nominal-v1",
+      "modelHash": "3a65d2d35e68a8d2f0c2cc176d19b884506543c93ba72980145b80abe276022c",
+      "mappingId": "lerobot-degrees-to-urdf-nominal-unverified-v1",
+      "calibrationId": "c0065a1448284e2c2594438928cc150268e29b2aa5f55c3dbcd6cd18dc66b982",
+      "jointSchema": "so101.arm5.rad.gripperPercent.v1",
+      "qMeasRad": [
+        0.9014337894915768,
+        0.7740822924229795,
+        -0.1373248070799934,
+        0.9842889803554834,
+        -0.10203463319351465
+      ],
+      "gripperPercent": 0.78064012490242,
+      "mappingVerified": false,
+      "ageSeconds": 0.10425867699086666,
+      "protocolVersion": 1,
+      "observerId": "1d91d32ede564d4b9db521ab1ff81ea8",
+      "poll": 2
+    }
+  },
+  "last": {
+    "roundTripMs": 3.328,
+    "frame": {
+      "kind": "measured",
+      "valid": true,
+      "robotId": "5AA9017076",
+      "sessionId": "17e412257bf749a38b6a3278ee55f2f8",
+      "sequence": 29,
+      "clockDomain": "gx10.monotonic.fda8587d-53ee-439b-97c5-ebd6916fd523",
+      "readStartMonotonicSeconds": 933267.298424457,
+      "robotMonotonicSeconds": 933267.309440355,
+      "sampledUtc": "2026-11-07T20:16:23.515045+09:00",
+      "profileId": "so101-new-calib-a758567c-nominal-v1",
+      "modelHash": "3a65d2d35e68a8d2f0c2cc176d19b884506543c93ba72980145b80abe276022c",
+      "mappingId": "lerobot-degrees-to-urdf-nominal-unverified-v1",
+      "calibrationId": "c0065a1448284e2c2594438928cc150268e29b2aa5f55c3dbcd6cd18dc66b982",
+      "jointSchema": "so101.arm5.rad.gripperPercent.v1",
+      "qMeasRad": [
+        0.9014337894915768,
+        0.7740822924229795,
+        -0.1373248070799934,
+        0.9842889803554834,
+        -0.10203463319351465
+      ],
+      "gripperPercent": 0.78064012490242,
+      "mappingVerified": false,
+      "ageSeconds": 0.06709226896055043,
+      "protocolVersion": 1,
+      "observerId": "1d91d32ede564d4b9db521ab1ff81ea8",
+      "poll": 24
+    }
+  },
+  "minSequence": 1,
+  "maxSequence": 29,
+  "maxRoundTripMs": 58.7334
+}

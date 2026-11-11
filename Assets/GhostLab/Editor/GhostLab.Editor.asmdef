@@ -1,0 +1,1 @@
+{"name":"GhostLab.Editor","references":["GhostLab.Core","GhostLab.Runtime","Unity.XR.OpenXR.Editor","Unity.XR.OpenXR","Unity.XR.MetaOpenXR","Unity.XR.Management.Editor","Unity.XR.Management","Unity.InputSystem","Unity.TextMeshPro","Unity.RenderPipelines.Universal.Runtime"],"includePlatforms":["Editor"]}

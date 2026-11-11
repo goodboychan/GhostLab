@@ -1,0 +1,74 @@
+{
+  "build": "GhostLab 0.2.6 / versionCode 9",
+  "device": "Quest 2",
+  "camera": "OpenMV AE3 wrist / 085e070000000000",
+  "firmware": "5.0.1",
+  "protocol": "1.0.2",
+  "topology": "OpenMV USB VCP to GX10, latest JPEG over a separate LAN TCP connection to the Quest panel",
+  "initialUsbProbe": {
+    "frames": 96,
+    "elapsedSeconds": 3.217,
+    "width": 320,
+    "height": 200
+  },
+  "desktopRepeatedOpens": "PC-GX10-0.2.6-wrist.json",
+  "questLog": "Quest2-0.2.6-wrist.log",
+  "visibleFrameAnchors": [
+    {
+      "timeKST": "11-08 01:04:27.544",
+      "sourceSequence": 85,
+      "displayed": 1,
+      "width": 320,
+      "height": 200
+    },
+    {
+      "timeKST": "11-08 01:04:32.557",
+      "sourceSequence": 144,
+      "displayed": 51,
+      "width": 320,
+      "height": 200
+    },
+    {
+      "timeKST": "11-08 01:04:37.582",
+      "sourceSequence": 204,
+      "displayed": 101,
+      "width": 320,
+      "height": 200
+    },
+    {
+      "timeKST": "11-08 01:04:42.622",
+      "sourceSequence": 265,
+      "displayed": 151,
+      "width": 320,
+      "height": 200
+    }
+  ],
+  "displayedByClose": 199,
+  "observedDisplayFps": 9.95,
+  "operatorObservation": "손목 영상이 보이고 움직임도 따라와요",
+  "hostAfterUse": {
+    "wristPort": "/dev/ttyACM1",
+    "wristSerialOwner": null,
+    "fuserExit": 1,
+    "cameraSourceSha256": "7bac8f4c6f68a2ea0bab6e95fe9e77a6f9d58464d86a15c84aa244e774c06874",
+    "cameraLogTail": [
+      "wrist preview listening ('192.168.50.27', 48711)",
+      "wrist camera opened",
+      "wrist camera released",
+      "WARNING:root:⚠️ Unknown Event: channel=2, event=0xFFFF",
+      "wrist camera opened",
+      "wrist camera released",
+      "wrist camera opened",
+      "wrist camera released"
+    ],
+    "jointObserverPid": 1954435,
+    "jointObserverAlive": true,
+    "peerSessions": [
+      "observer session 2c287ba8ee444cef9b1bebda4c90a2a1 opened",
+      "observer session 2c287ba8ee444cef9b1bebda4c90a2a1 closed"
+    ]
+  },
+  "cameraTestsPassed": 2,
+  "reconnection": "One cable reconnection was needed during development after a camera reset failed to enumerate. The final server uses a RAM capture channel and does not reset the board between panel opens.",
+  "timing": "FPS is computed from displayed frames on the Quest. Camera-to-headset latency and synchronization with joint frames were not measured."
+}

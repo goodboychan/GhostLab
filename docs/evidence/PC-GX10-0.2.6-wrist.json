@@ -1,0 +1,46 @@
+[
+  {
+    "frames": 14,
+    "elapsed": 1.717,
+    "observedFpsAfterFirst": 10.01,
+    "states": {
+      "1": 2,
+      "0": 14
+    },
+    "first": {
+      "seq": 1,
+      "ageMs": 43,
+      "bytes": 4643,
+      "sha256": "b38c802e25a1cf21ff0923c37c403c24f93974f3c256e0152600d9f1cd74eba9"
+    },
+    "last": {
+      "seq": 18,
+      "ageMs": 34,
+      "bytes": 4619,
+      "sha256": "e2b10f4a839fdd2b71381387f96a256705c2d930770e503b95d75cfe0e0aad0e"
+    },
+    "distinctImages": 14
+  },
+  {
+    "frames": 14,
+    "elapsed": 1.555,
+    "observedFpsAfterFirst": 10.26,
+    "states": {
+      "1": 2,
+      "0": 14
+    },
+    "first": {
+      "seq": 43,
+      "ageMs": 54,
+      "bytes": 4666,
+      "sha256": "1889fb6714f9242383a0ccabe0032ab63ad0ee4c1829fa732bda0c47f4c22944"
+    },
+    "last": {
+      "seq": 59,
+      "ageMs": 6,
+      "bytes": 4650,
+      "sha256": "f2fe6bf04fdf6222f14c7418875d74214c9fc550d09b101951aafa8e1bab172e"
+    },
+    "distinctImages": 14
+  }
+]

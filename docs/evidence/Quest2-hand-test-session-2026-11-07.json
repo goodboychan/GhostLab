@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "selectedTask": 0,
+  "taskDrafts": [
+    {
+      "taskId": "lift_over",
+      "taskVersion": "1",
+      "modelVersion": "1",
+      "revision": 798,
+      "height": 0.42489180564880369,
+      "committedHeight": 0.42489180564880369,
+      "recoveredDraft": false,
+      "tutorialSeen": true,
+      "undo": [
+        {
+          "height": 0.1,
+          "committedHeight": 0.1,
+          "recoveredDraft": false
+        },
+        {
+          "height": 0.30078718662261961,
+          "committedHeight": 0.30078718662261961,
+          "recoveredDraft": false
+        },
+        {
+          "height": 0.15188882350921629,
+          "committedHeight": 0.15188882350921629,
+          "recoveredDraft": false
+        },
+        {
+          "height": 0.29736897945404051,
+          "committedHeight": 0.29736897945404051,
+          "recoveredDraft": false
+        },
+        {
+          "height": 0.24800405502319334,
+          "committedHeight": 0.24800405502319334,
+          "recoveredDraft": false
+        }
+      ],
+      "workState": 0,
+      "elapsed": 0.0,
+      "planFingerprint": null
+    },
+    {
+      "taskId": "higher_obstacle",
+      "taskVersion": "1",
+      "modelVersion": "1",
+      "revision": 0,
+      "height": 0.1,
+      "committedHeight": 0.1,
+      "recoveredDraft": false,
+      "tutorialSeen": false,
+      "undo": [],
+      "workState": 0,
+      "elapsed": 0.0,
+      "planFingerprint": null
+    }
+  ],
+  "placement": {
+    "heightOffset": 0.0,
+    "distanceOffset": 0.0,
+    "displayScale": 1.0
+  }
+}

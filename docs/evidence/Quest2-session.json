@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "selectedTask": 0,
+  "taskDrafts": [
+    {
+      "taskId": "lift_over",
+      "taskVersion": "1",
+      "modelVersion": "1",
+      "revision": 0,
+      "height": 0.1,
+      "committedHeight": 0.1,
+      "recoveredDraft": false,
+      "tutorialSeen": false,
+      "undo": [],
+      "workState": 1,
+      "elapsed": 0.0,
+      "planFingerprint": null
+    },
+    {
+      "taskId": "higher_obstacle",
+      "taskVersion": "1",
+      "modelVersion": "1",
+      "revision": 0,
+      "height": 0.1,
+      "committedHeight": 0.1,
+      "recoveredDraft": false,
+      "tutorialSeen": false,
+      "undo": [],
+      "workState": 0,
+      "elapsed": 0.0,
+      "planFingerprint": null
+    }
+  ],
+  "placement": {
+    "heightOffset": 0.0,
+    "distanceOffset": 0.0,
+    "displayScale": 1.0
+  }
+}

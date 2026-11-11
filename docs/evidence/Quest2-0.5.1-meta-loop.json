@@ -1,0 +1,66 @@
+{
+  "version": "0.5.1",
+  "code": 15,
+  "device": "Quest 2",
+  "installedSha256": "894ce139b1d3cc6a87daa02d02f78fe486fba580b9b461b98fdb19a5b467e246",
+  "deviceEvents": [
+    "         1794327176.584  6256  6281 I Unity   : GhostLab XR renderer Vulkan qualityMsaa=4 eyeTargetMsaa=4",
+    "         1794327204.269  6256  6281 I Unity   : GhostLab action Record loop",
+    "         1794327204.276  6256  6281 I Unity   : GhostLab virtual Meta loop started"
+  ],
+  "selectedRunIdAtSnapshot": "demo-meta-loop-v1",
+  "deviceSavedPlayheadSecondsAtSnapshot": 12.0,
+  "wearerReport": "고리가 완성됐고 녹화도 끝냈어",
+  "originalPinnedClipBeforeAfterSha256": "c647bc1ceec804ce6b0acab6cbdab068b3b4ad4e00737f978b3aeaf72cf0c9bc",
+  "demoSource": "Synthetic",
+  "demoId": "demo-meta-loop-v1",
+  "seconds": 12,
+  "poses": 241,
+  "widthHeightCm": [
+    20.282,
+    12.194
+  ],
+  "maxVirtualSampleErrorMm": 0.1536,
+  "maxVirtualSampleOrMidpointErrorMm": 0.2152,
+  "virtualClosureMm": 0.0,
+  "peakJointSpeedDegreesPerSecond": 47.907,
+  "intervalAndBounds": "241 samples at 20 Hz; 240 interpolated half-steps checked against the authored curve; source URDF limits respected",
+  "simulatedTraceSha256": "18c1ebf787ca025de995a78a531fde5f2f706eced9ad76dbcf943fa73c55dbfd",
+  "physicalCalibration": "SO101-0.5.0-F-recheck.json",
+  "rendererBenchmarkVersion": "0.5.0",
+  "fiveMinuteReference": "Quest2-0.5.0-five-minutes.json",
+  "movie": {
+    "name": "GhostLab-0.5.1-Meta-Loop.mp4",
+    "seconds": 20.833333333333332,
+    "frames": 625,
+    "rate": 30,
+    "unityFrames": 421,
+    "headsetCuts": [
+      {
+        "start": 68.5,
+        "duration": 6.8,
+        "caption": "On Quest 2, the wearer replays a selected section of the same loop at quarter speed."
+      }
+    ],
+    "version": "0.5.1",
+    "language": "English",
+    "sha256": "b59dda22c3a99a108dfa683938e5ccb6586321ae583f9fb4c3ca721c92a301e9",
+    "questCapture": {
+      "questFile": "com.ghostlab.workbench-20261111-011308-0.mp4",
+      "size": 33926540,
+      "modifiedDeviceEpoch": 1794327275,
+      "releaseInstallEpoch": 1794327144
+    },
+    "sourceCaptureSha256": "13fc562130930204a1ac31dc555eb2baddf218b34280e22ca1c22f19f6b8dfb2"
+  },
+  "companyKit": {
+    "name": "GhostLab-Quest3-FirstUse-0.5.1.zip",
+    "sha256": "02b5861c41ebca241e1072fec765877fee43256dc16df436b4c22bcbed7bbd2c",
+    "quest2InstallSha256": "894ce139b1d3cc6a87daa02d02f78fe486fba580b9b461b98fdb19a5b467e246"
+  },
+  "notRun": [
+    "Company Quest 3 first-time participant",
+    "Competition-channel install and permissions",
+    "Physical tracing of the logo"
+  ]
+}

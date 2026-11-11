@@ -1,0 +1,99 @@
+{
+  "version": "0.3.0",
+  "versionCode": 10,
+  "device": "Quest 2",
+  "runtime": "standalone Android OpenXR",
+  "testedBuilds": {
+    "originalPhysicalCaptureApkSha256": "e31b8c4d586ff11acb155864507fb9aaefae48e8795411c576720cfb56c18c1a",
+    "finalOfflineReplayApkSha256": "83bf555a2f325869c4ecd45760c2020bc969d66db82a992669003740ed329bc2"
+  },
+  "capture": {
+    "runId": "clip-48b800f2c0514afa8186cdbf9b0576f5",
+    "savedSlotSha256": "243f8cb4ad2daf8f2f2822d854ba1187a7f2655832e9a75a94f23822946d295b",
+    "durationSeconds": 19.94490755791776,
+    "samples": 199,
+    "session": "41df2df0bfc84de38c6ab79c4cdb66cb",
+    "sourceSequenceRange": [
+      218,
+      417
+    ],
+    "sequenceDiscontinuities": 1,
+    "jointExcursionsDegrees": [
+      90.37,
+      114.64,
+      113.85,
+      63.21,
+      0.62
+    ],
+    "jointOrder": [
+      "shoulder_pan",
+      "shoulder_lift",
+      "elbow_flex",
+      "wrist_flex",
+      "wrist_roll"
+    ],
+    "targetSemantic": "NoTargetRecorded",
+    "serialOwnerDuringOffline": null,
+    "operatorObserved": "Physical motion saved; scrub changed virtual arm and modeled tip cursor together."
+  },
+  "offline": {
+    "networkDuringColdLaunch": "Wifi is disabled",
+    "gx10Route": "RTNETLINK answers: Network is unreachable",
+    "routeExit": 2,
+    "networkAfterCheck": "Wifi is enabled",
+    "restoredRunId": "clip-48b800f2c0514afa8186cdbf9b0576f5",
+    "rangeSeconds": [
+      2.8,
+      12.55
+    ],
+    "speed": 0.25,
+    "operatorObserved": "Selected interval played slowly, stopped at its end, and the bundled example opened.",
+    "bundledExample": "rollout_main012_1008_004335"
+  },
+  "frameIntervals": {
+    "scope": "Unity main-thread replay intervals while the measured clip was playing, sampled over the retained offline log",
+    "windows": [
+      {
+        "n": 360,
+        "seconds": 5.01,
+        "meanMs": 13.92,
+        "p95Ms": 14.1
+      },
+      {
+        "n": 360,
+        "seconds": 5.01,
+        "meanMs": 13.92,
+        "p95Ms": 14.07
+      },
+      {
+        "n": 360,
+        "seconds": 5.01,
+        "meanMs": 13.92,
+        "p95Ms": 14.07
+      },
+      {
+        "n": 360,
+        "seconds": 5.01,
+        "meanMs": 13.92,
+        "p95Ms": 14.08
+      },
+      {
+        "n": 138,
+        "seconds": 1.92,
+        "meanMs": 13.93,
+        "p95Ms": 14.11
+      }
+    ],
+    "totalIntervals": 1578
+  },
+  "automaticTests": {
+    "EditMode": 71,
+    "PlayMode": 12
+  },
+  "model": {
+    "tip": "URDF forward kinematics for gripper_frame_link",
+    "absoluteTcpDifferenceCmAtOnePose": 33.905,
+    "mappingVerified": false,
+    "poweredRobotCommandsSent": false
+  }
+}

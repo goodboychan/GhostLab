@@ -1,0 +1,15 @@
+Actual policy-rollout record supplied from the user's existing GX10 archive; not synthetic or a new execution.
+
+CSV action is labeled clipped command in episode.json, but inspected producer logs a before send()'s clipping and discards send_action()'s return. Its exact capture-time code revision is not embedded. Target semantic remains unverified; q_cmd and q_plan are absent.
+
+t_wall_s is a relative perf_counter loop-start timestamp before observation and action. Separate acquisition/command timestamps and absolute clock origin are unavailable.
+
+Observation precedes action in each row. Same-row differences are not tracking-error measurements.
+
+Arm data is converted from source degrees to radians; gripper remains percent. Original CSV values are retained in the audit source archive.
+
+Linear measured display only across gaps <=3 times observed median cadence; recorded target is held within valid intervals. Long gaps are explicitly marked.
+
+Recorded outcome metadata says success, but this import did not independently view video; current object outcome is Unknown. No virtual payload attachment is inferred.
+
+Nominal URDF rendering is not physical alignment verification or robot execution validation.

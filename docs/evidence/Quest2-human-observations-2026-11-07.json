@@ -1,0 +1,129 @@
+{
+  "dateKst": "2026-11-07",
+  "device": "Quest 2",
+  "package": "com.ghostlab.workbench",
+  "version": "0.1.0",
+  "apkSha256": "046bddd075f1afc10be6623fa23c67983a8a5493aba2de586c018d3379ffe47b",
+  "userReports": [
+    {
+      "attribution": "user",
+      "statement": "손 추적을 켜고 테스트할 수 있어"
+    },
+    {
+      "completionHand": "unspecified",
+      "statement": "Motion complete와 Saved가 보여",
+      "attribution": "user"
+    },
+    {
+      "hand": "left",
+      "statement": "왼손만으로 완료와 저장까지 됐어",
+      "attribution": "user"
+    },
+    {
+      "statement": "Higher Obstacle도 오른손으로 완료·저장됐어",
+      "attribution": "user",
+      "hand": "right",
+      "task": "higher_obstacle"
+    }
+  ],
+  "observed": {
+    "duringReplay": "Both hands tracking lost 00:20:53.279–53.850, later completed without another Preview/Continue action",
+    "left": "Height edits, Pass revision 1680, Preview action by hand 0, Completed snapshot",
+    "heightMeters": 0.2889258623123169,
+    "right": "Height selection and commits, Pass/Unreachable validation, edited draft on device",
+    "fingerprint": "CC25DF6E5B11E355577D8835D0609D4853A06C1B2D26D3EF4FA2A135D8AFD787",
+    "revision": 1680,
+    "task": "lift_over",
+    "elapsedSeconds": 10.5,
+    "workState": "Completed"
+  },
+  "scopeLimits": [
+    "Initial completion hand not explicitly identified",
+    "Initial left-hand capture had no Undo; later right-hand Reset/Undo separately verified",
+    "Not a timed or unaided first-user study",
+    "Full both-preset control matrix for each hand not yet verified",
+    "Intentional tracking loss during a selected drag not yet verified"
+  ],
+  "evidence": [
+    "Quest2-hand-test-2026-11-07.log",
+    "Quest2-hand-test-session-2026-11-07.json",
+    "Quest2-left-hand-2026-11-07.log",
+    "Quest2-left-hand-session-2026-11-07.json",
+    "Quest2-higher-right-2026-11-07.log",
+    "Quest2-both-completed-session-2026-11-07.json",
+    "Quest2-reopen-2026-11-07.log",
+    "Quest2-reopened-session-2026-11-07.json"
+  ],
+  "bothCompleted": [
+    {
+      "taskId": "lift_over",
+      "height": 0.2824480295181274,
+      "committedHeight": 0.2824480295181274,
+      "revision": 2071,
+      "workState": 4,
+      "elapsed": 10.5,
+      "planFingerprint": "2230F715DA0B19C61C1BBA8E1A22986FFCE484B916194FADFD9D0A178F0F4D94"
+    },
+    {
+      "taskId": "higher_obstacle",
+      "height": 0.2854055523872375,
+      "committedHeight": 0.2854055523872375,
+      "revision": 539,
+      "workState": 4,
+      "elapsed": 10.5,
+      "planFingerprint": "922098D8464409616E6B1E85499CF81FBD5F86791DB6D348E46E93540C521739"
+    }
+  ],
+  "coldReopen": {
+    "evidence": [
+      "Quest2-reopen-2026-11-07.log",
+      "Quest2-reopened-session-2026-11-07.json"
+    ],
+    "method": "ADB am force-stop + MAIN/LAUNCHER am start",
+    "persistedFields": "Both completed drafts and selected preset unchanged",
+    "currentTask": "higher_obstacle",
+    "userVisualReopenConfirmation": "Not run",
+    "oldPid": 28128,
+    "validation": "Pass revision 539",
+    "newPid": 30689
+  },
+  "additionalChecks": [
+    {
+      "userReport": "28.5cm로 돌아오고 Saved가 보여",
+      "observed": "After further edits: Reset from 0.2498851180m -> Blocked -> Undo -> Pass revision 626 -> saved Editing at same height",
+      "evidence": [
+        "Quest2-reset-undo-2026-11-07.log",
+        "Quest2-reset-undo-session-2026-11-07.json"
+      ],
+      "test": "Reset/Undo",
+      "version": "0.1.0"
+    },
+    {
+      "finalObservation": "Same revision 626, Completed elapsed 10.5 after explicit Continue",
+      "initialReport": "멈춰 있었고 Continue 후 완료·저장됐어",
+      "test": "Headset interruption and Continue",
+      "evidence": [
+        "Quest2-presence-recovery-2026-11-07.log",
+        "Quest2-presence-recovery-session-2026-11-07.json",
+        "Quest2-continue-completed-session-2026-11-07.json",
+        "Quest2-continue-state-trace-2026-11-07.txt"
+      ],
+      "userStateConfirmation": "정면엔 Paused가 보이고 Continue가 활성화되어 있긴 해",
+      "intermediateObservation": "Paused elapsed 7.088655794039369 on disk",
+      "version": "0.1.0",
+      "followupReport": "Motion complete와 Saved가 보여"
+    },
+    {
+      "evidence": [
+        "Quest2-0.1.1-regression-2026-11-07.log",
+        "Quest2-0.1.1-regression-session-2026-11-07.json",
+        "Quest2-0.1.1-package-verification.txt"
+      ],
+      "hand": "right",
+      "version": "0.1.1",
+      "test": "Show issue -> Undo -> Preview regression",
+      "userReport": "Preview가 활성화되고 완료·저장됐어",
+      "observed": "Reset Blocked revision 627 -> issue replay -> Undo Pass revision 628 -> Preview -> Completed elapsed 10.5; both presets Completed"
+    }
+  ]
+}

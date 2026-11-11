@@ -1,0 +1,20 @@
+{
+  "dateKst": "2026-11-07",
+  "build": "0.2.1 / 4",
+  "purpose": "Investigate the black headset view reported during the earlier 0.2.0 test",
+  "normalObservation": "Quest repeatedly returned to Asleep. The ordinary Android display capture and the brief wake-only VR capture were black.",
+  "developerTest": {
+    "tool": "Meta VR CLI 1.10.0",
+    "method": "Temporarily keep Quest active off-face, launch GhostLab via MAIN/LAUNCHER, inspect XR and foreground state, then restore normal proximity control",
+    "foregroundActivities": [
+      "com.oculus.os.clearactivity/.ClearActivity",
+      "com.oculus.vrshell/.FocusPlaceholderActivity",
+      "com.oculus.guardian/com.oculus.vrguardianservice.guardiandialog.GuardianDialogActivity"
+    ],
+    "xrObservation": "At 21:01:38.843 KST, GhostLab logged XR_SESSION_STATE_FOCUSED -> XR_SESSION_STATE_VISIBLE. GhostLab was absent from the resumed activity list at inspection; no image of another app was collected in this test.",
+    "sensorAfterTest": {"enabled": true, "prox_override": "DISABLED", "autosleep_disabled": false},
+    "matchesPreTestSensorConfiguration": true
+  },
+  "nextPhysicalCheck": "The wearer should resolve the Quest boundary dialog in the real room and return to GhostLab. Confirm the visible workbench and Live joints through the headset.",
+  "interpretation": "The boundary dialog took foreground in this diagnostic. The cause of every prior black frame and optical recovery on the user's headset are not yet established."
+}

@@ -1,0 +1,8 @@
+{
+  "host": "192.168.50.27",
+  "port": 48710,
+  "wristPort": 48711,
+  "robotId": "5AA9017076",
+  "pollHz": 10,
+  "staleSeconds": 0.75
+}

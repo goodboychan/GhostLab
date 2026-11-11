@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 2,
+  "selectedTask": 0,
+  "sourceMode": "Recorded",
+  "selectedRunId": "demo-meta-loop-v1",
+  "selectedReviewId": null,
+  "recordedPlaybackSeconds": 12.0,
+  "taskDrafts": [
+    {
+      "taskId": "lift_over",
+      "taskVersion": "1",
+      "modelVersion": "1",
+      "revision": 2624,
+      "height": 0.32742311656475065,
+      "committedHeight": 0.32742311656475065,
+      "recoveredDraft": false,
+      "tutorialSeen": true,
+      "undo": [
+        {
+          "height": 0.1,
+          "committedHeight": 0.1,
+          "recoveredDraft": false
+        },
+        {
+          "height": 0.3007871866226196,
+          "committedHeight": 0.3007871866226196,
+          "recoveredDraft": false
+        },
+        {
+          "height": 0.1518888235092163,
+          "committedHeight": 0.1518888235092163,
+          "recoveredDraft": false
+        },
+        {
+          "height": 0.2973689794540405,
+          "committedHeight": 0.2973689794540405,
+          "recoveredDraft": false
+        },
+        {
+          "height": 0.24800405502319334,
+          "committedHeight": 0.24800405502319334,
+          "recoveredDraft": false
+        },
+        {
+          "height": 0.4248918056488037,
+          "committedHeight": 0.4248918056488037,
+          "recoveredDraft": false
+        },
+        {
+          "height": 0.23066041469573972,
+          "committedHeight": 0.23066041469573972,
+          "recoveredDraft": false
+        },
+        {
+          "height": 0.26518497467041013,
+          "committedHeight": 0.26518497467041013,
+          "recoveredDraft": false
+        },
+        {
+          "height": 0.2824480295181274,
+          "committedHeight": 0.2824480295181274,
+          "recoveredDraft": false
+        },
+        {
+          "height": 0.1980342477560043,
+          "committedHeight": 0.1980342477560043,
+          "recoveredDraft": false
+        },
+        {
+          "height": 0.4588004261255264,
+          "committedHeight": 0.4588004261255264,
+          "recoveredDraft": false
+        },
+        {
+          "height": 0.3402660995721817,
+          "committedHeight": 0.3402660995721817,
+          "recoveredDraft": false
+        }
+      ],
+      "workState": 4,
+      "elapsed": 10.5,
+      "planFingerprint": "F12A15A8FF450515BEFF99AAA6B30632084A76070040B8C9B541DAB573B9FC62"
+    },
+    {
+      "taskId": "higher_obstacle",
+      "taskVersion": "1",
+      "modelVersion": "1",
+      "revision": 1260,
+      "height": 0.2395476758480072,
+      "committedHeight": 0.2395476758480072,
+      "recoveredDraft": false,
+      "tutorialSeen": true,
+      "undo": [
+        {
+          "height": 0.1,
+          "committedHeight": 0.1,
+          "recoveredDraft": false
+        },
+        {
+          "height": 0.2854055523872375,
+          "committedHeight": 0.2854055523872375,
+          "recoveredDraft": false
+        },
+        {
+          "height": 0.1,
+          "committedHeight": 0.1,
+          "recoveredDraft": false
+        },
+        {
+          "height": 0.1,
+          "committedHeight": 0.1,
+          "recoveredDraft": false
+        },
+        {
+          "height": 0.1,
+          "committedHeight": 0.1,
+          "recoveredDraft": false
+        },
+        {
+          "height": 0.24988511800765992,
+          "committedHeight": 0.24988511800765992,
+          "recoveredDraft": false
+        },
+        {
+          "height": 0.20833537578582764,
+          "committedHeight": 0.20833537578582764,
+          "recoveredDraft": false
+        }
+      ],
+      "workState": 4,
+      "elapsed": 10.5,
+      "planFingerprint": "8A7FD94DB8962B05AB9E5187E9284F075C8453F32B01BFB69E1DFE3BED99FD61"
+    }
+  ],
+  "placement": {
+    "heightOffset": 0.05000000000000001,
+    "distanceOffset": 0.0,
+    "displayScale": 1.0
+  }
+}

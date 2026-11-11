@@ -1,0 +1,61 @@
+{
+  "generatedUtc": "2026-11-06T14:19:59.3944261Z",
+  "app": "GhostLab",
+  "package": "com.ghostlab.workbench",
+  "version": "0.1.0",
+  "versionCode": 1,
+  "signing": "Android Debug certificate; apksigner verify passed; local testing build",
+  "unity": "6000.3.28f1",
+  "unityRevision": "8f082d2fe476",
+  "gitCommit": null,
+  "gitNote": "No Git repository existed in this workspace",
+  "apk": "Builds/GhostLab.apk",
+  "apkBytes": 48540998,
+  "apkSha256": "046bddd075f1afc10be6623fa23c67983a8a5493aba2de586c018d3379ffe47b",
+  "sourceInputsSha256": "53f90e0cd5334092e84e7393cb861706339103159d655e50d42995d4d302e3b8",
+  "sourceInputFiles": 220,
+  "sourceHashMethod": "SHA256 of sorted UTF-8 newline-joined <sha256>  <relative path> entries; no final newline",
+  "platform": "Android",
+  "scriptingBackend": "IL2CPP",
+  "architectures": [
+    "ARM64"
+  ],
+  "minSdk": 32,
+  "targetSdk": 34,
+  "graphics": "Vulkan",
+  "colorSpace": "Linear",
+  "msaa": 4,
+  "renderScale": 1,
+  "editMode": {
+    "finishedUtc": "2026-11-06 14:13:25Z",
+    "passed": 28,
+    "failed": 0
+  },
+  "playMode": {
+    "finishedUtc": "2026-11-06 14:13:48Z",
+    "passed": 2,
+    "failed": 0
+  },
+  "deviceEvidence": {
+    "storageProbe": "File.Replace + previous valid backup PASS",
+    "humanHandOnlyFlow": "2026-11-07: left-only Lift Over and right-only Higher Obstacle edit/Preview/complete/disk save verified by user + device; full control matrix pending",
+    "install": "Success",
+    "log": "Quest2-final-run.log",
+    "androidApi": 34,
+    "model": "Quest 2",
+    "validation": "Blocked revision 0 evaluations 816",
+    "openXR": "FOCUSED",
+    "humanEvidence": "Quest2-human-observations-2026-11-07.json",
+    "completedColdReopen": "Both Completed drafts and selected preset preserved across process restart; current plan revalidated Pass"
+  },
+  "notRun": [
+    "Quest 3",
+    "Quest 3S",
+    "Full both-preset control matrix for each hand, including Undo/Reset/reopen editing",
+    "Five-minute representative performance",
+    "Cable-disconnected complete flow",
+    "Five-user usability",
+    "Competition channel install",
+    "Demonstration video"
+  ]
+}
