@@ -1,0 +1,73 @@
+{
+  "name": "GhostLab-0.6.1-Review-and-Pinch.mp4",
+  "sha256": "5091cf1a0257641d544ccb1972b420e285508224d1cc8c687c2e43d9f7f759f0",
+  "seconds": 37.13333333333333,
+  "frames": 1114,
+  "headsetBuild": 18,
+  "footage": "Quest 2 native video and identified physical SO-101 workbench footage from a separate session",
+  "captionLanguage": "English",
+  "cuts": [
+    {
+      "file": "com.ghostlab.workbench-20261112-005705-0.mp4",
+      "start": 12.8,
+      "duration": 3.35,
+      "caption": "Where did the robot change direction? Choose a time to see the joint."
+    },
+    {
+      "file": "../bench-040/wrist-grip-workbench.mp4",
+      "start": 18.2,
+      "duration": 3.8,
+      "filter": "crop=760:508:410:199,eq=gamma=1.18,",
+      "source": "Physical SO-101  ·  GX10 bench camera, separate session",
+      "caption": "GhostLab reviews joint measurements from a physical SO-101."
+    },
+    {
+      "file": "com.ghostlab.workbench-20261112-005705-0.mp4",
+      "start": 27.7,
+      "duration": 3.2,
+      "caption": "At 4.21 s the gripper reverses at 59.6% open."
+    },
+    {
+      "file": "com.ghostlab.workbench-20261112-005705-0.mp4",
+      "start": 40.6,
+      "duration": 3.6,
+      "caption": "Set the start of the interval you want to keep."
+    },
+    {
+      "file": "com.ghostlab.workbench-20261112-005705-0.mp4",
+      "start": 51.7,
+      "duration": 6.6,
+      "caption": "Save the range. Meta selects measured events and describes them in English."
+    },
+    {
+      "file": "com.ghostlab.workbench-20261112-005705-0.mp4",
+      "start": 59.0,
+      "duration": 3.3,
+      "caption": "The saved card identifies the base reversal at 12.14 s."
+    },
+    {
+      "file": "com.ghostlab.workbench-20261112-010637-0.mp4",
+      "start": 6.25,
+      "duration": 4.5,
+      "caption": "Reopen the saved review offline and choose its 12.14 s base note."
+    },
+    {
+      "file": "com.ghostlab.workbench-20261112-010637-0.mp4",
+      "start": 16.05,
+      "duration": 6.1,
+      "caption": "The base stays highlighted and pulses as the recorded motion reverses."
+    },
+    {
+      "file": "com.ghostlab.workbench-20261112-010637-0.mp4",
+      "start": 25.25,
+      "duration": 2.7,
+      "caption": "The replay stops at 13.34 s inside the saved 4.21–17.00 s range."
+    }
+  ],
+  "originalCaptureSha256": {
+    "com.ghostlab.workbench-20261112-005705-0.mp4": "9b637ca645519d38262670fd7ed72958652411dddb4af9fc384f233bd8c889ad",
+    "../bench-040/wrist-grip-workbench.mp4": "ab7a62387a0402ec50084f9efb3dade055cc7513b22a1e777d1a4e6456da2627",
+    "com.ghostlab.workbench-20261112-010637-0.mp4": "e081bf37f857c89d0a36a94a1e9ae756edbd80871d560d2287945f6cc37f3e2d"
+  },
+  "installedApkSha256": "85b9a9e1cb4d3be52352c9ba783535e18ea659b77afd3206105d278e7dfc9a94"
+}

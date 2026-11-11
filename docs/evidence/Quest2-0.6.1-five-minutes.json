@@ -1,0 +1,78 @@
+{
+  "version": "0.6.1",
+  "sha256": "85b9a9e1cb4d3be52352c9ba783535e18ea659b77afd3206105d278e7dfc9a94",
+  "headset": "Quest 2",
+  "wallSeconds": 300,
+  "trigger": {
+    "s": 0.0,
+    "event": "GhostLab action Review library"
+  },
+  "reported": {
+    "reports": 51,
+    "meanFps": 70.06,
+    "minFps": 18,
+    "gpuP95Ms": 6.89,
+    "staleFrames": 108
+  },
+  "firstLastReportSeconds": [
+    0.935,
+    50.935
+  ],
+  "longestReportingGapSeconds": 249.06,
+  "eventWindows": [
+    {
+      "s": 3.899,
+      "event": "GhostLab review opened e7f2182de8b64325989743f6b9388983 source=rollout_main012_1008_004335 start=4.21 end=17.00 cursor=4.21 speed=0.25",
+      "withinTwoSeconds": {
+        "reports": 4,
+        "meanFps": 72,
+        "minFps": 72,
+        "gpuP95Ms": 6.22,
+        "staleFrames": 0
+      }
+    },
+    {
+      "s": 10.624,
+      "event": "GhostLab note replay start joint=base anchor=12.14170 cursor=11.34170",
+      "withinTwoSeconds": {
+        "reports": 4,
+        "meanFps": 72,
+        "minFps": 72,
+        "gpuP95Ms": 5.76,
+        "staleFrames": 0
+      }
+    },
+    {
+      "s": 13.813,
+      "event": "GhostLab note pulse joint=base anchor=12.14170 cursor=12.14243",
+      "withinTwoSeconds": {
+        "reports": 4,
+        "meanFps": 72,
+        "minFps": 72,
+        "gpuP95Ms": 5.51,
+        "staleFrames": 0
+      }
+    },
+    {
+      "s": 18.617,
+      "event": "GhostLab note replay finished joint=base anchor=12.14170 stopped=13.34170",
+      "withinTwoSeconds": {
+        "reports": 4,
+        "meanFps": 72,
+        "minFps": 72,
+        "gpuP95Ms": 5.72,
+        "staleFrames": 0
+      }
+    }
+  ],
+  "recordingDuringInteraction": true,
+  "scope": "300 seconds from the first workbench action in the offline replay take. Only returned app VrApi intervals are included.",
+  "onlineCardUpdate": {
+    "nativeBuildCode": 18,
+    "saveEpoch": 1794412679.46,
+    "providerReplySavedEpoch": 1794412681.191,
+    "wallSeconds": 1.731,
+    "cardId": "e7f2182de8b64325989743f6b9388983",
+    "gpuWindow": "Unavailable for this earlier online take after a USB log read ended. The native video shows the card update."
+  }
+}

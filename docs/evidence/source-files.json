@@ -73,7 +73,7 @@
   },
   {
     "path": "Assets/GhostLab/Editor/GhostLabSetup.cs",
-    "sha256": "720b20c947048b5e8058a04a622513a8a4227515bc6d1f97063b8652d6f36949"
+    "sha256": "83865dd637b9a54301a2d6dd0203cd89736565b3d5efec87f1ed80af1c1a4873"
   },
   {
     "path": "Assets/GhostLab/Editor/GhostLabSetup.cs.meta",
@@ -357,7 +357,7 @@
   },
   {
     "path": "Assets/GhostLab/Runtime/Core/MotionEvidence.cs",
-    "sha256": "2ec4fde1e797a2fc02a5f37060ccbc5b57aa7e1424c586988dde226f17943c18"
+    "sha256": "49bd0cec9adc1cebf6c6d3cf00978af8b111e1b8ca01fdf886f5c7cd0e86b727"
   },
   {
     "path": "Assets/GhostLab/Runtime/Core/MotionEvidence.cs.meta",
@@ -365,7 +365,7 @@
   },
   {
     "path": "Assets/GhostLab/Runtime/Core/RecordedRun.cs",
-    "sha256": "dacafd0efd495eb78a10cd203ea362fbaa08bfc3b897c90c8f225db61dbcd7e4"
+    "sha256": "26244a17e996465ce76cbffe5385d64f9c3e1eb4cd29cf2d82c4a99b8619e40a"
   },
   {
     "path": "Assets/GhostLab/Runtime/Core/RecordedRun.cs.meta",
@@ -417,7 +417,7 @@
   },
   {
     "path": "Assets/GhostLab/Runtime/Unity/DemoStroke.cs",
-    "sha256": "f434e5365ee8692aff7bea057bd34d9ff887433b4e4d099749c65f88d50145f0"
+    "sha256": "50c9226bdcdd9823328404473e0e91ff83a13018f58d454aa4b0c0bfdc3d1c81"
   },
   {
     "path": "Assets/GhostLab/Runtime/Unity/DemoStroke.cs.meta",
@@ -433,7 +433,7 @@
   },
   {
     "path": "Assets/GhostLab/Runtime/Unity/GhostLabApp.cs",
-    "sha256": "6aab4b5d4685bf09420a5170ed9311d9a3e70372aac077a2fb4b0456c3d57c3f"
+    "sha256": "ae2d4e1ec96ca10ae16c0aed877c5b5af0aadff5463ef29c0886e5acb2d9cad0"
   },
   {
     "path": "Assets/GhostLab/Runtime/Unity/GhostLabApp.cs.meta",
@@ -441,7 +441,7 @@
   },
   {
     "path": "Assets/GhostLab/Runtime/Unity/HandInputAdapter.cs",
-    "sha256": "eb4e6363641d2bff49d2ce684183c2df0b2d2cbbd09dc4c72bad334cf529b64e"
+    "sha256": "7f675b9075bb9f3fab7bf557b75337786f2c534e41d23fbd0534bf6fcd575b0b"
   },
   {
     "path": "Assets/GhostLab/Runtime/Unity/HandInputAdapter.cs.meta",
@@ -464,8 +464,16 @@
     "sha256": "1278a783c58d8831834506849e84b8b34281f2584fadbc4ac95b061bf5e1ae44"
   },
   {
+    "path": "Assets/GhostLab/Runtime/Unity/PinchGuide.cs",
+    "sha256": "cbd415df1571e1bfdb3a05ef051fdf8eba4071de45a28062c85d3484a54cc0fc"
+  },
+  {
+    "path": "Assets/GhostLab/Runtime/Unity/PinchGuide.cs.meta",
+    "sha256": "fda07390145c412703c3879fd8a49e104709a364ccb5563bbef82c4c302a5585"
+  },
+  {
     "path": "Assets/GhostLab/Runtime/Unity/RecordedRobotView.cs",
-    "sha256": "e3c45af0e71f8f9fe4ecf97adee8857f98c9046d45bd9567ccfea2faf7961b6f"
+    "sha256": "3477530d2ca24f35f5605dd8bd6b6ef8e2d9e9a025ea5405a01f81d98eb9282c"
   },
   {
     "path": "Assets/GhostLab/Runtime/Unity/RecordedRobotView.cs.meta",
@@ -481,7 +489,7 @@
   },
   {
     "path": "Assets/GhostLab/Runtime/Unity/ReviewNotes.cs",
-    "sha256": "dbae9f35adfee604a82d54dfb19b7ebe17c60668bc8a9535fff11267737d939e"
+    "sha256": "7a030dd7d353e11cf4cf05fc61a616b3f5681b72a733adc00b2bf9682466932b"
   },
   {
     "path": "Assets/GhostLab/Runtime/Unity/ReviewNotes.cs.meta",
@@ -505,7 +513,7 @@
   },
   {
     "path": "Assets/GhostLab/Runtime/Unity/ReviewTrail.cs",
-    "sha256": "ef849f167621980904e65ec9b68f79a72788ed14a9e54b5027dd0b36055b1dad"
+    "sha256": "7b47813d94cf664a2c73ad3d7a840b5846b7a4079dc018bf424e452f1a5af5ed"
   },
   {
     "path": "Assets/GhostLab/Runtime/Unity/ReviewTrail.cs.meta",
@@ -521,7 +529,7 @@
   },
   {
     "path": "Assets/GhostLab/Runtime/Unity/WorkbenchView.cs",
-    "sha256": "8b2c51b92b15adf2b346fc3a87f489a77b5311b682bd45f8a3eea4625ea7710f"
+    "sha256": "05967b3a63956828ab8f0c1f6cfb501336bf9675b8c447f887cce6d5bb2c1628"
   },
   {
     "path": "Assets/GhostLab/Runtime/Unity/WorkbenchView.cs.meta",
@@ -549,7 +557,7 @@
   },
   {
     "path": "Assets/GhostLab/Scenes/GhostLabMain.unity",
-    "sha256": "7c74ef51a1b960fd6ecdebd1418b59cc5df3345f4b43bc7bcd564c31a82d6112"
+    "sha256": "6b67c92922b514c08fd12a9656c4debe658b71365af7ec6c333c2801b2f1f08c"
   },
   {
     "path": "Assets/GhostLab/Scenes/GhostLabMain.unity.meta",
@@ -597,7 +605,7 @@
   },
   {
     "path": "Assets/GhostLab/Tests/EditMode/MotionEvidenceTests.cs",
-    "sha256": "2312805d5b9da3d5a31f6227fed114294686e664f21f18c6c0ad47fa7b1cd4db"
+    "sha256": "9efbd790ba2db101a830ff7ac3672a1dffc427f62a10d98617b1cfb49043c5cf"
   },
   {
     "path": "Assets/GhostLab/Tests/EditMode/MotionEvidenceTests.cs.meta",
@@ -649,7 +657,7 @@
   },
   {
     "path": "Assets/GhostLab/Tests/PlayMode/RecordedWorkbenchTests.cs",
-    "sha256": "6214d51a24a96096611b5629af97f6318da468a3666cbfdd978cc88486667536"
+    "sha256": "c053cd21baedeafbe4e9347da3ae11457d668765ff3a4ddcd30c841cbad7b2df"
   },
   {
     "path": "Assets/GhostLab/Tests/PlayMode/RecordedWorkbenchTests.cs.meta",
@@ -781,7 +789,7 @@
   },
   {
     "path": "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset",
-    "sha256": "e2d77876f2b90d98ba2424f6fc32b1403ea701de8fd24a8fe8e571ecc3cdc10a"
+    "sha256": "f53586850a70c4f308e7e71b99b63881a49f38de4bd40f4edb7fe7ae6ecf8a52"
   },
   {
     "path": "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset.meta",
@@ -1273,7 +1281,7 @@
   },
   {
     "path": "ProjectSettings/ProjectSettings.asset",
-    "sha256": "a63e890bbc13e7136468a9c4dbd6e8f98cb6cd48f9b4bbd471505523fed41175"
+    "sha256": "0918dbd6d56a52e3674d28022ffd02060d794721f78b067ed693d2814ca36d51"
   },
   {
     "path": "ProjectSettings/ProjectVersion.txt",

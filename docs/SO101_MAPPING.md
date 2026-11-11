@@ -1,43 +1,22 @@
-# SO-101 관절 표시 기준
+# SO-101 joint mapping and tip accuracy
 
-2026-11-11에 독립 검증 F를 다시 쟀다. 베이스 회전축 윗면 중심에서 고정 집게 안쪽의 끝에서 6mm 들어간 점까지 실측은 앞 35cm·왼쪽 32cm·위 15cm였다. 같은 시각의 16개 안정된 관절 표본으로 계산한 모델 위치는 앞 18.40cm·왼쪽 33.47cm·위 7.61cm다. 앞쪽 차이 16.60cm가 전체 거리 차이 18.23cm의 가장 큰 성분이다. 기존 F와 이번 자세의 최대 관절 차이는 팔꿈치 2.55°다. 두 측정은 독립 검증으로 남겨 두고 표시 영점과 `mappingVerified: false`를 유지했다. [관절값·좌표·잔차](evidence/SO101-0.5.0-F-recheck.json)
+The measured channels are base pan, shoulder lift, elbow flexion, wrist flexion, wrist roll and gripper opening. The five rotary joints are stored in radians and shown in degrees. Within the calibration range the gripper uses percent open. Out-of-range packets can retain raw ticks. The profile is `so101-new-calib-a758567c-nominal-v1`.
 
-표시 프로필은 `so101-new-calib-a758567c-nominal-v1`이다. 실제 STL과 도구 프레임을 포함한 원본 URDF, 교정 파일의 식별자는 `Resources/SO101/robot-profile.json`과 `run.json`에 있다.
+The LeRobot conversion subtracts the calibrated position midpoint, scales encoder ticks by 360/4095 and converts degrees to radians. The URDF-to-Unity position map is `(x, y, z) → (−y, z, x)`. The visual links and forward kinematics share the joint origins, axes and display offsets. Stored readings retain their original values.
 
-| ID | 관절 | GX10 피드백을 표시하는 단위 | 전원을 켠 뒤 마지막 측정 |
+Distances below run from the top centre of the base pan axis to the fixed-jaw centre about 6 mm back from its tip. Forward, right and up are positive. Each ruler measurement was paired with 16 stationary samples.
+
+| Pose | Use | Measured forward / right / up, cm | Error before / after, cm |
 | --- | --- | --- | --- |
-| 1 | shoulder_pan | rad, UI에서는 degree | 51.65° |
-| 2 | shoulder_lift | rad, UI에서는 degree | 44.35° |
-| 3 | elbow_flex | rad, UI에서는 degree | −7.87° |
-| 4 | wrist_flex | rad, UI에서는 degree | 56.40° |
-| 5 | wrist_roll | rad, UI에서는 degree | −5.85° |
-| 6 | gripper | percent | 0.78% |
+| A | Fit | 40 / −3 / 20 | 20.07 / 2.67 |
+| B | Fit | 33 / −3 / 25 | 10.33 / 6.65 |
+| C | Fit | 39 / −22 / 17 | 19.97 / 6.03 |
+| D | Fit | 40 / 7 / 13 | 22.15 / 5.80 |
+| E | Holdout | 39 / 0 / 12 | 22.90 / 7.63 |
+| F | Holdout | 35 / −30 / 15 | 28.52 / 19.05 |
 
-모터 ID 1–6에서 모델 번호 777과 교정 파일의 homing offset 및 min/max가 일치했다. 3개의 완전한 샘플을 받았고 마지막 읽기의 전압은 11.7–11.9V, 온도는 29–32°C였다. 6개 토크 플래그는 모두 0이었다. 진단 결과의 원본은 docs/evidence/Follower-powered-read.json에 있다.
+The independent F repeat measured forward 35 cm, left 32 cm and up 15 cm. The model estimated forward 18.40 cm, left 33.47 cm and up 7.61 cm. The 3D error was 18.23 cm. Pose A's separately reported 40 cm straight-line distance differed from the 44.8 cm derived from its components and was given half weight. The four fitted poses reached 5.51 cm RMS. The two initial holdouts had 14.51 cm RMS. [Bench poses](evidence/SO101-0.4.0-bench-poses.json) · [Residuals](evidence/SO101-0.4.0-bench-errors.json) · [F repeat](evidence/SO101-0.5.0-F-recheck.json)
 
-관절 원본 변환은 이전 LeRobot 0.6.1 설정을 따른다. homing offset이 적용된 Present_Position에서 교정 범위 중앙값을 빼고 360/4095를 곱해 degree로 바꾼 뒤 rad로 변환한다. 범위 밖의 유효 측정에는 **Outside range**를 붙인다. 그리퍼는 교정 범위 안에서 0~100 percent로 변환하고, 범위 밖에서는 원시 ticks를 표시한다.
+Display offsets in joint order are +0.27816°, −15.82151°, −14.082°, +1.34656° and −90°. These measurements give little leverage on wrist-roll zero because the tip is close to its axis, so the existing roll offset was retained. The mapping remains unverified for physical positioning.
 
-URDF에서 Unity로 가는 위치 변환은 `(x, y, z) → (−y, z, x)`이다. 원본의 roll, pitch, yaw를 관절 origin 회전에 적용하고 축 회전의 부호에 좌표계 반사를 반영한다. 링크별 자식 변환과 STL winding도 같은 변환을 사용한다. 좌표축, RPY 합성과 관절 회전은 EditMode에서 독립 계산과 비교했다.
-
-0.2.2에서 사용자는 Pan·Lift·Elbow·Wrist·Roll의 회전 방향을 실물과 비교했다. 당시 단일 자세의 TCP 오차는 33.9cm였다. [기존 측정](evidence/Quest2-0.2.2-live-joint-directions.json)
-
-같은 당시 관절값에 새 표시 보정을 적용하면 집게 끝은 앞 28.77·오른쪽 8.34·아래 1.82cm로 계산된다. 당시 보고한 앞 40·오른쪽 약 4·위 16cm에 대한 거리는 21.51cm다. 관절 영점 보정이 오차의 일부를 줄였고, 이전에 관측한 전체 차이의 원인은 여전히 확정되지 않았다.
-
-## 여섯 자세의 위치 비교
-
-원점은 베이스 Pan 출력축 윗면 중심, 축은 앞·오른쪽·위, 단위는 cm다. TCP는 고정 집게의 안쪽 면 중앙에서 맨 끝보다 손목 쪽으로 약 6.3mm 들어간 `gripper_frame_link`다. 매번 자세를 멈춰 16개 관절 샘플을 읽었다. 앞쪽·옆쪽·높이는 사용자가 자로 재어 보고한 근삿값이다. A에서 보고된 직선거리 40cm와 세 축으로 계산한 44.8cm 차이를 함께 남겼고 A의 보정 가중치는 절반으로 두었다.
-
-| 자세 | 용도 | 실측 앞 / 오른쪽 / 위 (cm) | 보정 전 거리 오차 | 보정 후 거리 오차 |
-| --- | --- | --- | --- | --- |
-| A | 보정 | 40 / -3 / 20 | 20.07 | 2.67 |
-| B | 보정 | 33 / -3 / 25 | 10.33 | 6.65 |
-| C | 보정 | 39 / -22 / 17 | 19.97 | 6.03 |
-| D | 보정 | 40 / 7 / 13 | 22.15 | 5.80 |
-| E | 독립 검증 | 39 / 0 / 12 | 22.90 | 7.63 |
-| F | 독립 검증 | 35 / -30 / 15 | 28.52 | 19.05 |
-
-보정용 네 자세의 RMS 거리 오차는 18.70→5.51cm, 나머지 두 자세는 25.86→14.51cm였다. F에서 앞으로의 잔차가 -17.43cm로 가장 컸다. 고정 집게 끝은 손목 roll 축과 가까워 이 여섯 위치만으로 roll 영점을 독립 추정하기 어렵다. Neubius v6의 -90°를 유지하고 다른 네 축만 보정했다. 표시용 각도 보정값은 Pan +0.27816°, Lift -15.82151°, Elbow -14.082°, Wrist +1.34656°, Roll -90°다. 링크 메시와 FK 경로에서 같은 보정을 사용한다. 원본 관절값·모터 설정·작업대 Recenter와 독립적이다. `mappingVerified`는 false로 유지한다. [원본 자세](evidence/SO101-0.4.0-bench-poses.json) · [축별 오차](evidence/SO101-0.4.0-bench-errors.json)
-
-## 움직이는 집게
-
-닫힘 1.09%와 66mm 원통을 잡은 31.93%는 GX10 `neubius/sim/twin_calibration_v6.json`에서 가져온 두 기준이다. 각각 URDF 하한 -0.174533rad와 0.778rad에 대응한다. 100%에서 사용하는 1.74533rad는 모델의 상한이다. 두 구간을 선형 연결하고 라이브·저장 기록에 같은 계산을 사용한다. 원시 ticks가 한계를 넘으면 화면 집게만 가까운 끝각에 놓고 원본 값을 유지한다. 작업대 촬영과 관절 기록에는 닫힘(2018 ticks), 중간(약 28%), 넓게 열림(약 73%)이 있었다. 가상 집게 움직임은 확인했으며 전체 범위의 물리 각도 교정은 남아 있다. [기기 검증](evidence/Quest2-0.4.2-review.json)
+Gripper display interpolation uses historical reference openings of 1.09% closed and 31.93% around a 66 mm cylinder. These map to −0.174533 and 0.778 radians. The upper display endpoint is the URDF limit of 1.74533 radians. The visual response was observed on real hardware. Full-range physical jaw-angle calibration is pending. [Live joint directions](evidence/Quest2-0.2.2-live-joint-directions.json) · [Gripper trial](evidence/Quest2-0.4.2-review.json)

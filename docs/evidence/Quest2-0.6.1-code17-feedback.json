@@ -1,0 +1,129 @@
+{
+  "version": "0.6.1",
+  "versionCode": 17,
+  "role": "Development candidate before the clearer gesture guide",
+  "installedApkSha256": "2fff2cef40cea6d4f6ea752d704b58a4fd220cb00091ecbb2a11b127623ce9f1",
+  "recordedRange": [
+    3.0,
+    5.4084
+  ],
+  "generatedMetaLines": {
+    "version": 1,
+    "model": "muse-ember-1.0",
+    "lines": [
+      {
+        "eventId": "e0",
+        "sentence": "Elbow angle peaks at 74.2 degrees."
+      },
+      {
+        "eventId": "e1",
+        "sentence": "Base rotation reaches a local minimum of 16.1 degrees."
+      }
+    ]
+  },
+  "headsetObservation": "The operator completed the flow but reported that the pinch gesture and instructions were unclear.",
+  "observedInteraction": "The native recording shows the operator looking between the source label and right-hand time rows. The app had no reach, hold or release instructions next to the rows.",
+  "originalVideoSha256": "b114d11ee7c1bab5685f06435b1afbe8f5baa5bca6346a6efb23f66fd3b79d59",
+  "measurement": {
+    "version": "0.6.1",
+    "sha256": "2fff2cef40cea6d4f6ea752d704b58a4fd220cb00091ecbb2a11b127623ce9f1",
+    "headset": "Quest 2",
+    "wallSeconds": 300,
+    "trigger": {
+      "s": 0.0,
+      "event": "GhostLab action Find table"
+    },
+    "reported": {
+      "reports": 125,
+      "meanFps": 71.18,
+      "minFps": 18,
+      "gpuP95Ms": 6.05,
+      "staleFrames": 117
+    },
+    "firstLastReportSeconds": [
+      0.111,
+      124.111
+    ],
+    "longestReportingGapSeconds": 175.89,
+    "eventWindows": [
+      {
+        "s": 10.798,
+        "event": "GhostLab review opened 6d6b11e089ba473d9480349a268104b1 source=rollout_main012_1008_004335 start=3.00 end=17.00 cursor=9.00 speed=0.25",
+        "withinTwoSeconds": {
+          "reports": 4,
+          "meanFps": 72,
+          "minFps": 72,
+          "gpuP95Ms": 5.78,
+          "staleFrames": 2
+        }
+      },
+      {
+        "s": 14.196,
+        "event": "GhostLab review opened 6d6b11e089ba473d9480349a268104b1 source=rollout_main012_1008_004335 start=3.00 end=17.00 cursor=9.00 speed=0.25",
+        "withinTwoSeconds": {
+          "reports": 4,
+          "meanFps": 72,
+          "minFps": 72,
+          "gpuP95Ms": 5.77,
+          "staleFrames": 0
+        }
+      },
+      {
+        "s": 21.699,
+        "event": "GhostLab note replay start joint=gripper anchor=4.20840 cursor=3.40840",
+        "withinTwoSeconds": {
+          "reports": 4,
+          "meanFps": 72,
+          "minFps": 72,
+          "gpuP95Ms": 5.7,
+          "staleFrames": 0
+        }
+      },
+      {
+        "s": 24.887,
+        "event": "GhostLab note pulse joint=gripper anchor=4.20840 cursor=4.20895",
+        "withinTwoSeconds": {
+          "reports": 4,
+          "meanFps": 72,
+          "minFps": 72,
+          "gpuP95Ms": 5.72,
+          "staleFrames": 0
+        }
+      },
+      {
+        "s": 29.691,
+        "event": "GhostLab note replay finished joint=gripper anchor=4.20840 stopped=5.40840",
+        "withinTwoSeconds": {
+          "reports": 4,
+          "meanFps": 72,
+          "minFps": 72,
+          "gpuP95Ms": 5.85,
+          "staleFrames": 0
+        }
+      },
+      {
+        "s": 56.109,
+        "event": "GhostLab notes saved card=89f3df3f778749ccaa2b01427649dfba model=muse-ember-1.0 count=2",
+        "withinTwoSeconds": {
+          "reports": 4,
+          "meanFps": 72,
+          "minFps": 72,
+          "gpuP95Ms": 5.95,
+          "staleFrames": 1
+        }
+      },
+      {
+        "s": 89.654,
+        "event": "GhostLab review opened 89f3df3f778749ccaa2b01427649dfba source=rollout_main012_1008_004335 start=3.00 end=5.41 cursor=5.41 speed=0.25",
+        "withinTwoSeconds": {
+          "reports": 4,
+          "meanFps": 72,
+          "minFps": 72,
+          "gpuP95Ms": 5.85,
+          "staleFrames": 0
+        }
+      }
+    ]
+  },
+  "recordingDuringMeasurement": true
+}

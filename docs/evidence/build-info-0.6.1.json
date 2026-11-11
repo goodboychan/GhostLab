@@ -1,0 +1,60 @@
+{
+  "version": "0.6.1",
+  "versionCode": 18,
+  "package": "com.ghostlab.workbench",
+  "unity": "6000.3.28f1",
+  "gitCommit": "f86da3769ffd4613c783140b389a504db6701de9",
+  "gitNote": "Commit containing the exact Unity inputs used by this APK. Release evidence is committed separately.",
+  "platform": "Android ARM64 IL2CPP",
+  "graphics": "Vulkan",
+  "msaa": 4,
+  "apkBytes": 55163293,
+  "apkSha256": "85b9a9e1cb4d3be52352c9ba783535e18ea659b77afd3206105d278e7dfc9a94",
+  "sourceInputFiles": 334,
+  "sourceInputsSha256": "294c367043a0d238f5aaa8520b891225329d60a22a95176b9ec1145f43a939c2",
+  "sourceHashMethod": "SHA-256 of sorted UTF-8 newline-joined <sha256>  <relative path> entries, with no final newline",
+  "signing": "Android debug certificate for USB sideloading",
+  "installedDevice": "Quest 2",
+  "installedApkSha256": "85b9a9e1cb4d3be52352c9ba783535e18ea659b77afd3206105d278e7dfc9a94",
+  "existingPinnedClipSha256BeforeAndAfter": "c647bc1ceec804ce6b0acab6cbdab068b3b4ad4e00737f978b3aeaf72cf0c9bc",
+  "EditMode": {
+    "passed": 84,
+    "failed": 0,
+    "endUtc": "2026-11-11 15:58:14Z"
+  },
+  "PlayMode": {
+    "passed": 22,
+    "failed": 0,
+    "endUtc": "2026-11-11 15:52:11Z"
+  },
+  "gatewayTests": 5,
+  "pairedMetaResponse": {
+    "version": 1,
+    "model": "muse-ember-1.0",
+    "lines": [
+      {
+        "eventId": "e1",
+        "sentence": "Gripper reverses direction at 59.6 percent open."
+      },
+      {
+        "eventId": "e0",
+        "sentence": "Wrist bend reverses direction at -74.4 degrees."
+      }
+    ]
+  },
+  "isolatedJudgeImage": {
+    "health": 200,
+    "rangeStatus": 200,
+    "reference": "rollout_main012_1008_004335",
+    "model": "muse-ember-1.0",
+    "notes": 2,
+    "network": "none",
+    "localImage": "sha256:b11b0e77ec5b54eca0cdf3f08edd4ca87e0041cd5db2389e3d9a5c9b60d625ff"
+  },
+  "publicEndpoint": "",
+  "externalQuest3": "Deferred to the company kit",
+  "competitionInstallation": "Pending",
+  "deviceEvidence": "Quest2-0.6.1-review.json",
+  "performance": "Quest2-0.6.1-five-minutes.json",
+  "film": "Quest2-0.6.1-film.json"
+}

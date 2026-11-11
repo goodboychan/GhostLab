@@ -1,0 +1,115 @@
+{
+  "version": "0.6.1",
+  "versionCode": 18,
+  "device": "Quest 2",
+  "installedApkSha256": "85b9a9e1cb4d3be52352c9ba783535e18ea659b77afd3206105d278e7dfc9a94",
+  "newCard": {
+    "version": 1,
+    "id": "e7f2182de8b64325989743f6b9388983",
+    "runId": "rollout_main012_1008_004335",
+    "tag": "Interest",
+    "start": 4.2084,
+    "end": 17.0,
+    "cursor": 4.2084,
+    "speed": 0.25,
+    "duration": 59.9751,
+    "savedUtc": "2026-11-11T15:57:59.457011Z"
+  },
+  "provider": {
+    "version": 1,
+    "model": "muse-ember-1.0",
+    "lines": [
+      {
+        "eventId": "e2",
+        "sentence": "Base rotation reverses direction at -21.8 degrees."
+      },
+      {
+        "eventId": "e3",
+        "sentence": "Elbow reverses direction at 78.7 degrees."
+      }
+    ]
+  },
+  "originalFacts": [
+    {
+      "id": "e0",
+      "joint": "wrist",
+      "kind": "turn_low",
+      "time": 12.6084,
+      "from": 8.6,
+      "value": -74.4,
+      "to": 45.8
+    },
+    {
+      "id": "e1",
+      "joint": "shoulder",
+      "kind": "turn_low",
+      "time": 12.5751,
+      "from": 40.5,
+      "value": -12.1,
+      "to": 31.2
+    },
+    {
+      "id": "e2",
+      "joint": "base",
+      "kind": "turn_low",
+      "time": 12.1417,
+      "from": 21.2,
+      "value": -21.8,
+      "to": 46.9
+    },
+    {
+      "id": "e3",
+      "joint": "elbow",
+      "kind": "turn_high",
+      "time": 12.8418,
+      "from": 41.3,
+      "value": 78.7,
+      "to": 13.1
+    }
+  ],
+  "confirmedNativePinch": {
+    "sourceTime": 4.2084,
+    "hand": "right",
+    "pressEpoch": 1794412640.349,
+    "releaseEpoch": 1794412640.544,
+    "visualEvidence": "Native take 00:57:05 shows the hold cue, release, and the gripper pose."
+  },
+  "coldRestart": {
+    "id": "e7f2182de8b64325989743f6b9388983",
+    "wifiDuring": "Wifi is disabled",
+    "newProcessReady": true,
+    "runId": "rollout_main012_1008_004335",
+    "range": [
+      4.2084,
+      17.0
+    ],
+    "speed": 0.25,
+    "previousCursor": 15.931985635586082,
+    "restoredCursor": 15.931985635586082,
+    "cardAndNotesFieldsUnchangedAfterRestart": true,
+    "model": "muse-ember-1.0",
+    "offlineActions": [
+      "GhostLab action Review library",
+      "GhostLab action Review moment 0",
+      "GhostLab note jump card=e7f2182de8b64325989743f6b9388983 source=rollout_main012_1008_004335 time=12.14170 joint=base",
+      "GhostLab review opened e7f2182de8b64325989743f6b9388983 source=rollout_main012_1008_004335 start=4.21 end=17.00 cursor=4.21 speed=0.25",
+      "GhostLab action Record moment replay",
+      "GhostLab note replay start joint=base anchor=12.14170 cursor=11.34170",
+      "GhostLab note pulse joint=base anchor=12.14170 cursor=12.14243",
+      "GhostLab action Record details",
+      "GhostLab note replay finished joint=base anchor=12.14170 stopped=13.34170"
+    ],
+    "replayFinishedOffline": true,
+    "postReplayCursor": 13.3417,
+    "wifiRestored": "Wifi is enabled"
+  },
+  "performance": "Quest2-0.6.1-five-minutes.json",
+  "movie": "Quest2-0.6.1-film.json",
+  "companyKit": {
+    "name": "GhostLab-Quest3-FirstUse-0.6.1.zip",
+    "sha256": "0664150265f08e767d6e47c2e5b9e6c4e965d18a7d15a3ad7deaf0cb098137f3",
+    "quest3Test": "Deferred by the owner"
+  },
+  "publicEndpoint": "",
+  "competitionChannel": "Not installed by an independent account"
+}
