@@ -46,6 +46,31 @@ namespace GhostLab.Tests
             }
             finally{if(Directory.Exists(home))Directory.Delete(home,true);}
         }
+        [Test] public void ShortClipMomentPinsItsSourceAndSurvivesSlotRotationAndRetries()
+        {
+            string home=Path.Combine(Path.GetTempPath(),"GhostLab-moment-"+Guid.NewGuid().ToString("N"));
+            try
+            {
+                var clips=new CaptureStore(home);var store=new ReviewStore(home);
+                var original=Make();clips.Save(original);var player=new RecordedPlayback(original);
+                var facts=MotionEvidence.Extract(player,0,player.Duration);var line=MotionEvidence.Local(facts)[0];
+                var moment=new SavedMoment{parentId=Guid.NewGuid().ToString("N"),fact=Array.Find(facts,f=>f.id==line.eventId),
+                    line=line,provenance=SavedMoment.OnDevice,evidenceStart=0,evidenceEnd=player.Duration};
+                player.PlayMoment(moment.fact.time);
+                Assert.Throws<InvalidDataException>(()=>store.Save(player,original,"example","Recheck",moment));
+                player.Tick(10);var card=store.Save(player,original,"example","Recheck",moment);
+                Assert.That(card.start,Is.Zero);Assert.That(card.end,Is.EqualTo(player.Duration));
+                Assert.That(card.cursor,Is.EqualTo(moment.fact.time));Assert.That(card.speed,Is.EqualTo(.25));
+                Assert.That(store.Save(player,original,"example","Recheck",moment).id,Is.EqualTo(card.id));
+                moment.fact.kind="unsupported";
+                Assert.Throws<InvalidDataException>(()=>store.Save(player,original,"example","Recheck",moment));
+                clips.Save(Make());clips.Save(Make());
+                var fresh=new ReviewStore(home);var saved=fresh.List(out _).Single();
+                var restored=new RecordedPlayback(fresh.LoadClip(saved.runId));saved.Restore(restored);
+                Assert.That(restored.Elapsed,Is.EqualTo(card.cursor));Assert.That(saved.moment.provenance,Is.EqualTo(SavedMoment.OnDevice));
+            }
+            finally{if(Directory.Exists(home))Directory.Delete(home,true);}
+        }
         [Test] public void MissingSourceCannotPublishADanglingReview()
         {
             string home=Path.Combine(Path.GetTempPath(),"GhostLab-book-"+Guid.NewGuid().ToString("N"));

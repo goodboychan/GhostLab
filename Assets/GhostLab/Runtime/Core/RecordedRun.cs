@@ -135,13 +135,13 @@ namespace GhostLab
             !Measured(samples[index-1]) || times[index]-times[index-1]>maximumGap;
         public bool Playing { get; private set; }
         public enum MomentPhase { None, Selected, Replaying, Finished }
-        public const double LeadSeconds=.8, TailSeconds=1.2;
+        public const double LeadSeconds=.8, TailSeconds=1.2, MomentSpeed=.25;
         public MomentPhase Moment {get;private set;}
         public double MomentTime {get;private set;}
         public bool CrossedMoment {get;private set;}
         public double MomentStart=>Math.Max(RangeStart,MomentTime-LeadSeconds);
         public double MomentEnd=>Math.Min(RangeEnd,MomentTime+TailSeconds);
-        public double DisplaySpeed=>Moment==MomentPhase.Replaying?.25:Speed;
+        public double DisplaySpeed=>Moment==MomentPhase.Replaying?MomentSpeed:Speed;
         public bool Suspended { get; private set; }
         public RecordedPose Current => EvaluateAt(Elapsed);
 

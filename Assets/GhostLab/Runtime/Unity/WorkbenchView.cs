@@ -22,8 +22,17 @@ namespace GhostLab
         readonly Dictionary<float,Mesh> plates=new Dictionary<float,Mesh>();
         MeshFilter cardIcon;
         internal ReviewNotes Notes {get; set;}
-        internal MotionFact Focus {get;set;}
+        internal SavedMoment FocusedNote {get;set;}
+        internal MotionFact Focus=>FocusedNote?.fact;
         internal double? FocusMoment=>Focus?.time;
+        internal enum FrontAction { PlayRange, Pause, ReplayMoment, SaveMoment }
+        internal FrontAction ActionAtFront(RecordedPlayback playback)
+        {
+            if(playback.Playing)return FrontAction.Pause;
+            if(Focus!=null && playback.Moment==RecordedPlayback.MomentPhase.Selected)return FrontAction.ReplayMoment;
+            if(Focus!=null && playback.Moment==RecordedPlayback.MomentPhase.Finished)return FrontAction.SaveMoment;
+            return FrontAction.PlayRange;
+        }
         public bool ShelfVisible => recordedMode && shelf && !adjusting;
         ArmView arm, ghost;
         Transform payload, obstacle, issueMarker, rail;
@@ -122,7 +131,10 @@ namespace GhostLab
             string[] replay = { "Record play", "Record back", "Record forward", "Record restart", "Simulation", "Record tools" };
             string[] labels = { "Play", "Back 5s", "Forward 5s", "Restart", "Simulation", "Review tools" };
             for (int i = 0; i < replay.Length; i++)
-                AddButton(replay[i], labels[i], new Vector3((i%3-1)*.18f,.106f-(i/3)*.061f,-.13f), false, true,width:.165f);
+            {
+                var button=AddButton(replay[i], labels[i], new Vector3((i%3-1)*.18f,.106f-(i/3)*.061f,-.13f), false, true,width:.165f);
+                if(i==0){button.Label.enableAutoSizing=true;button.Label.fontSizeMin=12;button.Label.fontSizeMax=22;button.Label.textWrappingMode=TextWrappingModes.NoWrap;}
+            }
             AddButton("Record live","Back to live",new Vector3(0,.045f,-.13f),false,true,width:.165f);
             string[] tools={"Record in","Record out","Record full","Record speed","Record source"};
             string[] toolLabels={"Set start","Set end","Full clip","Speed 1x","My clip"};
@@ -131,7 +143,7 @@ namespace GhostLab
             AddButton("Record adjust","Adjust table",new Vector3(.268f,.394f,.170f),false,true,width:.159f);
             AddButton("Record loop","Meta loop",new Vector3(.268f,.326f,.170f),false,true,width:.159f);
             AddButton("Record notes demo","Try motion notes",new Vector3(.078f,.326f,.170f),false,true,width:.18f);
-            AddButton("Record moment replay","Replay moment",new Vector3(.078f,.326f,.170f),false,true,width:.18f);
+            AddButton("Record range play","Play range",new Vector3(.078f,.326f,.170f),false,true,width:.18f);
             AddButton("Record details","Details",new Vector3(.268f,.462f,.170f),false,true,width:.159f);
             AddButton("Review library","Saved reviews",new Vector3(.078f,.394f,.170f),false,true,width:.174f);
             AddButton("Review tag","Tag",new Vector3(-.18f,.106f,-.13f),false,true,width:.165f);
@@ -145,7 +157,7 @@ namespace GhostLab
             }
             AddButton("Review retry","Retry Meta",new Vector3(.268f,.326f,.170f),false,true,width:.159f);
             var card=AddButton("Review card","No saved review",new Vector3(-.09f,.045f,-.13f),false,true,width:.345f);
-            card.Label.fontSize=17;
+            card.Label.enableAutoSizing=true;card.Label.fontSizeMin=12;card.Label.fontSizeMax=17;
             var icon=new GameObject("Saved pose preview");icon.transform.SetParent(card.Surface,false);
             icon.transform.localPosition=new Vector3(-.365f,0,-.65f);
             icon.transform.localScale=new Vector3(1/.345f,1/.054f,1/.024f);
@@ -284,7 +296,7 @@ namespace GhostLab
                 if (button.Id=="Record tools" || button.Id=="Record details" || button.Id=="Record adjust" || button.Id=="Review library") return true;
                 if (button.Id=="Record loop") return !shelf;
                 if (button.Id=="Record notes demo") return !shelf && !FocusMoment.HasValue;
-                if (button.Id=="Record moment replay") return !shelf && FocusMoment.HasValue;
+                if (button.Id=="Record range play") return !shelf && FocusMoment.HasValue;
                 if (button.Id.StartsWith("Review ",StringComparison.Ordinal)) return shelf;
                 return !shelf && button.Tools==reviewTools;
             }
@@ -442,7 +454,7 @@ namespace GhostLab
             else if(!string.IsNullOrEmpty(guide)) instruction=guide;
             else if(!playback.HasRange) instruction="Pinch the timeline to scrub";
             if(shelf && card!=null && Notes?.CardId==card.id)
-                instruction=(guide?.StartsWith("Review saved",StringComparison.Ordinal)==true?"Review saved   ·   ":"")+Notes.Status;
+                instruction=(guide=="Moment saved"?"Moment saved   ·   ":guide?.StartsWith("Review saved",StringComparison.Ordinal)==true?"Review saved   ·   ":"")+Notes.Status;
             if(ShelfVisible && Notes?.Count>0)pinchGuide.Show(GestureInstruction(true),pressed!=null);
             else pinchGuide.Hide();
             bool focused=Focus!=null && playback.Moment!=RecordedPlayback.MomentPhase.None;
@@ -456,7 +468,8 @@ namespace GhostLab
                 status.text=ended?"Replay finished · "+name:$"{name} · {Focus.time:0.00}s";
                 if(!jointDetails)instruction=ended?$"Event {Focus.time:0.00}s · Stopped at {playback.Elapsed:0.00}s":
                     playback.Playing?$"Slow replay · {playback.Elapsed:0.00}s · 0.25x":
-                    HoverTarget=="Record moment replay" || pressed=="Record moment replay"?GestureInstruction(false):"Reach to Replay moment to watch";
+                    HoverTarget=="Record play" || pressed=="Record play"?GestureInstruction(false):"Use Replay moment on the front row";
+                if(guide=="Could not save moment")instruction=guide+". Try again.";
             }
             if (jointDetails && !string.IsNullOrEmpty(playback.PartialReason)) instruction+="  ·  "+playback.PartialReason;
             if(!focused && !shelf && !jointDetails && (HoverTarget!=null || pressed!=null))instruction=GestureInstruction(false);
@@ -493,9 +506,9 @@ namespace GhostLab
                 if(button.Id=="Review retry")visible &= card!=null && Notes?.CardId==card.id && Notes.CanRetry;
                 button.Surface.gameObject.SetActive(visible); button.Label.gameObject.SetActive(visible);
                 button.Enabled = visible && !session.Suspended;
-                if (button.Id == "Record play") button.Label.text = playback.Playing ? "Pause" : "Play";
+                if (button.Id == "Record play") button.Label.text=ActionAtFront(playback) switch {
+                    FrontAction.Pause=>"Pause",FrontAction.ReplayMoment=>"Replay moment",FrontAction.SaveMoment=>"Save this moment",_=>"Play range"};
                 if (button.Id=="Record notes demo") button.Enabled &= Notes?.Bundle!=null;
-                if (button.Id=="Record moment replay")button.Enabled &= FocusMoment>=playback.RangeStart && FocusMoment<=playback.RangeEnd;
                 if (button.Id=="Record tools") button.Label.text=reviewTools||shelf?"Controls":"Review tools";
                 if (button.Id=="Record speed") button.Label.text=$"Speed {playback.Speed:0.##}x";
                 if (button.Id=="Record source") {button.Label.text=isClip?"Example":"My clip";button.Enabled &= hasClip || demo;}
@@ -516,7 +529,8 @@ namespace GhostLab
                     button.Label.rectTransform.sizeDelta=new Vector2(preview?24.5f:32.6f,5);
                     string demoLabel=card?.runId==GhostLabApp.MetaLoopId?" · Demo":"";
                     string cardName=card?.id==BundledMotionReview.Id?"Example review":"Open "+card?.tag+demoLabel;
-                    button.Label.text=card==null?"No saved review":$"{cardName}\n{card.start:0.0}–{card.end:0.0}s   ·   {card.speed:0.##}x";
+                    button.Label.text=card?.moment!=null?FormattableString.Invariant($"{card.moment.Title}\n{card.start:0.00}–{card.end:0.00}s · {card.tag}"):
+                        card==null?"No saved review":$"{cardName}\n{card.start:0.0}–{card.end:0.0}s   ·   {card.speed:0.##}x";
                 }
                 if (visible) PaintButton(button);
             }

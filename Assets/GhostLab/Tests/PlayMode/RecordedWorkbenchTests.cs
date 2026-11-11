@@ -130,7 +130,7 @@ namespace GhostLab.Tests
             Assert.That(target.gameObject.activeSelf,Is.True);
             Assert.That(app.view.Buttons.Find(b=>b.Id=="Review moment 1").Label.text,Does.Contain("12.61s"));
             Tap("Review moment 1",1);yield return null;Assert.That(app.Recording.Elapsed,Is.EqualTo(12.6084).Within(.00001));
-            Tap("Record moment replay");Assert.That(app.Recording.DisplaySpeed,Is.EqualTo(.25));
+            Tap("Record play");Assert.That(app.Recording.DisplaySpeed,Is.EqualTo(.25));
             app.Recording.Tick(3.05);yield return null;
             Assert.That(Array.Exists(model.GetComponentsInChildren<MeshRenderer>(),r=>r.HasPropertyBlock()));
             Assert.That(app.view.Table.Find("Validation").GetComponent<TMPro.TextMeshPro>().text,Does.Contain("Wrist bend reversal"));
@@ -141,6 +141,67 @@ namespace GhostLab.Tests
             Tap("Review library");yield return null;Tap("Review card");yield return null;
             Assert.That(app.Recording.Elapsed,Is.EqualTo(9),"Tapping a note must preserve the saved card cursor");
             Assert.That(new ReviewStore(saveDirectory).List(out _),Is.Empty,"The included example must not be written as a user review");
+        }
+        [UnityTest] public IEnumerator FrontButtonReplaysThenSavesOnlyTheFinishedMomentAndReopensOffline()
+        {
+            Tap("Try motion notes");yield return null;Tap("Review moment 0");yield return null;
+            var front=app.view.Buttons.Find(b=>b.Id=="Record play");var at=front.Surface.position;
+            Assert.That(front.Label.text,Is.EqualTo("Replay moment"));Tap("Record play");yield return null;
+            Assert.That(front.Label.text,Is.EqualTo("Pause"));
+            app.OnHandInput(1,true,true,at,GripGate.Edge.Press);
+            app.Recording.Tick(20);yield return null;
+            Assert.That(front.Label.text,Is.EqualTo("Save this moment"));Assert.That(front.Surface.position,Is.EqualTo(at));
+            front.Label.ForceMeshUpdate();Assert.That(front.Label.textInfo.lineCount,Is.EqualTo(1));
+            app.OnHandInput(1,true,false,at,GripGate.Edge.Release);
+            var store=new ReviewStore(saveDirectory);
+            Assert.That(store.List(out _),Is.Empty,"Holding Pause across the end must not save");
+            Tap("Record play",1);yield return null;
+            var cards=store.List(out _);Assert.That(cards.Count,Is.EqualTo(1));var card=cards[0];
+            Assert.That(card.moment.Title,Is.EqualTo("Gripper reversal · 4.21s"));
+            Assert.That(card.start,Is.EqualTo(3.4084).Within(1e-7));Assert.That(card.end,Is.EqualTo(5.4084).Within(1e-7));
+            Assert.That(card.cursor,Is.EqualTo(4.2084));Assert.That(card.speed,Is.EqualTo(.25));
+            Assert.That(card.moment.provenance,Is.EqualTo("Meta · Example"));Assert.That(card.moment.model,Is.EqualTo("muse-ember-1.0"));
+            Assert.That(card.moment.evidenceStart,Is.EqualTo(3));Assert.That(card.moment.evidenceEnd,Is.EqualTo(17));
+            Assert.That(app.view.Table.Find("Instruction").GetComponent<TMPro.TextMeshPro>().text,Does.Contain("Moment saved"));
+            var label=app.view.Buttons.Find(b=>b.Id=="Review card").Label;
+            Assert.That(label.text,Does.Contain(card.moment.Title).And.Contain("3.41–5.41s").And.Contain("Interest"));
+            label.ForceMeshUpdate();Assert.That(label.textInfo.lineCount,Is.EqualTo(2));
+            Capture(app.headCamera,"Editor-saved-moment-"+Application.version+".png");
+            yield return WaitForSave();yield return ReloadScene();
+            Assert.That(app.Recording.Elapsed,Is.EqualTo(card.cursor));Assert.That(app.Recording.RangeEnd,Is.EqualTo(card.end));
+            Tap("Review library");yield return null;Tap("Review card");yield return null;
+            Assert.That(app.Recording.Moment,Is.EqualTo(RecordedPlayback.MomentPhase.Selected));
+            Assert.That(app.Recording.MomentTime,Is.EqualTo(card.cursor));
+            Tap("Record play");app.Recording.Tick(20);yield return null;Tap("Record play");yield return null;
+            Assert.That(store.List(out _).Count,Is.EqualTo(1));
+            Tap("Review card");yield return null;Tap("Record range play");yield return null;
+            Assert.That(app.Recording.Playing);Assert.That(app.Recording.Moment,Is.EqualTo(RecordedPlayback.MomentPhase.None));
+        }
+        [UnityTest] public IEnumerator InvalidPairingKeepsTheSavedCardUsableWithOnDeviceNotes()
+        {
+            File.WriteAllText(Path.Combine(saveDirectory,"motion-notes-device.json"),"{\"version\":1,\"port\":0}");
+            Tap("Recorded run");yield return null;Tap("Record tools");yield return null;
+            app.Recording.Seek(2);yield return null;Tap("Record in");app.Recording.Seek(9);yield return null;Tap("Record out");
+            Tap("Review library");yield return null;Tap("Review save");yield return null;
+            var cue=app.view.Table.Find("Instruction").GetComponent<TMPro.TextMeshPro>();
+            Assert.That(cue.text,Does.Contain("On-device analysis"));
+            Tap("Review retry");yield return null;Assert.That(cue.text,Does.Contain("On-device analysis"));
+            Tap("Review moment 0");yield return null;Assert.That(app.Recording.Moment,Is.EqualTo(RecordedPlayback.MomentPhase.Selected));
+        }
+        [UnityTest] public IEnumerator EditorMouseClicksTheTimeRowAndTheFrontControlOnTheirOwnPlanes()
+        {
+            var preview=Type.GetType("GhostLab.Editor.MousePreview, GhostLab.Editor",true);
+            var dispatch=preview.GetMethod("Dispatch",BindingFlags.Static|BindingFlags.NonPublic);
+            void Click(string id)
+            {
+                var target=app.view.Buttons.Find(b=>b.Id==id).Surface;
+                var ray=new Ray(target.position-app.view.Table.forward*.07f,app.view.Table.forward);
+                dispatch.Invoke(null,new object[]{app,ray,true,GripGate.Edge.Press});
+                dispatch.Invoke(null,new object[]{app,ray,false,GripGate.Edge.Release});
+            }
+            Tap("Try motion notes");yield return null;Click("Review moment 0");yield return null;
+            Assert.That(app.Recording.Elapsed,Is.EqualTo(4.2084));Click("Record play");yield return null;
+            Assert.That(app.Recording.Moment,Is.EqualTo(RecordedPlayback.MomentPhase.Replaying));
         }
         [UnityTest] public IEnumerator EitherHandCanLightHoldCancelAndReleaseATimeWithoutTheOtherHandErasingItsCue()
         {

@@ -73,9 +73,9 @@ namespace GhostLab.Editor
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel32;
             PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevel34;
-            PlayerSettings.Android.bundleVersionCode = 18;
+            PlayerSettings.Android.bundleVersionCode = 19;
             PlayerSettings.Android.forceInternetPermission = true;
-            PlayerSettings.bundleVersion = "0.6.1";
+            PlayerSettings.bundleVersion = "0.6.2";
             PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android,false);
             PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,new[] { GraphicsDeviceType.Vulkan });
             PlayerSettings.colorSpace = ColorSpace.Linear;

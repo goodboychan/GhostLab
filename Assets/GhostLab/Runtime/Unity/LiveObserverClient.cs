@@ -47,20 +47,26 @@ namespace GhostLab
                         poll++;
                         byte[] query = Encoding.ASCII.GetBytes("OBS1 "+Id+" "+poll.ToString(CultureInfo.InvariantCulture));
                         socket.Send(query);
-                        try
+                        double deadline=start+.2;
+                        while(!stopped)
                         {
-                            int size = socket.Receive(buffer);
-                            double end = Now;
-                            if (size > 0 && size < buffer.Length)
+                            int remainingUs=(int)Math.Ceiling((deadline-Now)*1000000);
+                            if(remainingUs<=0 || !socket.Poll(remainingUs,SelectMode.SelectRead))break;
+                            try
                             {
+                                int size=socket.Receive(buffer);
+                                double end=Now;
+                                if(end>deadline)break;
+                                if(size<=0 || size>=buffer.Length)continue;
                                 var frame = JsonConvert.DeserializeObject<LiveJointFrame>(Encoding.ASCII.GetString(buffer,0,size));
-                                if (!stopped && frame != null && frame.observerId == Id && frame.poll == poll)
-                                    Interlocked.Exchange(ref pending,new Reply { Frame=frame, Poll=poll, ReceivedAt=end, RoundTrip=end-start });
+                                if(frame==null || frame.observerId!=Id || frame.poll!=poll)continue;
+                                if(!stopped)Interlocked.Exchange(ref pending,new Reply{Frame=frame,Poll=poll,ReceivedAt=end,RoundTrip=end-start});
+                                break;
                             }
+                            catch(SocketException error) when(error.SocketErrorCode==SocketError.TimedOut ||
+                                error.SocketErrorCode==SocketError.WouldBlock){break;}
+                            catch(JsonException){ }
                         }
-                        catch (SocketException error) when (error.SocketErrorCode == SocketError.TimedOut ||
-                            error.SocketErrorCode == SocketError.WouldBlock) { }
-                        catch (JsonException) { }
                         int wait = periodMs - (int)((Now-start)*1000);
                         if (!stopped && wait > 0) Thread.Sleep(wait);
                     }

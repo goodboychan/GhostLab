@@ -1,11 +1,45 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Security.Cryptography;
 using System.Text;
 using Newtonsoft.Json;
 
 namespace GhostLab
 {
+    [Serializable, JsonObject(ItemRequired=Required.Always)]
+    public sealed class SavedMoment
+    {
+        public const string OnDevice="On-device analysis",Example="Meta · Example",MetaSaved="Meta · Saved";
+        public string parentId,provenance;
+        [JsonProperty(Required=Required.Default)] public string model;
+        public double evidenceStart,evidenceEnd;
+        public MotionFact fact;
+        public MotionLine line;
+
+        [JsonIgnore] public string Title=>FormattableString.Invariant($"{MotionEvidence.EventLabel(fact,true)} · {fact.time:0.00}s");
+
+        public bool Valid(double duration)
+        {
+            return Guid.TryParseExact(parentId,"N",out _) && Point.Finite(evidenceStart) && Point.Finite(evidenceEnd) &&
+                evidenceStart>=0 && evidenceEnd<=duration && evidenceStart<evidenceEnd &&
+                fact!=null && MotionEvidence.KnownJoint(fact.joint) && !string.IsNullOrEmpty(fact.id) &&
+                fact.time>=evidenceStart && fact.time<=evidenceEnd && Point.Finite(fact.from) && Point.Finite(fact.value) &&
+                Point.Finite(fact.to) && MotionEvidence.ValidLines(new[]{fact},new[]{line}) &&
+                (provenance==OnDevice ? model==null : (provenance==Example || provenance==MetaSaved) && !string.IsNullOrWhiteSpace(model));
+        }
+        internal string CardId(string run,string tag)
+        {
+            // Replaying and saving the same observation can be retried without adding another card.
+            var identity=JsonConvert.SerializeObject(new object[]{"moment-v1",run,tag,parentId,evidenceStart,evidenceEnd,
+                fact.joint,fact.kind,fact.time,fact.from,fact.value,fact.to,provenance,model,line.sentence});
+            using var hash=SHA256.Create();
+            return BitConverter.ToString(hash.ComputeHash(Encoding.UTF8.GetBytes(identity)),0,16).Replace("-","").ToLowerInvariant();
+        }
+        public bool SupportedBy(RecordedPlayback source)=>Valid(source.Duration) &&
+            MotionEvidence.SupportsObservation(source,evidenceStart,evidenceEnd,fact);
+    }
+
     [Serializable, JsonObject(ItemRequired=Required.Always)]
     public sealed class SavedReview
     {
@@ -13,19 +47,29 @@ namespace GhostLab
         public string id, runId, tag;
         public double start, end, cursor, speed, duration;
         public DateTime savedUtc;
+        [JsonProperty(Required=Required.Default,NullValueHandling=NullValueHandling.Ignore)] public SavedMoment moment;
         public static readonly string[] Tags={"Interest","Recheck","Share"};
 
         public bool Valid()
         {
-            return version==1 && Guid.TryParseExact(id,"N",out _) && SessionSnapshot.ValidRunId(runId) &&
+            bool kind=version==1 && moment==null || version==2 && moment!=null && moment.Valid(duration) &&
+                cursor==moment.fact.time && speed==RecordedPlayback.MomentSpeed &&
+                Math.Abs(start-Math.Max(moment.evidenceStart,cursor-RecordedPlayback.LeadSeconds))<=1e-7 &&
+                Math.Abs(end-Math.Min(moment.evidenceEnd,cursor+RecordedPlayback.TailSeconds))<=1e-7;
+            return kind && Guid.TryParseExact(id,"N",out _) && SessionSnapshot.ValidRunId(runId) &&
                 Array.IndexOf(Tags,tag)>=0 && Point.Finite(duration) && duration>0 &&
                 Point.Finite(start) && Point.Finite(end) && start>=0 && end>start && end<=duration &&
                 Point.Finite(cursor) && cursor>=0 && cursor<=duration && (speed==1 || speed==.25) && savedUtc!=default;
         }
         public void Restore(RecordedPlayback player)
         {
-            if (!Valid() || player.RunId!=runId || Math.Abs(duration-player.Duration)>1e-6)
+            if (!Valid() || player.RunId!=runId || Math.Abs(duration-player.Duration)>1e-6 ||
+                (moment!=null && !moment.SupportedBy(player)))
                 throw new InvalidDataException("Review and source do not match");
+            ApplySelection(player);
+        }
+        internal void ApplySelection(RecordedPlayback player)
+        {
             player.ClearRange();
             player.Seek(start); player.MarkStart();
             player.Seek(end); player.MarkEnd();
@@ -89,12 +133,16 @@ namespace GhostLab
             cards.Sort((a,b)=>{int cmp=b.savedUtc.CompareTo(a.savedUtc);return cmp!=0?cmp:string.CompareOrdinal(a.id,b.id);});
             return cards;
         }
-        public SavedReview Save(RecordedPlayback source,RecordedRun clip,string exampleId,string tag)
+        public SavedReview Save(RecordedPlayback source,RecordedRun clip,string exampleId,string tag,SavedMoment moment=null)
         {
-            var review=new SavedReview {version=1,id=Guid.NewGuid().ToString("N"),savedUtc=DateTime.UtcNow,
-                runId=source.RunId,tag=tag,duration=source.Duration,start=source.RangeStart,end=source.RangeEnd,
-                cursor=source.Elapsed,speed=source.Speed};
-            if (!review.Valid() || !source.HasRange) throw new InvalidDataException("Set a review interval first");
+            if(moment!=null && (source.Moment!=RecordedPlayback.MomentPhase.Finished || !moment.SupportedBy(source) ||
+                source.MomentTime!=moment.fact.time))
+                throw new InvalidDataException("Replay the selected note to the end first");
+            var review=new SavedReview {version=moment==null?1:2,id=moment?.CardId(source.RunId,tag)??Guid.NewGuid().ToString("N"),
+                savedUtc=DateTime.UtcNow,runId=source.RunId,tag=tag,duration=source.Duration,moment=moment,
+                start=moment==null?source.RangeStart:source.MomentStart,end=moment==null?source.RangeEnd:source.MomentEnd,
+                cursor=moment?.fact.time??source.Elapsed,speed=moment==null?source.Speed:RecordedPlayback.MomentSpeed};
+            if (!review.Valid() || (moment==null && !source.HasRange)) throw new InvalidDataException("Set a review interval first");
             lock(Gate)
             {
                 Directory.CreateDirectory(directory);
@@ -109,7 +157,15 @@ namespace GhostLab
                         stored.samples[0].sourceSequence!=clip.samples[0].sourceSequence)
                         throw new InvalidDataException("Clip identity conflict");
                 }
-                Publish(Path.Combine(directory,"review-"+review.id+".json"),review);
+                string path=Path.Combine(directory,"review-"+review.id+".json");
+                if(moment!=null && File.Exists(path))
+                {
+                    var previous=Read<SavedReview>(path,8192);
+                    if(previous==null || !previous.Valid() || previous.id!=review.id ||
+                        previous.moment?.CardId(previous.runId,previous.tag)!=review.id)throw new InvalidDataException("Moment card mismatch");
+                    return previous;
+                }
+                Publish(path,review);
             }
             return review;
         }

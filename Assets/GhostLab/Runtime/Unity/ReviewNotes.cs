@@ -46,7 +46,7 @@ namespace GhostLab
         MotionFact[] facts=Array.Empty<MotionFact>();
         MotionLine[] lines=Array.Empty<MotionLine>();
         string[] labels=Array.Empty<string>();
-        string body,path;
+        string body,path,shownSource,shownModel;
         Stored context;
         public ReviewNotes(string directory,MonoBehaviour owner)
         {
@@ -64,9 +64,15 @@ namespace GhostLab
         public string Label(int i)=>labels[i];
         public MotionFact FactAt(int i)=>Array.Find(facts,f=>f.id==lines[i].eventId);
         public double TimeAt(int i)=>FactAt(i).time;
-        void Show(MotionLine[] value,string status,bool retry=false)
+        public SavedMoment Snapshot(SavedReview card,int index)
         {
-            lines=value;Status=status;CanRetry=retry;labels=new string[value.Length];
+            if(card==null || CardId!=card.id || index<0 || index>=Count)throw new InvalidOperationException("The selected note changed");
+            return card.moment??new SavedMoment{parentId=card.id,evidenceStart=card.start,evidenceEnd=card.end,
+                fact=FactAt(index),line=lines[index],provenance=shownSource,model=shownModel};
+        }
+        void Show(MotionLine[] value,string status,bool retry=false,string model=null)
+        {
+            lines=value;Status=status;shownSource=status;shownModel=model;CanRetry=retry;labels=new string[value.Length];
             for(int i=0;i<labels.Length;i++)
             {
                 var fact=FactAt(i);
@@ -79,10 +85,16 @@ namespace GhostLab
             CardId=card?.id;facts=Array.Empty<MotionFact>();body=path=null;context=null;
             Show(Array.Empty<MotionLine>(),card==null?"":"Original clip unavailable");
             if(card==null || source==null)return;
+            if(card.moment!=null)
+            {
+                var saved=card.moment;
+                if(!saved.SupportedBy(source)){Status="Original moment unavailable";return;}
+                facts=new[]{saved.fact};Show(new[]{saved.line},saved.provenance,model:saved.model);return;
+            }
             facts=MotionEvidence.Extract(source,card.start,card.end);
             if(facts.Length==0){Status="No joint readings in this range";return;}
             if(card.id==BundledMotionReview.Id && Bundle!=null && Bundle.Matches(facts))
-            {Show(Bundle.reply.lines,"Meta · Example");return;}
+            {Show(Bundle.reply.lines,SavedMoment.Example,model:Bundle.reply.model);return;}
             body=JsonConvert.SerializeObject(new Request{source=source.SourceType,mappingVerified=source.MappingVerified,facts=facts});
             context=new Stored{analysisVersion=1,cardId=card.id,runId=source.RunId,start=card.start,end=card.end,sourceType=source.SourceType,
                 robotProfile=source.RobotProfileId,mappingId=source.MappingId,modelHash=source.ModelHash,calibrationId=source.CalibrationId,
@@ -102,7 +114,7 @@ namespace GhostLab
                         facts=saved.facts;
                         bool copied=saved.origin=="example" || (saved.origin==null && IsBundleRange(card) &&
                             JsonConvert.SerializeObject(saved.reply.lines)==JsonConvert.SerializeObject(Bundle.reply.lines));
-                        Show(saved.reply.lines,copied?"Meta · Example":"Meta · Saved");return;
+                        Show(saved.reply.lines,copied?SavedMoment.Example:SavedMoment.MetaSaved,model:saved.reply.model);return;
                     }
                 }
             }
@@ -112,9 +124,9 @@ namespace GhostLab
                 context.reply=Bundle.reply;context.origin="example";
                 try {Directory.CreateDirectory(Path.GetDirectoryName(path));ReviewStore.Publish(path,context,true);}
                 catch(Exception e) when(e is IOException || e is UnauthorizedAccessException){Debug.LogWarning("GhostLab example note cache unavailable");}
-                Show(Bundle.reply.lines,"Meta · Example");return;
+                Show(Bundle.reply.lines,SavedMoment.Example,model:Bundle.reply.model);return;
             }
-            Show(MotionEvidence.Local(facts),"On-device analysis",true);
+            Show(MotionEvidence.Local(facts),SavedMoment.OnDevice,true);
             if(running.ContainsKey(card.id)){Status="Generating with Meta…";CanRetry=false;}
             else if(!attempted.Contains(card.id)) RequestNotes();
         }
@@ -151,7 +163,7 @@ namespace GhostLab
                 running.Add(CardId,request);CanRetry=false;Status="Generating with Meta…";
                 owner.StartCoroutine(Fetch(context,path,request,pair==null));
             }
-            catch(Exception e) when(e is IOException || e is JsonException || e is UnauthorizedAccessException || e is ArgumentException)
+            catch(Exception e) when(e is IOException || e is InvalidDataException || e is JsonException || e is UnauthorizedAccessException || e is ArgumentException)
             {Status="On-device analysis";CanRetry=true;}
         }
         IEnumerator Fetch(Stored pending,string destination,UnityWebRequest request,bool publicRequest)
@@ -175,7 +187,7 @@ namespace GhostLab
                         if(!Valid(reply,pending.facts) || (publicRequest && !MotionEvidence.SameFacts(pending.facts,reply.facts)))throw new InvalidDataException();
                         Directory.CreateDirectory(Path.GetDirectoryName(destination));
                         pending.reply=reply;ReviewStore.Publish(destination,pending,true);
-                        if(CardId==id)Show(reply.lines,"Meta · Saved");
+                        if(CardId==id)Show(reply.lines,SavedMoment.MetaSaved,model:reply.model);
                         Debug.Log("GhostLab notes saved card="+id+" model="+reply.model+" count="+reply.lines.Length);
                     }
                     catch(Exception e) when(e is IOException||e is JsonException||e is UnauthorizedAccessException||e is InvalidDataException)

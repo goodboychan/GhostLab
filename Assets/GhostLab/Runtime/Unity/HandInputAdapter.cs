@@ -44,6 +44,7 @@ namespace GhostLab
                     fingers[hand][finger] = view.Line("Tracked hand finger",trackingSpace,finger<2?active:palm,finger<2?.0028f:.0014f);
                 tips[hand] = view.Solid("Pinch cursor",PrimitiveType.Sphere,trackingSpace,default,Vector3.one*.009f,neutralCursor);
                 tipFaces[hand]=tips[hand].GetComponent<Renderer>();
+                ShowHand(hand,false);
             }
         }
         void Update()
@@ -57,8 +58,8 @@ namespace GhostLab
             }
             for (int hand = 0; hand < 2; hand++)
             {
-                if (Time.unscaledTime-lastData[hand] <= .12f) continue;
-                if (valid[hand]) Debug.Log("GhostLab hand "+hand+" tracking lost (timeout)");
+                if (!valid[hand] || Time.unscaledTime-lastData[hand] <= .12f) continue;
+                Debug.Log("GhostLab hand "+hand+" tracking lost (timeout)");
                 valid[hand] = false;
                 var edge = gates[hand].Sample(false,false,0);
                 Input?.Invoke(hand,false,false,default,edge);
@@ -101,11 +102,12 @@ namespace GhostLab
                     }
                 }
             }
-            if (valid[index] != tracked) Debug.Log("GhostLab hand "+index+(tracked ? " tracked" : " tracking lost"));
+            bool previouslyTracked=valid[index];
+            if (previouslyTracked != tracked) Debug.Log("GhostLab hand "+index+(tracked ? " tracked" : " tracking lost"));
             valid[index] = tracked; lastData[index] = Time.unscaledTime;
             ShowHand(index,tracked);
             GripGate.Edge edge = gates[index].Sample(tracked,pinch[index],Time.unscaledDeltaTime);
-            Input?.Invoke(index,tracked,pinch[index],position,edge);
+            if(tracked || previouslyTracked)Input?.Invoke(index,tracked,pinch[index],position,edge);
             if(tracked)
             {
                 Material color=view.PointerHeld(index)?heldCursor:view.PointerReady(index)?readyCursor:neutralCursor;

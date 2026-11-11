@@ -26,6 +26,7 @@ namespace GhostLab.Tests
             public volatile bool Withhold;
             public volatile bool Outside;
             public volatile bool Moving;
+            public volatile bool SendPreviousFirst;
             public IPEndPoint Address => (IPEndPoint)socket.Client.LocalEndPoint;
             public Fixture() { thread = new Thread(Run) { IsBackground=true }; thread.Start(); }
             void Run()
@@ -33,6 +34,7 @@ namespace GhostLab.Tests
                 var sender = new IPEndPoint(IPAddress.Any,0);
                 string session = Guid.NewGuid().ToString("N");
                 int sequence = 0;
+                byte[] previous=null;
                 try
                 {
                     while (!stopping)
@@ -52,7 +54,9 @@ namespace GhostLab.Tests
                             "\"profileId\":\"so101-new-calib-a758567c-nominal-v1\",\"modelHash\":\"3a65d2d35e68a8d2f0c2cc176d19b884506543c93ba72980145b80abe276022c\","+
                             "\"mappingId\":\"lerobot-degrees-to-urdf-nominal-unverified-v1\",\"calibrationId\":\"c0065a1448284e2c2594438928cc150268e29b2aa5f55c3dbcd6cd18dc66b982\","+
                             "\"jointSchema\":\""+LiveMonitor.JointSchema+"\",\"mappingVerified\":false}";
-                        byte[] bytes = Encoding.ASCII.GetBytes(json); socket.Send(bytes,bytes.Length,sender);
+                        byte[] bytes = Encoding.ASCII.GetBytes(json);
+                        if(SendPreviousFirst && previous!=null)socket.Send(previous,previous.Length,sender);
+                        socket.Send(bytes,bytes.Length,sender);previous=bytes;
                     }
                 }
                 catch (ObjectDisposedException) when (stopping) { }
@@ -113,6 +117,16 @@ namespace GhostLab.Tests
             app.SendMessage("OnApplicationPause",false);yield return null;
             app.Activate("Live recorded");yield return null;
             Assert.That(app.Recording.Title,Is.EqualTo("Partial recording"));Assert.That(app.Recording.PartialReason,Is.EqualTo("Headset paused"));
+        }
+        [UnityTest] public IEnumerator ADelayedPreviousPollDoesNotHideTheCurrentObservationOrInterruptCapture()
+        {
+            fixture.SendPreviousFirst=true;app.Activate("Live monitor");
+            yield return Until(()=>app.Live.Accepted>=3);TapButton("Live capture");
+            long start=app.Live.Accepted;yield return Until(()=>app.Live.Accepted>=start+8);
+            TapButton("Live stop");yield return null;
+            var clip=new CaptureStore(directory).Load(out _);
+            Assert.That(clip,Is.Not.Null);Assert.That(clip.samples.Length,Is.GreaterThanOrEqualTo(7));
+            Assert.That(clip.partialReason,Is.Not.EqualTo("Signal lost"));
         }
         [UnityTest] public IEnumerator HandCaptureReviewRangeAndColdOfflineReplay()
         {

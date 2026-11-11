@@ -21,7 +21,7 @@ namespace GhostLab
         static readonly string[] Joints={"base","shoulder","elbow","wrist","roll","gripper"};
         static readonly string[] Labels={"Base rotation","Shoulder","Elbow","Wrist bend","Wrist roll","Gripper"};
         public static string JointLabel(MotionFact fact)=>Labels[Array.IndexOf(Joints,fact.joint)];
-        public static string EventLabel(MotionFact fact)=>JointLabel(fact)+" "+(fact.kind switch {
+        public static string EventLabel(MotionFact fact,bool compact=false)=>(compact && fact.joint=="base"?"Base":JointLabel(fact))+" "+(fact.kind switch {
             "turn_low" or "turn_high"=>"reversal","peak"=>"peak","trough"=>"minimum",
             "rise"=>"increase","fall"=>"decrease","hold"=>"hold",_=>"reading"});
         public static string Description(MotionFact fact)
@@ -180,6 +180,11 @@ namespace GhostLab
             }
             return true;
         }
+        static bool SameObservation(MotionFact a,MotionFact b)=>a.joint==b.joint && a.kind==b.kind &&
+            Math.Abs(a.time-b.time)<=1e-6 && a.from==b.from && a.value==b.value && a.to==b.to;
+        public static bool SupportsObservation(RecordedPlayback source,double start,double end,MotionFact fact)=>
+            MatchesPose(source,fact,start,end) && Candidates(source,start,end).Exists(c=>SameObservation(c.fact,fact));
+        public static bool KnownJoint(string joint)=>Array.IndexOf(Joints,joint)>=0;
         public static bool SupportsStoredFacts(RecordedPlayback source,double start,double end,MotionFact[] saved,MotionFact[] current)
         {
             if(saved==null || saved.Length<1 || saved.Length>4)return false;
@@ -191,8 +196,7 @@ namespace GhostLab
             {
                 var f=saved[i];
                 if(f==null || f.id!="e"+i.ToString(CultureInfo.InvariantCulture) || !joints.Add(f.joint))return false;
-                if(!candidates.Exists(c=>c.fact.joint==f.joint && c.fact.kind==f.kind && Math.Abs(c.fact.time-f.time)<=1e-6
-                    && c.fact.from==f.from && c.fact.value==f.value && c.fact.to==f.to))return false;
+                if(!candidates.Exists(c=>SameObservation(c.fact,f)))return false;
             }
             return true;
         }
