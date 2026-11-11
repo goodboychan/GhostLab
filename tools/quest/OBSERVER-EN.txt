@@ -9,6 +9,7 @@ Give the participant only PARTICIPANT-EN.txt. Start the clock at the workbench. 
 
 Discovery
 First item selected / elapsed time ______________________________________
+Did the user reach first, close thumb and index, and reopen over the lit row? __________
 First note or timestamp / elapsed time _________________________________
 Where they hesitated / text they saw __________________________________
 

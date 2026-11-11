@@ -20,6 +20,8 @@ namespace GhostLab
         XRHandSubsystem subsystem;
         LineRenderer[][] fingers;
         Transform[] tips;
+        readonly Renderer[] tipFaces=new Renderer[2];
+        Material neutralCursor,readyCursor,heldCursor;
         static readonly XRHandJointID[][] JointChains = {
             new[] { XRHandJointID.Wrist, XRHandJointID.ThumbMetacarpal, XRHandJointID.ThumbProximal, XRHandJointID.ThumbDistal, XRHandJointID.ThumbTip },
             new[] { XRHandJointID.Wrist, XRHandJointID.IndexProximal, XRHandJointID.IndexIntermediate, XRHandJointID.IndexDistal, XRHandJointID.IndexTip },
@@ -31,14 +33,17 @@ namespace GhostLab
         {
             Material palm = view.MakeMaterial(new Color(.24f,.32f,.32f));
             Material active = view.MakeMaterial(new Color(.64f,.72f,.69f));
-            Material cursor = view.MakeMaterial(new Color(.94f,.94f,.84f));
+            neutralCursor=view.MakeMaterial(new Color(.94f,.94f,.84f));
+            readyCursor=view.MakeMaterial(new Color(.30f,.90f,.72f));
+            heldCursor=view.MakeMaterial(new Color(1f,.85f,.36f));
             fingers = new LineRenderer[2][]; tips = new Transform[2];
             for (int hand = 0; hand < 2; hand++)
             {
                 fingers[hand] = new LineRenderer[5];
                 for (int finger = 0; finger < 5; finger++)
                     fingers[hand][finger] = view.Line("Tracked hand finger",trackingSpace,finger<2?active:palm,finger<2?.0028f:.0014f);
-                tips[hand] = view.Solid("Pinch cursor",PrimitiveType.Sphere,trackingSpace,default,Vector3.one*.009f,cursor);
+                tips[hand] = view.Solid("Pinch cursor",PrimitiveType.Sphere,trackingSpace,default,Vector3.one*.009f,neutralCursor);
+                tipFaces[hand]=tips[hand].GetComponent<Renderer>();
             }
         }
         void Update()
@@ -101,6 +106,11 @@ namespace GhostLab
             ShowHand(index,tracked);
             GripGate.Edge edge = gates[index].Sample(tracked,pinch[index],Time.unscaledDeltaTime);
             Input?.Invoke(index,tracked,pinch[index],position,edge);
+            if(tracked)
+            {
+                Material color=view.PointerHeld(index)?heldCursor:view.PointerReady(index)?readyCursor:neutralCursor;
+                if(tipFaces[index].sharedMaterial!=color)tipFaces[index].sharedMaterial=color;
+            }
         }
         void ShowHand(int index, bool visible)
         {

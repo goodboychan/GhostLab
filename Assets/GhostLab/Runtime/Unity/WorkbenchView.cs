@@ -33,6 +33,13 @@ namespace GhostLab
         Renderer handleRenderer;
         bool adjusting, reviewTools, jointDetails, shelf;
         string pressed;
+        readonly string[] pointerTargets=new string[2];
+        readonly bool[] pointerClosed=new bool[2];
+        int pointerOwner=-1,guideHand;
+        public string HoverTarget=>pointerTargets[guideHand];
+        public bool PointerHeld(int hand)=>pressed!=null && pointerOwner==hand;
+        public bool PointerReady(int hand)=>pointerTargets[hand]!=null && (pointerOwner<0 || pointerOwner==hand);
+        PinchGuide pinchGuide;
         AudioSource audioFeedback;
         AudioClip pressTone, releaseTone, savedTone;
         bool recordedMode;
@@ -69,7 +76,7 @@ namespace GhostLab
             var plateShader=Resources.Load<Shader>("SO101/ButtonSurface");
             buttonPrimary=MakeMaterial(new Color(.16f,.43f,.37f),shader:plateShader);
             buttonSecondary=MakeMaterial(new Color(.16f,.21f,.20f),shader:plateShader);
-            buttonHover=MakeMaterial(new Color(.30f,.44f,.40f),shader:plateShader);
+            buttonHover=MakeMaterial(new Color(.20f,.56f,.48f),shader:plateShader);
             buttonPressed=MakeMaterial(new Color(.56f,.81f,.70f),shader:plateShader);
             buttonDisabled=MakeMaterial(new Color(.13f,.16f,.15f),shader:plateShader);
             bench=MakeMaterial(new Color(.32f,.37f,.33f),shader:Resources.Load<Shader>("SO101/BenchSurface"));
@@ -103,6 +110,7 @@ namespace GhostLab
             reviewHeader.gameObject.SetActive(false);
             trailLegend=Text("Review path legend",Table,new Vector3(-.188f,.349f,.156f),.313f,.045f,13,TextAlignmentOptions.Center);
             trailLegend.gameObject.SetActive(false);
+            pinchGuide=new PinchGuide(this,dark);
             saveText = Text("Save status", Table, new Vector3(.24f,.18f,-.218f), .16f,.027f, 14, TextAlignmentOptions.Center);
             scope = Text("Scope", Table, new Vector3(-.09f,.18f,-.218f), .46f,.027f, 13, TextAlignmentOptions.Center);
             scope.text = "DemoArm  /  Virtual model  /  Local drafts";
@@ -313,6 +321,7 @@ namespace GhostLab
             recordedMode = value; liveMode = false; reviewTools=false; jointDetails=false; shelf=false; ToggleAdjust(false);
             reviewHeader.gameObject.SetActive(value);
             trailLegend.gameObject.SetActive(value);
+            pinchGuide.Hide();
             if(value) PlaceReviewPanel();
             PlaceHeader(title,value,.49f,.467f,.72f,.065f,36,21);
             PlaceHeader(status,value,.44f,.434f,.70f,.06f,29,18);
@@ -369,6 +378,7 @@ namespace GhostLab
                 $"{monitor.ChannelLabel(0)} {q[0]*degrees:0.0}°   {monitor.ChannelLabel(1)} {q[1]*degrees:0.0}°   {monitor.ChannelLabel(2)} {q[2]*degrees:0.0}°\n" +
                 $"{monitor.ChannelLabel(3)} {q[3]*degrees:0.0}°   {monitor.ChannelLabel(4)} {q[4]*degrees:0.0}°   {monitor.ChannelLabel(5)} {grip}";
             scope.text = roomStatus + "  /  Model unaligned";
+            if(!jointDetails && capture==null && !retry && (HoverTarget!=null || pressed!=null))hint.text=GestureInstruction(false);
             saveText.text = retry?"Clip not saved":capture!=null?"Recording":hasClip?"Clip saved":save;
             foreach (HandButton button in Buttons)
             {
@@ -433,6 +443,8 @@ namespace GhostLab
             else if(!playback.HasRange) instruction="Pinch the timeline to scrub";
             if(shelf && card!=null && Notes?.CardId==card.id)
                 instruction=(guide?.StartsWith("Review saved",StringComparison.Ordinal)==true?"Review saved   ·   ":"")+Notes.Status;
+            if(ShelfVisible && Notes?.Count>0)pinchGuide.Show(GestureInstruction(true),pressed!=null);
+            else pinchGuide.Hide();
             bool focused=Focus!=null && playback.Moment!=RecordedPlayback.MomentPhase.None;
             trailLegend.text=demo?"Blue stroke · Simulated model tip":focused?
                 "<color=#91D8C6>Teal · Model tip near event</color>":
@@ -443,10 +455,12 @@ namespace GhostLab
                 bool ended=playback.Moment==RecordedPlayback.MomentPhase.Finished;
                 status.text=ended?"Replay finished · "+name:$"{name} · {Focus.time:0.00}s";
                 if(!jointDetails)instruction=ended?$"Event {Focus.time:0.00}s · Stopped at {playback.Elapsed:0.00}s":
-                    playback.Playing?$"Slow replay · {playback.Elapsed:0.00}s · 0.25x":"Pinch Replay moment to watch";
+                    playback.Playing?$"Slow replay · {playback.Elapsed:0.00}s · 0.25x":
+                    HoverTarget=="Record moment replay" || pressed=="Record moment replay"?GestureInstruction(false):"Reach to Replay moment to watch";
             }
             if (jointDetails && !string.IsNullOrEmpty(playback.PartialReason)) instruction+="  ·  "+playback.PartialReason;
-            hint.text=adjusting?"Pinch a button to adjust your workbench":pose.IsGap&&!shelf?
+            if(!focused && !shelf && !jointDetails && (HoverTarget!=null || pressed!=null))instruction=GestureInstruction(false);
+            hint.text=adjusting?"Reach to a button, pinch, then open":pose.IsGap&&!shelf?
                 (pose.MeasuredValid?"Logged target missing":"Missing measured pose"):instruction;
             // Expand the side note only when details are requested; keep text above the arm.
             hint.transform.localPosition=new Vector3(-.188f,jointDetails?.35f:.396f,.156f);
@@ -525,7 +539,8 @@ namespace GhostLab
                 !handAvailable ? "Show either hand  /  Pinch near a button or the glowing point" :
                 draft.recoveredDraft ? "Recovered draft  /  Grab again or Undo" : "Pinch and lift the glowing point";
             if (!adjusting && !session.Suspended && !session.Draft.tutorialSeen && RecordedAvailable && !HasLocalClip)
-                hint.text=Notes?.Bundle!=null?"Try motion notes, then pinch a time":"Start with Review sample to explore a recorded motion";
+                hint.text=Notes?.Bundle!=null?"Reach to Try motion notes. Touch thumb to index, then open.":"Reach to Review sample. Touch thumb to index, then open.";
+            if(!session.Suspended && (HoverTarget!=null || pressed!=null))hint.text=GestureInstruction(false);
             Handle.localPosition = new Vector3(.35f, (float)draft.height, 0);
             float railTop=(float)draft.height+.04f;
             rail.localPosition=new Vector3(.35f,(railTop+.08f)/2,0);
@@ -665,8 +680,34 @@ namespace GhostLab
             return null;
         }
         public bool OnSeekHandle(Vector3 world) => Vector3.Distance(world,SeekHandle.position)<=.04f*Table.lossyScale.x;
-        public void Hover(string id)
-        { foreach (HandButton button in Buttons) button.Hovered = button.Id == id; }
+        public void TrackPointer(int hand,string target,bool closed,int owner)
+        {
+            pointerTargets[hand]=target;pointerClosed[hand]=closed;pointerOwner=owner;
+            if(owner>=0)guideHand=owner;
+            else if(pointerTargets[guideHand]==null)guideHand=pointerTargets[0]!=null?0:1;
+            foreach(HandButton b in Buttons)b.Hovered=owner>=0?b.Id==pointerTargets[owner]:
+                b.Id==pointerTargets[0] || b.Id==pointerTargets[1];
+        }
+        public void ClearPointers()
+        {
+            Array.Clear(pointerTargets,0,2);Array.Clear(pointerClosed,0,2);pointerOwner=-1;
+            foreach(HandButton b in Buttons)b.Hovered=false;
+        }
+        string GestureInstruction(bool byCards)
+        {
+            if(pressed=="Seek")return "Keep fingers together to slide.\nOpen to leave the marker here.";
+            if(pressed=="Height")return "Keep fingers together to lift.\nOpen to set the height.";
+            if(pressed!=null)
+            {
+                if(HoverTarget!=pressed)return "Off the button. Open to cancel.";
+                return pressed.StartsWith("Review moment ",StringComparison.Ordinal)?"Pinch held. Open your fingers\nhere to jump to this time.":"Pinch held. Open your fingers\nhere to select.";
+            }
+            if(HoverTarget!=null && pointerClosed[guideHand])return "Open your fingers first.\nThen pinch on the lit control.";
+            if(HoverTarget=="Seek")return "Touch thumb to index on the marker.\nHold and slide, then open.";
+            if(HoverTarget=="Height")return "Touch thumb to index on the handle.\nHold and lift, then open.";
+            if(HoverTarget!=null)return "Button lit. Touch thumb to index,\nthen open over the button.";
+            return byCards?"Move the white dot onto a time.\nTouch thumb to index, then open.":"Move the white dot onto a button.\nTouch thumb to index, then open.";
+        }
         public static Vector3 V(Point p) => new Vector3((float)p.X,(float)p.Y,0);
         static string StateLabel(Session session)
         {

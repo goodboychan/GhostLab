@@ -142,6 +142,27 @@ namespace GhostLab.Tests
             Assert.That(app.Recording.Elapsed,Is.EqualTo(9),"Tapping a note must preserve the saved card cursor");
             Assert.That(new ReviewStore(saveDirectory).List(out _),Is.Empty,"The included example must not be written as a user review");
         }
+        [UnityTest] public IEnumerator EitherHandCanLightHoldCancelAndReleaseATimeWithoutTheOtherHandErasingItsCue()
+        {
+            Tap("Try motion notes");yield return null;
+            var row=app.view.Buttons.Find(b=>b.Id=="Review moment 0");
+            var cue=app.view.Table.Find("Timestamp pinch guide/Gesture instruction").GetComponent<TMPro.TextMeshPro>();
+            var refresh=typeof(GhostLabApp).GetMethod("Update",BindingFlags.Instance|BindingFlags.NonPublic);
+            Vector3 here=row.Surface.position,away=app.view.Table.TransformPoint(new Vector3(1,1,1));
+            app.OnHandInput(0,true,false,here,GripGate.Edge.None);
+            app.OnHandInput(1,false,false,away,GripGate.Edge.None);
+            refresh.Invoke(app,null);Assert.That(row.Hovered);
+            Assert.That(cue.text,Does.Contain("Touch thumb to index"));
+            app.OnHandInput(0,true,true,here,GripGate.Edge.Press);refresh.Invoke(app,null);
+            Assert.That(cue.text,Does.Contain("Open your fingers"));Assert.That(app.Recording.Elapsed,Is.EqualTo(9));
+            app.OnHandInput(0,true,true,away,GripGate.Edge.None);refresh.Invoke(app,null);
+            Assert.That(cue.text,Does.Contain("cancel"));
+            app.OnHandInput(0,true,false,away,GripGate.Edge.Release);Assert.That(app.Recording.Elapsed,Is.EqualTo(9));
+            app.OnHandInput(1,true,true,here,GripGate.Edge.None);refresh.Invoke(app,null);
+            Assert.That(cue.text,Does.Contain("Open your fingers first"));
+            app.OnHandInput(1,true,false,here,GripGate.Edge.None);Tap("Review moment 0",1);yield return null;
+            Assert.That(app.Recording.Elapsed,Is.EqualTo(4.2084).Within(.00001));Assert.That(cue.gameObject.activeInHierarchy,Is.False);
+        }
         [UnityTest] public IEnumerator UserCardJumpRestoresTheOriginalSourceFromAnotherRun()
         {
             Tap("Recorded run");yield return null;Tap("Record tools");yield return null;

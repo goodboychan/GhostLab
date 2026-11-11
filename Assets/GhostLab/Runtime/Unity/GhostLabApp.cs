@@ -548,9 +548,11 @@ namespace GhostLab
         public void OnHandInput(int hand, bool valid, bool pinched, Vector3 world, GripGate.Edge edge)
         {
             if (!loaded || Model.Suspended) return;
+            string hit=valid?view.Hit(world):null;
+            view.TrackPointer(hand,hit,valid && pinched,owner);
+            hover=view.HoverTarget;
             if (!valid && owner == hand) { CancelInput(); return; }
             if (owner >= 0 && owner != hand) return;
-            hover = valid ? view.Hit(world) : null; view.Hover(hover);
             if (owner == hand)
             {
                 if (selected == "Height" && valid && pinched)
@@ -565,36 +567,36 @@ namespace GhostLab
                     string action = selected; owner = -1; selected = null;
                     int note=NoteIndex(action);
                     bool unchanged=note<0 || (pressedNoteCard==view.Notes.CardId && note<view.Notes.Count && pressedEventId==view.Notes.FactAt(note).id);
-                    view.EndSelection(action=="Height" || action=="Seek" || (hover==action && unchanged));
+                    view.EndSelection(action=="Height" || action=="Seek" || (hit==action && unchanged));
                     if (action == "Height")
                     { Model.Release(); Debug.Log("GhostLab height committed "+Model.Draft.height.ToString("F4")+" by hand "+hand); }
                     else if (action == "Seek")
                     { scrubbed=true; reviewNotice=""; CheckpointRecording(); Debug.Log($"GhostLab replay seek {Recording.Elapsed:F2}s id={Recording.RunId}"); }
-                    else if (hover == action && unchanged) Activate(action);
+                    else if (hit == action && unchanged) Activate(action);
                 }
                 return;
             }
-            if (edge != GripGate.Edge.Press || hover == null) return;
-            int index=NoteIndex(hover);
+            if (edge != GripGate.Edge.Press || hit == null) return;
+            int index=NoteIndex(hit);
             if(index>=0)
             {
                 if(index>=view.Notes.Count)return;
                 pressedNoteCard=view.Notes.CardId;pressedEventId=view.Notes.FactAt(index).id;
             }
-            if (hover == "Height")
+            if (hit == "Height")
             {
                 if (!Model.BeginDrag()) return;
                 grabOffset = Model.Draft.height-view.RobotSpace.InverseTransformPoint(world).y;
                 nextCheckpoint = Time.unscaledTime+1;
             }
-            if (hover == "Seek")
+            if (hit == "Seek")
             {
                 Recording.Pause();
                 double t=view.SeekFraction(world)*Recording.Duration;
                 grabOffset=view.OnSeekHandle(world)?Recording.Elapsed-t:0;
                 Recording.Seek(t+grabOffset);
             }
-            owner = hand; selected = hover;
+            owner = hand; selected = hit;view.TrackPointer(hand,hit,true,owner);
             view.BeginSelection(selected);
             Debug.Log("GhostLab selected "+selected+" by hand "+hand);
         }
@@ -719,7 +721,7 @@ namespace GhostLab
             Model.PlacementChanged(); view.Place(headCamera,placement);
         }
         void CancelInput()
-        { if (selected == "Seek") CheckpointRecording(); view.EndSelection(false); Model?.CancelSelection(); owner = -1; selected = null; hands.ClearSelection(); }
+        { if (selected == "Seek") CheckpointRecording(); view.EndSelection(false);view.ClearPointers();hover=null; Model?.CancelSelection(); owner = -1; selected = null; hands.ClearSelection(); }
         void CheckPresence()
         {
             if (Time.unscaledTime < nextPresence) return;
