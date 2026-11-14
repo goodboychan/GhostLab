@@ -1,6 +1,6 @@
 # GhostLab 0.6.6 demonstration video
 
-Prepared on November 14, 2026 (Asia/Seoul). Target length **2:53**. Native Quest 2 footage, English captions, optional English narration.
+Prepared on November 14, 2026; script updated on November 15, 2026 (Asia/Seoul). Target length **2:53**. Native Quest 2 footage, English captions, optional English narration.
 
 ## Build and production status
 
@@ -12,7 +12,9 @@ This is a capture guide. New 0.6.6 footage, the final edit and public upload are
 
 The bundled recording is `rollout_main012_1008_004335`, a real learned ACT-policy run. The owner recorded and published 120 teleoperated demonstrations in [chans/quantgate-so101-coaster](https://huggingface.co/datasets/chans/quantgate-so101-coaster). On November 14, 2026, the owner confirmed that this policy was trained on the 80-episode train split, as recorded in `docs/DEVPOST_SUBMISSION.md`. The narrative connects those demonstrations to the policy's actual run. Keep 120 published demonstrations distinct from 80 training episodes.
 
-The origin story has twenty seconds (00:12–00:32), followed by a shorter sixteen-second example introduction (00:32–00:48). All later chapter boundaries remain unchanged and the target edit stays at 02:53. The dataset credit is an editorial overlay below the headset picture.
+The first twelve seconds introduce Chanseok, the creator of GhostLab, over native headset footage. Show the editorial lower-third **Chanseok · Creator of GhostLab** during 00:02–00:08, clear of the app controls and English captions. The introduction is included in the first chapter; it adds no extra time.
+
+The origin story has twenty seconds (00:12–00:32), followed by a shorter sixteen-second example introduction (00:32–00:48). All later narration and chapter boundaries remain unchanged and the target edit stays at 02:53. The dataset credit is an editorial overlay below the headset picture.
 
 ## Story
 
@@ -24,7 +26,7 @@ The planned offline demonstration uses the bundled example and locally saved rev
 
 | Time | Purpose | Take |
 | --- | --- | --- |
-| 00:00–00:12 | Find the moment. Open with the gripper highlight, then the saved moment card. Add the GhostLab wordmark over actual headset footage. | A |
+| 00:00–00:12 | Find the moment. Open with the gripper highlight, then the saved moment card. Introduce the creator in voiceover. Show the editorial lower-third Chanseok · Creator of GhostLab during 00:02–00:08, outside the app controls. Add the GhostLab wordmark over actual headset footage. | A |
 | 00:12–00:32 | Why this exists. Wide view of the recorded robot. Explain 120 public demonstrations and 80 used to train the ACT policy. Add a small editorial dataset credit below the headset picture: Hugging Face · chans/quantgate-so101-coaster. | A |
 | 00:32–00:48 | A real recording on Quest. Show Policy run · Can to coaster and the two bundled notes. Identify this as a real run from that ACT policy. Keep the arm, front control and notes inside the frame. | A |
 | 00:48–01:12 | Read, jump and replay. Show an extended index finger pressing 4.21s · Gripper and withdrawing, then the entire eight-second replay at native video speed. | A |
@@ -76,9 +78,9 @@ These captions repeat the planned narration word for word; line breaks and cue b
 
 | Time | Caption |
 | --- | --- |
-| 00:00–00:02.797 | What did the robot actually do? |
-| 00:02.797–00:11.098 | With GhostLab, find a moment, replay the joint in three dimensions, and keep the observation |
-| 00:11.098–00:12 | for later. |
+| 00:00–00:03.207 | What did the robot actually do? |
+| 00:03.207–00:07.138 | I'm Chanseok, the creator of GhostLab. |
+| 00:07.138–00:12 | Find a moment, replay it, and keep your review. |
 | 00:12–00:22 | While teleoperating an SO-101, I recorded 120 demonstrations and published them on Hugging |
 | 00:22–00:22.556 | Face. |
 | 00:22.556–00:32 | I trained an ACT policy on 80 of them, then wanted to review its real behavior in VR. |
