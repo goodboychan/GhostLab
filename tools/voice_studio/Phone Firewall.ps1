@@ -13,3 +13,14 @@ $programPath = (Resolve-Path -LiteralPath $Program).Path
 if ((Split-Path -Leaf $programPath) -ne 'pythonw.exe') { throw 'Expected the existing pythonw.exe used by the studio.' }
 Get-NetFirewallRule -Name $ruleName -ErrorAction SilentlyContinue | Remove-NetFirewallRule
 New-NetFirewallRule -Name $ruleName -DisplayName 'GhostLab Voice Studio - private LAN phone recording' -Direction Inbound -Action Allow -Profile Private -Protocol TCP -LocalAddress $Address -LocalPort 48731,48732 -RemoteAddress LocalSubnet -Program $programPath | Out-Null
+# Replace only automatic rules explicitly recorded as new during this phone launch.
+$newRulesFile = Join-Path $PSScriptRoot '.runtime\lan\new-automatic-rules.json'
+if (Test-Path -LiteralPath $newRulesFile) {
+    $newRules = @(Get-Content -LiteralPath $newRulesFile -Raw | ConvertFrom-Json)
+    foreach ($name in $newRules) {
+        $automatic = Get-NetFirewallRule -Name $name -ErrorAction SilentlyContinue
+        if ($automatic -and $automatic.Name -match '^(TCP|UDP) Query User' -and ($automatic | Get-NetFirewallApplicationFilter).Program -eq $programPath) {
+            $automatic | Disable-NetFirewallRule
+        }
+    }
+}

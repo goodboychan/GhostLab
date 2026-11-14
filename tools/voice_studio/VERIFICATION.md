@@ -11,6 +11,7 @@ Checked on November 14, 2026, on the GhostLab Windows development PC.
 - At a 390 × 844 mobile viewport, the script used six-word reading chunks, the page had no horizontal overflow, and Stop & save stayed in view during capture. Phone-only presentation hid PC folder/shutdown actions. This was browser emulation, not a physical Android test.
 - A mobile-layout take uploaded successfully while the following session refresh was deliberately blocked. The UI reported that the WAV had saved, returned to Ready to record, and did not throw an exception or misreport lost audio.
 - The installed LAN gateway passed certificate-chain verification using its generated CA, pairing, nine-scene session loading and byte-identical public certificate download from the development PC. No synthetic takes were added to the user's actual recording directory.
+- A separate computer on the LAN (GX10) fetched the setup page, matched the public certificate's SHA-256 fingerprint against the PC's copy, and opened the HTTPS pairing page with certificate validation enabled. This confirms connectivity beyond the host PC.
 
 This verifies the recording pipeline with synthetic audio. The user's physical microphone, room noise and preferred speaking level should be checked with the input meter and a short listening pass before recording the full narration.
 

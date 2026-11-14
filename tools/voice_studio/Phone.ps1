@@ -40,8 +40,6 @@ if (-not $backend) {
 if (-not $running) {
     & $pythonCommand $lanScript --address $Address --prepare-only
     if ($LASTEXITCODE -ne 0) { throw 'Local certificate setup failed. The optional cryptography Python package is required.' }
-    Start-Process -FilePath $pythonWindowless -ArgumentList @(('"' + $lanScript + '"'), '--address', $Address) -WorkingDirectory $studioDirectory -WindowStyle Hidden -RedirectStandardError (Join-Path $runtimeDirectory 'server-error.log')
-    Start-Sleep -Milliseconds 800
 }
 $rule = Get-NetFirewallRule -Name 'GhostLabVoiceStudioLAN' -ErrorAction SilentlyContinue
 $ruleMatches = $rule -and $rule.Enabled -eq 'True'
@@ -55,6 +53,11 @@ if (-not $ruleMatches) {
     $arguments = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"' + $firewallScript + '"'), '-Address', $Address, '-Program', ('"' + $pythonWindowless + '"'))
     $elevated = Start-Process -FilePath 'powershell.exe' -ArgumentList $arguments -Verb RunAs -WindowStyle Hidden -Wait -PassThru
     if ($elevated.ExitCode -ne 0) { throw 'Windows did not enable the LAN firewall rule. Run Phone Firewall.ps1 as administrator.' }
+}
+if (-not $running) {
+    # Install the narrow firewall rule first so Windows need not offer a broad automatic rule.
+    Start-Process -FilePath $pythonWindowless -ArgumentList @(('"' + $lanScript + '"'), '--address', $Address) -WorkingDirectory $studioDirectory -WindowStyle Hidden -RedirectStandardError (Join-Path $runtimeDirectory 'server-error.log')
+    Start-Sleep -Milliseconds 800
 }
 if (-not $NoOpen) { Start-Process (Join-Path $runtimeDirectory 'phone-access.html') }
 Write-Output "Phone setup: http://${Address}:48732"
