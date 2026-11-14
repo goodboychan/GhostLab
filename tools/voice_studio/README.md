@@ -8,6 +8,8 @@ On Windows, double-click **Start Voice Studio.cmd**. The launcher starts a hidde
 
 For a terminal launch, run `python server.py --open`. The app binds only to `127.0.0.1:48730`. No external API is used. Audio, scripts and selections are stored in the adjacent `recordings/` directory, excluded from Git. Use `--data-dir PATH` and `--port NUMBER` for an isolated workspace or test instance.
 
+For **Android Chrome on the same LAN**, run **Start Phone Access.cmd** and follow [Phone access](PHONE-ACCESS.md). This optional gateway uses local HTTPS, an Android-installed local CA certificate and a pairing code; no Tailscale or public server is needed. The PC's existing recorder remains loopback-only and receives phone recordings through the gateway. Certificate generation additionally requires the `cryptography` Python package, already present on the development PC.
+
 ## Record
 
 1. Choose a scene on the left. The large English text is the narration. **On screen** describes the corresponding footage and is not read aloud.

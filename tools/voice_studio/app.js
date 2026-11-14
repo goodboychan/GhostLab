@@ -6,6 +6,7 @@ let stream, context, capture, input, silence;
 let chunks = [], activeTake, pendingTake, startedAt = 0, countdownTimer, stopTimer;
 let objectUrls = [], fontSize = 38, currentPhrase = -1;
 let ending = false, openingMic = false, closingMic = false;
+let wakeLock;
 
 const scene = () => session.scenes[sceneIndex];
 const locked = () => phase !== 'idle';
@@ -32,8 +33,28 @@ async function refresh() {
   session = await api('/api/session');
   renderNavigation();
   renderTakes();
-  $('storage').textContent = `Saved in ${session.storagePath}`;
+  renderStorage();
   updateControls();
+}
+
+function renderStorage() {
+  $('storage').textContent = `Saved in ${session.storagePath}`;
+  $('folder').hidden = $('close').hidden = !!session.phoneClient;
+  $('storage-label').textContent = session.phoneClient ? 'Saved on recording PC' : 'Saved on this PC';
+}
+
+async function holdScreen() {
+  if (navigator.wakeLock && document.visibilityState === 'visible') {
+    try {
+      const candidate = await navigator.wakeLock.request('screen');
+      if (['preparing','countdown','recording'].includes(phase)) wakeLock = candidate;
+      else await candidate.release();
+    } catch { /* Keep recording if the OS declines. */ }
+  }
+}
+
+function releaseScreen() {
+  wakeLock?.release().catch(() => {}); wakeLock = null;
 }
 
 function renderNavigation() {
@@ -59,7 +80,7 @@ function renderNavigation() {
 
 function renderScript() {
   $('script').replaceChildren();
-  const phrases = scene().text.trim().split(/(?<=[.!?])\s+/);
+  const phrases = scene().text.trim().match(/\S+(?:\s+\S+){0,5}/g) || [];
   let precedingWords = 0;
   for (const text of phrases) {
     const span = document.createElement('span');
@@ -138,6 +159,7 @@ function renderTakes() {
 function updateControls() {
   if (!session) return;
   const recording = phase === 'recording';
+  document.body.classList.toggle('capturing', recording || phase === 'countdown' || phase === 'preparing');
   $('record').disabled = !stream || locked() || openingMic;
   $('record').hidden = recording || phase === 'countdown';
   $('stop').hidden = !recording;
@@ -165,7 +187,7 @@ async function releaseMicrophone() {
   context = capture = input = silence = null;
   closingMic = false;
   $('level').style.width = '0%'; $('meter-label').textContent = 'Microphone released';
-  $('sample-rate').textContent = 'Audio stays on this PC'; updateControls();
+  $('sample-rate').textContent = session?.phoneClient ? 'Saved on recording PC' : 'Audio stays on this PC'; updateControls();
 }
 
 async function enableMicrophone(deviceId = '') {
@@ -173,7 +195,7 @@ async function enableMicrophone(deviceId = '') {
   openingMic = true; updateControls();
   try {
     if (stream) await releaseMicrophone();
-    if (!navigator.mediaDevices?.getUserMedia || !window.AudioWorkletNode) throw new Error('Open this studio in Microsoft Edge or Chrome using its local address.');
+    if (!navigator.mediaDevices?.getUserMedia || !window.AudioWorkletNode) throw new Error('Open the trusted HTTPS studio address on your phone, or the localhost address on your PC.');
     message('Allow microphone access in the browser, then check the input meter.');
     stream = await navigator.mediaDevices.getUserMedia({video:false, audio:{
       channelCount:1, echoCancellation:false, noiseSuppression:false, autoGainControl:false,
@@ -255,6 +277,8 @@ async function startRecording() {
     renderScript(); chunks = []; ending = false;
     activeTake = {id:crypto.randomUUID().replaceAll('-',''), sceneId:scene().id, text:scene().text, sampleRate:context.sampleRate};
     phase = 'countdown'; let count = 3;
+    holdScreen();
+    if (matchMedia('(max-width: 800px)').matches) document.querySelector('.script-card').scrollIntoView({block:'start', behavior:'smooth'});
     $('countdown-number').textContent = count; updateControls();
     countdownTimer = setInterval(() => {
       count--;
@@ -265,12 +289,13 @@ async function startRecording() {
         capture.port.postMessage({type:'begin', id:activeTake.id});
       }
     }, 1000);
-  } catch (error) { phase = 'idle'; updateControls(); message(error.message, true); }
+  } catch (error) { phase = 'idle'; releaseScreen(); updateControls(); message(error.message, true); }
 }
 
 function cancelCountdown() {
   if (phase !== 'countdown') return;
   clearInterval(countdownTimer); activeTake = null; phase = 'idle'; updateControls();
+  releaseScreen();
   message('Countdown cancelled. No take was recorded.');
 }
 
@@ -318,6 +343,7 @@ function pendingStore(mode, value) {
 async function finishTake() {
   if (ending || !activeTake) return;
   ending = true; clearTimeout(stopTimer); phase = 'processing'; updateControls();
+  releaseScreen();
   const recording = wavFromChunks(); chunks = [];
   if (recording.seconds < .1) { phase='idle'; activeTake=null; updateControls(); message('No audio arrived from the microphone. Check the input meter and try again.',true); return; }
   pendingTake = {metadata:{...activeTake, quality:recording.quality}, blob:recording.blob};
@@ -329,8 +355,10 @@ async function finishTake() {
 async function savePending() {
   if (!pendingTake) return;
   phase='processing'; updateControls(); message('Saving this take to your recordings folder…');
+  let published = false;
   try {
     const result=await api('/api/takes',{method:'POST',headers:{'Content-Type':'audio/wav','X-Take-Metadata':encodeURIComponent(JSON.stringify(pendingTake.metadata))},body:pendingTake.blob});
+    published = true;
     try { await pendingStore('clear'); } catch { /* The server save is idempotent on retry. */ }
     pendingTake=null; phase='idle';
     await refresh();
@@ -338,6 +366,11 @@ async function savePending() {
     $('clock').lastChild.textContent='.'+Math.floor(result.take.seconds*10)%10;
     message(`Saved ${result.take.seconds.toFixed(1)} seconds. Listen below, then choose Use this take or record another.`);
   } catch (error) {
+    if (published) {
+      phase='idle'; updateControls();
+      message('Your WAV was saved on the PC. The take list could not refresh; reload this page when the connection returns.', true);
+      return;
+    }
     phase='unsaved'; updateControls(); message(error.message+' Your finished audio is retained in this browser.',true);
     const retry=document.createElement('button'); retry.className='text-button'; retry.textContent='Retry save'; retry.onclick=savePending;
     const link=document.createElement('a'); const url=URL.createObjectURL(pendingTake.blob); objectUrls.push(url);
@@ -378,13 +411,17 @@ window.addEventListener('keydown',event=>{
 });
 window.addEventListener('beforeunload',event=>{if(locked()){event.preventDefault();event.returnValue='';}});
 window.addEventListener('pagehide',()=>{stream?.getTracks().forEach(track=>track.stop());objectUrls.forEach(url=>URL.revokeObjectURL(url));});
+document.addEventListener('visibilitychange',()=>{
+  if (document.visibilityState === 'visible' && (phase === 'recording' || phase === 'countdown')) holdScreen();
+});
 
 (async()=>{
   try {
     session=await api('/api/session');
     const saved=Number(localStorage.getItem('voice-scene')||0);
     chooseScene(Number.isInteger(saved)?Math.max(0,Math.min(session.scenes.length-1,saved)):0);
-    $('storage').textContent=`Saved in ${session.storagePath}`;
+    renderStorage();
+    if (session.phoneClient) $('sample-rate').textContent = 'Saved on recording PC';
     message('Choose a scene, enable your microphone, and read the script aloud.');
     try{pendingTake=await pendingStore('read');}catch{pendingTake=null;}
     if(pendingTake){sceneIndex=Math.max(0,session.scenes.findIndex(s=>s.id===pendingTake.metadata.sceneId));chooseScene(sceneIndex);await savePending();}
