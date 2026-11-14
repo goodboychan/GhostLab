@@ -10,7 +10,9 @@ The attached Quest 2 has **0.6.6, version code 23** installed. Its APK SHA-256 m
 
 This is a capture guide. New 0.6.6 footage, the final edit and public upload are pending. Existing native recordings cover older interfaces through 0.6.1. The 0.6.5 first-run check demonstrated saving and reopening the gripper moment offline; it is prior-build evidence. Direct fingertip pressing is present in the 0.6.6 source and should be checked in the chosen take before making a native interaction claim.
 
-The bundled recording is `rollout_main012_1008_004335`, a real learned-policy run. The inspiration came from SO-101 teleoperation. Describe those two contexts accurately.
+The bundled recording is `rollout_main012_1008_004335`, a real learned ACT-policy run. The owner recorded and published 120 teleoperated demonstrations in [chans/quantgate-so101-coaster](https://huggingface.co/datasets/chans/quantgate-so101-coaster). On November 14, 2026, the owner confirmed that this policy was trained on the 80-episode train split, as recorded in `docs/DEVPOST_SUBMISSION.md`. The narrative connects those demonstrations to the policy's actual run. Keep 120 published demonstrations distinct from 80 training episodes.
+
+The origin story has twenty seconds (00:12–00:32), followed by a shorter sixteen-second example introduction (00:32–00:48). All later chapter boundaries remain unchanged and the target edit stays at 02:53. The dataset credit is an editorial overlay below the headset picture.
 
 ## Story
 
@@ -23,8 +25,8 @@ The planned offline demonstration uses the bundled example and locally saved rev
 | Time | Purpose | Take |
 | --- | --- | --- |
 | 00:00–00:12 | Find the moment. Open with the gripper highlight, then the saved moment card. Add the GhostLab wordmark over actual headset footage. | A |
-| 00:12–00:28 | Why this exists. Wide view of the recorded robot. Explain the idea that started while teleoperating an SO-101. | A |
-| 00:28–00:48 | A real recording on Quest. Show Policy run · Can to coaster and the two bundled notes. Keep the arm, front control and notes inside the frame. | A |
+| 00:12–00:32 | Why this exists. Wide view of the recorded robot. Explain 120 public demonstrations and 80 used to train the ACT policy. Add a small editorial dataset credit below the headset picture: Hugging Face · chans/quantgate-so101-coaster. | A |
+| 00:32–00:48 | A real recording on Quest. Show Policy run · Can to coaster and the two bundled notes. Identify this as a real run from that ACT policy. Keep the arm, front control and notes inside the frame. | A |
 | 00:48–01:12 | Read, jump and replay. Show an extended index finger pressing 4.21s · Gripper and withdrawing, then the entire eight-second replay at native video speed. | A |
 | 01:12–01:35 | Keep the observation. Show Replay finished, Save this moment in the same position, and Gripper reversal · 4.21s. Open the named card. | A |
 | 01:35–02:02 | Choose your own interval. Pinch and drag the timeline marker, set start/end and Speed 0.25x. Show Wi-Fi switching from on to off before Tag: Share and Save range. Show On-device analysis and the estimated teal tip trail. | B |
@@ -77,13 +79,12 @@ These captions repeat the planned narration word for word; line breaks and cue b
 | 00:00–00:02.797 | What did the robot actually do? |
 | 00:02.797–00:11.098 | With GhostLab, find a moment, replay the joint in three dimensions, and keep the observation |
 | 00:11.098–00:12 | for later. |
-| 00:12–00:16.609 | The idea started while I was teleoperating an SO-101. |
-| 00:16.609–00:24.174 | I wanted to examine its motion in a virtual environment, using my hands to move through |
-| 00:24.174–00:28 | time and inspect the details around the arm. |
-| 00:28–00:33.830 | This is a real recording from an SO-101 running a learned policy. |
-| 00:33.830–00:41.543 | The recording and two example notes are included in the app, so you can try the review |
-| 00:41.543–00:44.771 | on Quest without connecting a robot. |
-| 00:44.771–00:48 | Everything is within a seated reach. |
+| 00:12–00:22 | While teleoperating an SO-101, I recorded 120 demonstrations and published them on Hugging |
+| 00:22–00:22.556 | Face. |
+| 00:22.556–00:32 | I trained an ACT policy on 80 of them, then wanted to review its real behavior in VR. |
+| 00:32–00:36.915 | This is a real SO-101 run from that ACT policy. |
+| 00:36.915–00:45.176 | The recording and two example notes are included, so you can review it on Quest |
+| 00:45.176–00:48 | without connecting a robot. |
 | 00:48–00:53.872 | Point at the gripper note at four point two one seconds and press it. |
 | 00:53.872–00:58.468 | The arm jumps to that pose and highlights the gripper. |
 | 00:58.468–01:03.064 | Replay moment shows a short interval at quarter speed. |

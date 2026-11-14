@@ -12,19 +12,19 @@
     "number": 2,
     "id": "inspiration",
     "title": "Why this exists",
-    "editTime": "00:12–00:28",
-    "targetSeconds": 16,
-    "text": "The idea started while I was teleoperating an SO-101. I wanted to examine its motion in a virtual environment, using my hands to move through time and inspect the details around the arm.",
-    "direction": "Wide view of the recorded robot. Explain the idea that started while teleoperating an SO-101."
+    "editTime": "00:12–00:32",
+    "targetSeconds": 20,
+    "text": "While teleoperating an SO-101, I recorded 120 demonstrations and published them on Hugging Face. I trained an ACT policy on 80 of them, then wanted to review its real behavior in VR.",
+    "direction": "Wide view of the recorded robot. Explain 120 public demonstrations and 80 used to train the ACT policy. Add a small editorial dataset credit below the headset picture: Hugging Face · chans/quantgate-so101-coaster."
   },
   {
     "number": 3,
     "id": "real_recording",
     "title": "A real recording on Quest",
-    "editTime": "00:28–00:48",
-    "targetSeconds": 20,
-    "text": "This is a real recording from an SO-101 running a learned policy. The recording and two example notes are included in the app, so you can try the review on Quest without connecting a robot. Everything is within a seated reach.",
-    "direction": "Show Policy run · Can to coaster and the two bundled notes. Keep the arm, front control and notes inside the frame."
+    "editTime": "00:32–00:48",
+    "targetSeconds": 16,
+    "text": "This is a real SO-101 run from that ACT policy. The recording and two example notes are included, so you can review it on Quest without connecting a robot.",
+    "direction": "Show Policy run · Can to coaster and the two bundled notes. Identify this as a real run from that ACT policy. Keep the arm, front control and notes inside the frame."
   },
   {
     "number": 4,
