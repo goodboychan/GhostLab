@@ -1,0 +1,83 @@
+[
+  {
+    "number": 1,
+    "id": "intro",
+    "title": "Find the moment",
+    "editTime": "00:00–00:12",
+    "targetSeconds": 12,
+    "text": "What did the robot actually do? With GhostLab, find a moment, replay the joint in three dimensions, and keep the observation for later.",
+    "direction": "Open with the gripper highlight, then the saved moment card. Add the GhostLab wordmark over actual headset footage."
+  },
+  {
+    "number": 2,
+    "id": "inspiration",
+    "title": "Why this exists",
+    "editTime": "00:12–00:28",
+    "targetSeconds": 16,
+    "text": "The idea started while I was teleoperating an SO-101. I wanted to examine its motion in a virtual environment, using my hands to move through time and inspect the details around the arm.",
+    "direction": "Wide view of the recorded robot. Explain the idea that started while teleoperating an SO-101."
+  },
+  {
+    "number": 3,
+    "id": "real_recording",
+    "title": "A real recording on Quest",
+    "editTime": "00:28–00:48",
+    "targetSeconds": 20,
+    "text": "This is a real recording from an SO-101 running a learned policy. The recording and two example notes are included in the app, so you can try the review on Quest without connecting a robot. Everything is within a seated reach.",
+    "direction": "Show Policy run · Can to coaster and the two bundled notes. Keep the arm, front control and notes inside the frame."
+  },
+  {
+    "number": 4,
+    "id": "replay",
+    "title": "Read, jump and replay",
+    "editTime": "00:48–01:12",
+    "targetSeconds": 24,
+    "text": "Select the gripper note at four point two one seconds. The arm jumps to that pose and highlights the gripper. Replay moment shows a short interval at quarter speed. The highlight pulses as the gripper changes direction, then playback stops at five point four one seconds.",
+    "direction": "Show selection of 4.21s · Gripper, then the entire eight-second replay at native video speed."
+  },
+  {
+    "number": 5,
+    "id": "save_moment",
+    "title": "Keep the observation",
+    "editTime": "01:12–01:35",
+    "targetSeconds": 23,
+    "text": "The same front button becomes Save this moment. One selection keeps the event, its description, and the short replay interval together. Open the named card and you are back at the original observation, ready to examine it again.",
+    "direction": "Show Replay finished, Save this moment in the same position, and Gripper reversal · 4.21s. Open the named card."
+  },
+  {
+    "number": 6,
+    "id": "custom_range",
+    "title": "Choose your own interval",
+    "editTime": "01:35–02:02",
+    "targetSeconds": 27,
+    "text": "You can also choose your own interval. Pinch the timeline, set the start and end, and choose quarter speed. Add a review tag and save the range. While offline, new selections use on-device motion analysis. The teal tip trail is a model estimate.",
+    "direction": "Show timeline scrub, Set start, Set end, Speed 0.25x, Tag: Share and Save range. Show the resulting On-device analysis label."
+  },
+  {
+    "number": 7,
+    "id": "offline_return",
+    "title": "Return to it offline",
+    "editTime": "02:02–02:23",
+    "targetSeconds": 21,
+    "text": "Now close and reopen the app with Wi-Fi still off. Open the saved review. Its range, position, and playback speed return, so you can continue from the same context. The review stays on the headset.",
+    "direction": "After a real app quit and relaunch with Wi-Fi off, open the new Share card and show the same interval and playback speed."
+  },
+  {
+    "number": 8,
+    "id": "meta_notes",
+    "title": "Explain the AI contribution",
+    "editTime": "02:23–02:42",
+    "targetSeconds": 19,
+    "text": "The two bundled example notes were generated with Meta Muse Ember. Each description refers to a measured joint event you can inspect yourself. A paired lab gateway can request new Meta notes for another saved range.",
+    "direction": "Show the two Meta · Example notes again. Explain that these are bundled results and new Meta notes require the paired lab gateway."
+  },
+  {
+    "number": 9,
+    "id": "closing",
+    "title": "A repeatable review",
+    "editTime": "02:42–02:50",
+    "targetSeconds": 8,
+    "text": "GhostLab turns recorded robot motion into a review you can revisit. Find the moment. Replay it. Keep what matters.",
+    "direction": "End on the arm and a readable review card, then a short GhostLab end card. Keep the final export at 170 seconds."
+  }
+]

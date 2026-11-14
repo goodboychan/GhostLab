@@ -1,0 +1,34 @@
+# GhostLab Voice Studio
+
+A local teleprompter and microphone recorder for the nine-scene GhostLab 0.6.6 demonstration. Read the English script, record a take, listen, and choose the version to use in the edit.
+
+## Start
+
+On Windows, double-click **Start Voice Studio.cmd**. The launcher starts a hidden Python process and opens the recorder in an Edge app window. Python 3.10+ and a current Edge or Chrome browser are required; the GhostLab development PC already has both. No Python packages or Node runtime are required to use the app.
+
+For a terminal launch, run `python server.py --open`. The app binds only to `127.0.0.1:48730`. No external API is used. Audio, scripts and selections are stored in the adjacent `recordings/` directory, excluded from Git. Use `--data-dir PATH` and `--port NUMBER` for an isolated workspace or test instance.
+
+## Record
+
+1. Choose a scene on the left. The large English text is the narration. **On screen** describes the corresponding footage and is not read aloud.
+2. Select **Enable microphone** and allow microphone access in the browser. Choose the intended microphone and speak once to check the input meter.
+3. Select **Start recording**. After the three-second countdown, read the script and leave a short pause at both ends. The reading highlight follows the selected words-per-minute guide; it does not recognize speech.
+4. Select **Stop & save**. The completed take is automatically saved as mono, 16-bit PCM WAV at the audio context's sample rate.
+5. Listen to the take and choose **Use this take**. Record again if needed; completed earlier takes are preserved.
+6. Repeat for the other scenes, then **Export selected**. The ZIP contains one chosen WAV per scene, the exact scripts used for those takes, and a manifest with duration, sample rate and checksums. Partial exports list the missing scenes in the manifest.
+
+The suggested scene duration is a guide. Recording is capped at three minutes per take. Text size and reading pace can be adjusted. **Edit script** saves revised narration without changing the text attached to older takes. Keyboard shortcuts are **R** to begin, **Space** to stop, and **Escape** to cancel the countdown.
+
+## Storage and recovery
+
+Stop and save before closing the window. If a completed take cannot be saved to the local server, the page retains a recovery copy in IndexedDB when browser storage is available, and offers **Retry save** and **Download WAV**. The next page load retries a retained completed take. Ongoing recording is held in memory until stopped and is not guaranteed to survive a browser crash.
+
+Each WAV has its own JSON sidecar. Script edits and selected-take IDs are written atomically to `recordings/project.json`. Retrying an upload with the same recording identity and content returns the existing take. Changing the selected take does not remove other recordings.
+
+**Release microphone** stops microphone access without closing the app. **Close studio** releases it and stops the local server. Closing only the window leaves the local server available for reopening with the launcher. The launcher does not register a Windows startup task or service.
+
+## Implementation and checks
+
+The UI uses the browser [AudioWorklet API](https://developer.mozilla.org/en-US/docs/Web/API/AudioWorkletNode) for PCM capture and [getUserMedia](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia) for user-authorized microphone access. The loopback server serves only named assets, checks Host and Origin, and requires a session token for mutations. It does not use external scripts, fonts or services.
+
+Run `python -m unittest discover -s tools/voice_studio -p test_server.py` from the repository root. Storage and HTTP tests use temporary directories. Browser acceptance testing should use a synthetic microphone in an isolated browser profile, then separately confirm the real microphone meter with the user.

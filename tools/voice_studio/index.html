@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GhostLab Voice Studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">G</span><div><strong>GhostLab</strong><span>VOICE STUDIO</span></div></div>
+    <div class="local-badge"><span></span> Saved on this PC</div>
+    <button id="export" class="button light" disabled>Export selected · 0 / 9</button>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <p class="eyebrow">YOUR NARRATION</p><h1>Nine scenes.<br>Your voice.</h1>
+      <p class="side-intro">Read one scene at a time.<br>Every take is kept.</p>
+      <nav id="scenes" aria-label="Narration scenes"></nav>
+      <div class="collection"><p id="completion">0 of 9 scenes selected</p><progress id="progress" max="9" value="0"></progress><span>Choose a take for each scene,<br>then export a single ZIP.</span></div>
+      <button id="folder" class="text-button">Open recordings folder ↗</button>
+    </aside>
+    <main>
+      <div id="message" class="message" role="status" aria-live="polite">Loading your script…</div>
+      <section class="scene-heading">
+        <div><p id="scene-number" class="eyebrow">SCENE 01 / 09</p><h2 id="scene-title">Find the moment</h2></div>
+        <div class="scene-timing"><strong id="target">12s</strong><span id="edit-time">00:00–00:12 in the film</span></div>
+      </section>
+      <div class="visual-direction"><span>ON SCREEN</span><p id="direction"></p></div>
+      <section class="script-card" aria-label="Teleprompter">
+        <div class="script-toolbar"><span>READ ALOUD <small>English</small></span><button id="edit" class="text-button">Edit script</button><label class="font-control">Text <input id="font-size" type="range" min="28" max="52" value="38" aria-label="Script font size"></label></div>
+        <div id="prompter" tabindex="0"><div id="script"></div></div>
+        <div id="countdown" class="countdown" hidden><span>Get ready</span><strong id="countdown-number">3</strong><small>Your script stays here while you record.</small></div>
+        <div class="prompt-footer"><label><input id="follow" type="checkbox" checked> Follow my reading pace</label><label id="pace-control"><input id="pace" type="range" min="80" max="170" value="115" aria-label="Reading pace"><span id="pace-label">115 wpm</span></label><span id="word-count">23 words</span></div>
+      </section>
+      <section class="recorder" aria-label="Recording controls">
+        <div class="recorder-line"><div class="record-state"><span id="state-dot"></span><span id="state-label">Microphone off</span></div><div id="clock">00:00<span>.0</span></div><div class="meter-wrap"><div class="meter"><div id="level"></div></div><span id="meter-label">Enable your microphone</span></div></div>
+        <div class="record-actions"><button id="record" class="button record" disabled><span class="record-icon"></span> Start recording <kbd>R</kbd></button><button id="stop" class="button stop" hidden>Stop & save <kbd>Space</kbd></button><button id="cancel" class="button light" hidden>Cancel countdown</button><span class="record-hint">3-second countdown · WAV audio<br>Leave a short pause before and after speaking.</span></div>
+        <div class="mic-row"><button id="mic" class="text-button">Enable microphone</button><select id="devices" aria-label="Microphone" disabled><option value="">Default microphone</option></select><span id="sample-rate">Audio stays on this PC</span></div>
+      </section>
+      <section class="takes-section"><div class="takes-heading"><h3>Takes for this scene <span id="take-count">0</span></h3><span>Listen, then choose the one to use.</span></div><div id="takes"><div class="empty-takes">Your recordings will appear here.</div></div></section>
+      <footer><span id="storage"></span><div><button id="previous" class="text-button">← Previous scene</button><button id="next" class="text-button">Next scene →</button><button id="close" class="text-button muted">Close studio</button></div></footer>
+    </main>
+  </div>
+  <dialog id="edit-dialog"><form id="edit-form"><p class="eyebrow">MAKE IT SOUND LIKE YOU</p><h2>Edit this scene</h2><p>Saved takes keep the exact script used when they were recorded.</p><textarea id="edit-text" maxlength="4000" rows="8" required aria-label="Narration text"></textarea><div><button type="button" id="edit-cancel" class="button light">Cancel</button><button type="submit" class="button primary">Save script</button></div></form></dialog>
+</body>
+</html>
