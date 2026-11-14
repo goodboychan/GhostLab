@@ -15,4 +15,6 @@ Checked on November 14, 2026, on the GhostLab Windows development PC.
 
 This verifies the recording pipeline with synthetic audio. The user's physical microphone, room noise and preferred speaking level should be checked with the input meter and a short listening pass before recording the full narration.
 
-The Windows Private-network firewall rule needs the user's administrator confirmation. Physical Android certificate installation, Chrome microphone permission and a short recording on the phone are separate user checks. Browser tests do not establish those results.
+After the user's administrator confirmation, the Windows firewall rule was verified as enabled for the Private profile, the selected LAN address, TCP ports 48731 and 48732, LocalSubnet clients and the studio's Python executable. The two broader automatic rules created during setup were disabled. GX10 successfully repeated certificate-validated HTTPS access after this restriction was applied. The live recorder also returned the revised nine-scene script with an eleven-second closing scene.
+
+Physical Android certificate installation, Chrome microphone permission and a short recording on the phone remain separate user checks. Browser and LAN checks do not establish those results.
