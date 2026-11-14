@@ -2,9 +2,9 @@
 
 Checked on November 14, 2026, on the GhostLab Windows development PC.
 
-- Fourteen Python storage, HTTP and LAN HTTPS checks passed. They cover preserved retakes and exact scripts after reopening, idempotent retries, selection boundaries, selected-only ZIP contents, truncated WAV rejection, actual upload/playback bytes and loopback Host/Origin checks. LAN checks additionally cover trusted/untrusted TLS, a silent handshake client, pairing limits and signed cookies, shared PC storage, and rejection of private files and PC management actions.
+- Sixteen Python storage, HTTP and LAN HTTPS checks passed. They cover preserved retakes and exact scripts after reopening, idempotent retries, selection boundaries, selected-only ZIP contents, truncated WAV rejection, actual upload/playback bytes and loopback Host/Origin checks. LAN checks additionally cover trusted/untrusted TLS, a silent handshake client, pairing limits and signed cookies, shared PC storage, and rejection of private files and PC management actions.
 - An isolated, headless Microsoft Edge instance loaded all nine scripts with microphone access initially off. A synthetic input was used for the browser test; the physical microphone was not used.
-- Cancelling the countdown produced no take. The AudioWorklet captured a 2.28-second, 48 kHz mono WAV with nonzero audio, which played back through the app's audio control.
+- Cancelling the countdown produced no take. The AudioWorklet captured a 2.25-second, 48 kHz mono WAV with nonzero audio, which played back through the app's audio control.
 - A second take preserved the first WAV and its selection. A script edit persisted without changing the original take's script.
 - Blocking the save request left a completed take in browser recovery storage. After a reload and restored connection, the app published it successfully. The finished test contained four takes and two selected scenes.
 - The selected export endpoint returned a ZIP. The browser reported no uncaught JavaScript exceptions during this workflow.
@@ -18,3 +18,7 @@ This verifies the recording pipeline with synthetic audio. The user's physical m
 After the user's administrator confirmation, the Windows firewall rule was verified as enabled for the Private profile, the selected LAN address, TCP ports 48731 and 48732, LocalSubnet clients and the studio's Python executable. The two broader automatic rules created during setup were disabled. GX10 successfully repeated certificate-validated HTTPS access after this restriction was applied. The live recorder also returned the revised nine-scene script with an eleven-second closing scene.
 
 Physical Android certificate installation, Chrome microphone permission and a short recording on the phone remain separate user checks. Browser and LAN checks do not establish those results.
+
+Following a report of an inline HTTPS-address error, the request was reproduced with Chrome-style cross-site top-level navigation headers. The landing page now accepts this navigation on both the PC and phone listeners. New regression checks confirm that cross-site API access, POST requests and iframe loads remain rejected.
+
+The primary recording control now starts as an enabled **Enable microphone** button and becomes **Start recording** after permission succeeds. A browser check confirms that permission alone does not start capture, then exercises countdown cancellation, WAV recording, playback, selection, recovery and the mobile layout. The test uses synthetic audio only.

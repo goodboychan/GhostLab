@@ -80,6 +80,17 @@ class LANChecks(unittest.TestCase):
         self.assertEqual(self.request('/api/select', 'POST', json.dumps({'sceneId': 'intro', 'takeId': take['id']}), headers)[0], 200)
         self.assertEqual(self.request('/api/export')[0], 200)
 
+    def test_external_link_opens_landing_page_but_not_api_or_post(self):
+        headers = {'Sec-Fetch-Site':'cross-site','Sec-Fetch-Mode':'navigate','Sec-Fetch-Dest':'document','Sec-Fetch-User':'?1'}
+        self.assertEqual(self.request('/', headers=headers)[0], 200)
+        self.assertIn(b'pairing code', self.request('/', headers=headers)[1])
+        self.assertEqual(self.request('/', headers={**headers,'Sec-Fetch-Dest':'iframe'})[0], 403)
+        self.assertEqual(self.request('/', headers={**headers,'Sec-Fetch-Mode':'cors'})[0], 403)
+        self.assertEqual(self.request('/pair', 'POST', urlencode({'code':self.config['pairingCode']}), headers)[0], 403)
+        self.pair()
+        self.assertEqual(self.request('/', headers=headers)[0], 200)
+        self.assertEqual(self.request('/api/session', headers=headers)[0], 403)
+
     def test_pc_actions_and_private_files_are_not_forwarded(self):
         self.pair()
         for path in ('/api/shutdown', '/api/folder'):

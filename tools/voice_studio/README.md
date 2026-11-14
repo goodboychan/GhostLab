@@ -13,7 +13,7 @@ For **Android Chrome on the same LAN**, run **Start Phone Access.cmd** and follo
 ## Record
 
 1. Choose a scene on the left. The large English text is the narration. **On screen** describes the corresponding footage and is not read aloud.
-2. Select **Enable microphone** and allow microphone access in the browser. Choose the intended microphone and speak once to check the input meter.
+2. Select the large green **Enable microphone** button and allow microphone access in the browser. The same button becomes **Start recording**. Choose the intended microphone and speak once to check the input meter; granting permission does not start recording.
 3. Select **Start recording**. After the three-second countdown, read the script and leave a short pause at both ends. The reading highlight follows the selected words-per-minute guide; it does not recognize speech.
 4. Select **Stop & save**. The completed take is automatically saved as mono, 16-bit PCM WAV at the audio context's sample rate.
 5. Listen to the take and choose **Use this take**. Record again if needed; completed earlier takes are preserved.
@@ -32,5 +32,7 @@ Each WAV has its own JSON sidecar. Script edits and selected-take IDs are writte
 ## Implementation and checks
 
 The UI uses the browser [AudioWorklet API](https://developer.mozilla.org/en-US/docs/Web/API/AudioWorkletNode) for PCM capture and [getUserMedia](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia) for user-authorized microphone access. The loopback server serves only named assets, checks Host and Origin, and requires a session token for mutations. It does not use external scripts, fonts or services.
+
+The landing page can be opened by following a normal browser link from a chat or another site. Cross-site API requests, embedded pages and mutations remain blocked. On the recording PC, use `http://127.0.0.1:48730`; this local address needs no CA certificate installation. The phone uses the separately configured, trusted HTTPS address.
 
 Run `python -m unittest discover -s tools/voice_studio -p test_server.py` from the repository root. Storage and HTTP tests use temporary directories. Browser acceptance testing should use a synthetic microphone in an isolated browser profile, then separately confirm the real microphone meter with the user.

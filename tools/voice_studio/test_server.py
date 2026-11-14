@@ -124,5 +124,13 @@ class HTTPChecks(unittest.TestCase):
         status,body=self.request('/')
         self.assertEqual(status,200);self.assertIn(b'GhostLab Voice Studio',body)
 
+    def test_external_link_opens_only_the_landing_page(self):
+        headers={'Sec-Fetch-Site':'cross-site','Sec-Fetch-Mode':'navigate','Sec-Fetch-Dest':'document','Sec-Fetch-User':'?1'}
+        self.assertEqual(self.request('/',headers=headers)[0],200)
+        self.assertEqual(self.request('/api/session',headers=headers)[0],403)
+        self.assertEqual(self.request('/',headers={**headers,'Sec-Fetch-Dest':'iframe'})[0],403)
+        self.assertEqual(self.request('/',headers={**headers,'Sec-Fetch-Mode':'cors'})[0],403)
+        self.assertEqual(self.request('/api/script',b'{}',{**headers,**self.auth()})[0],403)
+
 
 if __name__=='__main__':unittest.main()

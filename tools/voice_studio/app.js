@@ -160,7 +160,8 @@ function updateControls() {
   if (!session) return;
   const recording = phase === 'recording';
   document.body.classList.toggle('capturing', recording || phase === 'countdown' || phase === 'preparing');
-  $('record').disabled = !stream || locked() || openingMic;
+  $('record').disabled = locked() || openingMic;
+  $('record-label').textContent = openingMic ? 'Waiting for permission…' : stream ? 'Start recording' : 'Enable microphone';
   $('record').hidden = recording || phase === 'countdown';
   $('stop').hidden = !recording;
   $('cancel').hidden = phase !== 'countdown';
@@ -195,7 +196,8 @@ async function enableMicrophone(deviceId = '') {
   openingMic = true; updateControls();
   try {
     if (stream) await releaseMicrophone();
-    if (!navigator.mediaDevices?.getUserMedia || !window.AudioWorkletNode) throw new Error('Open the trusted HTTPS studio address on your phone, or the localhost address on your PC.');
+    if (!window.isSecureContext) throw new Error('This page is not a trusted recording connection. On the PC, open http://127.0.0.1:48730. On your phone, open the HTTPS address after trusting its local CA certificate.');
+    if (!navigator.mediaDevices?.getUserMedia || !window.AudioWorkletNode) throw new Error('Microphone recording is unavailable in this browser. Open this address directly in Chrome or Edge.');
     message('Allow microphone access in the browser, then check the input meter.');
     stream = await navigator.mediaDevices.getUserMedia({video:false, audio:{
       channelCount:1, echoCancellation:false, noiseSuppression:false, autoGainControl:false,
@@ -268,7 +270,8 @@ function tick() {
 }
 
 async function startRecording() {
-  if (locked() || !stream) return;
+  if (!session || locked() || openingMic) return;
+  if (!stream) { await enableMicrophone(); return; }
   phase = 'preparing'; updateControls();
   try {
     await context.resume();
@@ -422,7 +425,7 @@ document.addEventListener('visibilitychange',()=>{
     chooseScene(Number.isInteger(saved)?Math.max(0,Math.min(session.scenes.length-1,saved)):0);
     renderStorage();
     if (session.phoneClient) $('sample-rate').textContent = 'Saved on recording PC';
-    message('Choose a scene, enable your microphone, and read the script aloud.');
+    message('Choose a scene, then use the large Enable microphone button. After allowing access, it becomes Start recording.');
     try{pendingTake=await pendingStore('read');}catch{pendingTake=null;}
     if(pendingTake){sceneIndex=Math.max(0,session.scenes.findIndex(s=>s.id===pendingTake.metadata.sceneId));chooseScene(sceneIndex);await savePending();}
   } catch(error){message('Cannot load the local studio. '+error.message,true);}

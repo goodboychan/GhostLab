@@ -200,7 +200,10 @@ class Handler(BaseHTTPRequestHandler):
     def allowed(self, mutation=False):
         port = self.server.server_port
         hosts = {f'127.0.0.1:{port}', f'localhost:{port}'}
-        if self.headers.get('Host') not in hosts or self.headers.get('Sec-Fetch-Site') == 'cross-site':
+        landing_navigation = (self.command == 'GET' and urlsplit(self.path).path == '/' and
+                              self.headers.get('Sec-Fetch-Mode') == 'navigate' and
+                              self.headers.get('Sec-Fetch-Dest') == 'document')
+        if self.headers.get('Host') not in hosts or (self.headers.get('Sec-Fetch-Site') == 'cross-site' and not landing_navigation):
             self.send(403, {'error': 'This application is available on this PC only.'})
             return False
         if mutation and (self.headers.get('Origin') not in {f'http://{h}' for h in hosts} or

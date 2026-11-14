@@ -165,8 +165,15 @@ class BaseHandler(BaseHTTPRequestHandler):
             pass
 
     def host_allowed(self):
-        return (self.headers.get('Host') == self.server.authority and
-                self.headers.get('Sec-Fetch-Site') != 'cross-site')
+        if self.headers.get('Host') != self.server.authority:
+            return False
+        if self.headers.get('Sec-Fetch-Site') != 'cross-site':
+            return True
+        # A user may open the studio from a chat or another website. Permit only
+        # the top-level landing page; cross-site API reads and writes stay blocked.
+        return (self.command == 'GET' and urlsplit(self.path).path == '/' and
+                self.headers.get('Sec-Fetch-Mode') == 'navigate' and
+                self.headers.get('Sec-Fetch-Dest') == 'document')
 
 
 class GatewayHandler(BaseHandler):
