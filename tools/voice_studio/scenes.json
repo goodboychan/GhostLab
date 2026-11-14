@@ -32,8 +32,8 @@
     "title": "Read, jump and replay",
     "editTime": "00:48–01:12",
     "targetSeconds": 24,
-    "text": "Select the gripper note at four point two one seconds. The arm jumps to that pose and highlights the gripper. Replay moment shows a short interval at quarter speed. The highlight pulses as the gripper changes direction, then playback stops at five point four one seconds.",
-    "direction": "Show selection of 4.21s · Gripper, then the entire eight-second replay at native video speed."
+    "text": "Point at the gripper note at four point two one seconds and press it. The arm jumps to that pose and highlights the gripper. Replay moment shows a short interval at quarter speed. The highlight pulses as the gripper changes direction, then playback stops at five point four one seconds.",
+    "direction": "Show an extended index finger pressing 4.21s · Gripper and withdrawing, then the entire eight-second replay at native video speed."
   },
   {
     "number": 5,
@@ -50,8 +50,8 @@
     "title": "Choose your own interval",
     "editTime": "01:35–02:02",
     "targetSeconds": 27,
-    "text": "You can also choose your own interval. Pinch the timeline, set the start and end, and choose quarter speed. Add a review tag and save the range. While offline, new selections use on-device motion analysis. The teal tip trail is a model estimate.",
-    "direction": "Show timeline scrub, Set start, Set end, Speed 0.25x, Tag: Share and Save range. Show the resulting On-device analysis label."
+    "text": "You can also choose your own interval. Pinch and drag the timeline marker, set the start and end, and switch to quarter speed. With Wi-Fi off, new selections use on-device motion analysis. Add a review tag and save the range. The teal tip trail is an estimate, not a measurement.",
+    "direction": "Pinch and drag the timeline marker, set start/end and Speed 0.25x. Show Wi-Fi switching from on to off before Tag: Share and Save range. Show On-device analysis and the estimated teal tip trail."
   },
   {
     "number": 7,
@@ -75,9 +75,9 @@
     "number": 9,
     "id": "closing",
     "title": "A repeatable review",
-    "editTime": "02:42–02:50",
-    "targetSeconds": 8,
+    "editTime": "02:42–02:53",
+    "targetSeconds": 11,
     "text": "GhostLab turns recorded robot motion into a review you can revisit. Find the moment. Replay it. Keep what matters.",
-    "direction": "End on the arm and a readable review card, then a short GhostLab end card. Keep the final export at 170 seconds."
+    "direction": "End on the arm and a readable review card, then a short GhostLab end card. Allow eleven seconds for the closing narration. Keep the final export at 173 seconds."
   }
 ]
