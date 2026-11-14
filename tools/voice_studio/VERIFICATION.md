@@ -17,7 +17,7 @@ This verifies the recording pipeline with synthetic audio. The user's physical m
 
 After the user's administrator confirmation, the Windows firewall rule was verified as enabled for the Private profile, the selected LAN address, TCP ports 48731 and 48732, LocalSubnet clients and the studio's Python executable. The two broader automatic rules created during setup were disabled. GX10 successfully repeated certificate-validated HTTPS access after this restriction was applied. The live recorder also returned the revised nine-scene script with an eleven-second closing scene.
 
-Physical Android certificate installation, Chrome microphone permission and a short recording on the phone remain separate user checks. Browser and LAN checks do not establish those results.
+The owner subsequently confirmed Android CA installation, successful pairing, and phone recording with playback. These physical-device results are distinct from the synthetic browser checks above.
 
 Following a report of an inline HTTPS-address error, the request was reproduced with Chrome-style cross-site top-level navigation headers. The landing page now accepts this navigation on both the PC and phone listeners. New regression checks confirm that cross-site API access, POST requests and iframe loads remain rejected.
 
@@ -25,4 +25,4 @@ The primary recording control now starts as an enabled **Enable microphone** but
 
 A second native-browser regression check reproduced the pairing form failure: `Referrer-Policy: no-referrer` made Chrome-style form navigation submit `Origin: null`, which the gateway correctly rejected. The gateway now uses `same-origin` referrer policy. In an isolated browser, the real form then sent its HTTPS origin, completed pairing and loaded all nine scenes with the microphone control ready. The check used a disposable fixture certificate/key exception limited to that test browser profile; it made no operating-system trust changes. Null and foreign Origin values remain rejected by the HTTP checks.
 
-The owner confirmed that the PC recording timer advances. Physical-phone confirmation after the pairing-form fix is still pending.
+The owner confirmed that the PC recording timer advances, then confirmed that the phone opens all nine scenes and can record, save and play back a take. The latest physical take was verified on the PC: 12.608 seconds, 48 kHz, mono 16-bit PCM WAV, complete frame data and a SHA-256 matching its sidecar. Two takes were present. No recordings were bundled into Git or the delivery ZIP.
