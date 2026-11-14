@@ -60,6 +60,7 @@ class LANChecks(unittest.TestCase):
         self.assertEqual(self.request('/api/session', headers={'Host': 'evil.example'})[0], 403)
         self.assertEqual(self.request('/api/session', headers={'Sec-Fetch-Site': 'cross-site'})[0], 403)
         self.assertEqual(self.request('/api/script', 'POST', b'{}', {'Origin': 'https://evil.example'})[0], 403)
+        self.assertEqual(self.request('/pair', 'POST', urlencode({'code': self.config['pairingCode']}), {'Origin': 'null'})[0], 403)
         self.assertEqual(self.request('/api/script', 'POST', b'{}')[0], 403)  # backend CSRF token
 
     def test_phone_wav_uses_existing_pc_storage_and_export(self):

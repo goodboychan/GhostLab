@@ -153,7 +153,9 @@ class BaseHandler(BaseHTTPRequestHandler):
         self.send_header('Content-Length', str(len(content)))
         self.send_header('Cache-Control', 'no-store')
         self.send_header('X-Content-Type-Options', 'nosniff')
-        self.send_header('Referrer-Policy', 'no-referrer')
+        # Native form POSTs use Origin: null under no-referrer, even for this
+        # same-origin pairing page. Keep the origin while hiding cross-site referrers.
+        self.send_header('Referrer-Policy', 'same-origin')
         self.send_header('Permissions-Policy', 'microphone=(self), camera=(), screen-wake-lock=(self)')
         self.send_header('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
         for name, value in (extra or {}).items():

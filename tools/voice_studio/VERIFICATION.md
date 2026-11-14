@@ -22,3 +22,7 @@ Physical Android certificate installation, Chrome microphone permission and a sh
 Following a report of an inline HTTPS-address error, the request was reproduced with Chrome-style cross-site top-level navigation headers. The landing page now accepts this navigation on both the PC and phone listeners. New regression checks confirm that cross-site API access, POST requests and iframe loads remain rejected.
 
 The primary recording control now starts as an enabled **Enable microphone** button and becomes **Start recording** after permission succeeds. A browser check confirms that permission alone does not start capture, then exercises countdown cancellation, WAV recording, playback, selection, recovery and the mobile layout. The test uses synthetic audio only.
+
+A second native-browser regression check reproduced the pairing form failure: `Referrer-Policy: no-referrer` made Chrome-style form navigation submit `Origin: null`, which the gateway correctly rejected. The gateway now uses `same-origin` referrer policy. In an isolated browser, the real form then sent its HTTPS origin, completed pairing and loaded all nine scenes with the microphone control ready. The check used a disposable fixture certificate/key exception limited to that test browser profile; it made no operating-system trust changes. Null and foreign Origin values remain rejected by the HTTP checks.
+
+The owner confirmed that the PC recording timer advances. Physical-phone confirmation after the pairing-form fix is still pending.
