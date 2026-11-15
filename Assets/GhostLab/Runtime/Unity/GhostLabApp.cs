@@ -77,7 +77,12 @@ namespace GhostLab
         public static string StorageOverrideForTests;
         public static System.Net.IPEndPoint LiveEndpointOverrideForTests;
         public static int WristPortOverrideForTests;
+        // Earlier scene tests begin from the simulation bench, as the app did before 0.6.5.
+        public static bool StartInSimulationForTests;
 #endif
+        // The lab pairing tool writes this file. Only paired headsets can reach the live observer.
+        const string LabPairingFile = "motion-notes-device.json";
+        string storageRoot;
 
         void Awake()
         {
@@ -89,6 +94,7 @@ namespace GhostLab
 #if UNITY_EDITOR
             storageDirectory = StorageOverrideForTests ?? storageDirectory;
 #endif
+            storageRoot = storageDirectory;
             store = new SaveStore(storageDirectory);
             clips = new CaptureStore(storageDirectory);
             reviewStore = new ReviewStore(storageDirectory);
@@ -96,6 +102,7 @@ namespace GhostLab
             saves = new SaveQueue(store);
             loading = Task.Run(() => store.Load(out loadNotice));
             hands.Input += OnHandInput;
+            hands.Poke += OnPoke;
         }
         void Update()
         {
@@ -118,6 +125,13 @@ namespace GhostLab
                 SubsystemManager.GetSubsystems(inputs);
                 foreach (XRInputSubsystem input in inputs) input.TrySetTrackingOriginMode(TrackingOriginModeFlags.Device);
                 view.Place(headCamera,Model.Snapshot.placement); QueuePlacement();
+                // A first launch opens the bundled recording and its timestamp notes directly.
+                // Returning users keep the mode they last saved.
+                bool openExample = !store.HadSavedSession;
+#if UNITY_EDITOR
+                openExample &= !StartInSimulationForTests;
+#endif
+                if (openExample && view.Notes.Bundle != null) Activate("Try motion notes");
                 Debug.Log("GhostLab ready in "+(Time.realtimeSinceStartup-startTime).ToString("F2")+"s. "+loadNotice);
                 StorageProbe=ProbeStorage();
             }
@@ -184,7 +198,8 @@ namespace GhostLab
                     profile.sourceUrdfSha256 != run.modelHash || profile.mappingVerified != Recording.MappingVerified)
                     throw new InvalidDataException("Recording model or mapping identity mismatch");
                 measuredRobot = new RecordedRobotView(view,profile,view.PartMaterial(new Color(.88f,.86f,.77f),.34f),false);
-                targetRobot = new RecordedRobotView(view,profile,view.MakeMaterial(new Color(.79f,.52f,.23f)),true);
+                // The logged target is unverified, so it stays a thin, muted amber reference.
+                targetRobot = new RecordedRobotView(view,profile,view.MakeMaterial(new Color(.78f,.62f,.42f)),true);
                 trail=new ReviewTrail(view,measuredRobot);
                 view.RecordedAvailable = true;
                 try
@@ -399,7 +414,11 @@ namespace GhostLab
                     string.IsNullOrWhiteSpace(monitorConfig.robotId)) throw new InvalidDataException("Invalid GX10 observer configuration");
                 Live = new LiveMonitor(monitorConfig.robotId,run.robotProfileId,run.modelHash,run.mappingId,
                     run.calibrationId,monitorConfig.staleSeconds);
-                view.LiveAvailable = true;
+                bool paired = File.Exists(Path.Combine(storageRoot,LabPairingFile));
+#if UNITY_EDITOR
+                paired |= LiveEndpointOverrideForTests != null;
+#endif
+                view.LiveAvailable = paired;
                 if (monitorConfig.wristPort>0 && monitorConfig.wristPort<=65535)
                     wristPanel=new WristCameraPanel(view,host,monitorConfig.wristPort);
             }
@@ -554,8 +573,80 @@ namespace GhostLab
             nextCheck = Time.unscaledTime+.12f;
             view.UpdatePath(plan);
         }
+        // Direct press with the index fingertip. A press counts only when the fingertip first hovers in
+        // front of a button and then pushes PokePress past its face, so a finger that slides in from the
+        // side or from behind never presses. The fingertip must back out before the next press. Pinch keeps
+        // priority: no press starts while that hand is pinching or while any hand owns a pinch selection.
+        // Set false to ship pinch-only input; finger presses are then ignored entirely.
+        internal const bool PokeEnabled = true;
+        const float PokePress = .008f, PokeRelease = -.008f, PokeMargin = .01f, PinchQuietAfterPoke = .5f;
+        readonly bool[] pinching = new bool[2], pokeArmed = new bool[2], pokeDown = new bool[2];
+        readonly bool[] pokeNeedsWithdrawal = new bool[2];
+        readonly string[] pokeTarget = new string[2];
+        readonly float[] pokeDeepest = new float[2], pokeQuietUntil = new float[2];
+        // ready: tracked in a pointing pose (see HandInputAdapter). An open hand reaching to pinch is not ready.
+        public void OnPoke(int hand, bool ready, Vector3 fingertip)
+        {
+            if (hand < 0 || hand > 1) return;
+            if (!PokeEnabled || !loaded || Model.Suspended)
+            { view.TrackPoke(hand,false,null,false); return; }
+            bool allowed = ready && owner < 0 && !pinching[hand] && !pokeDown[1-hand];
+            try
+            {
+                float depth = float.NegativeInfinity;
+                if (pokeDown[hand])
+                {
+                    if (allowed && view.PokeDepth(pokeTarget[hand],fingertip,PokeMargin,out depth) && depth >= PokeRelease) return;
+                    pokeDown[hand] = false; pokeArmed[hand] = false; pokeTarget[hand] = null;
+                    pokeQuietUntil[hand] = Time.unscaledTime+PinchQuietAfterPoke;
+                    if (owner < 0) view.EndSelection(true);
+                    // Back out clearly before another push; noise at the face must not repeat an action.
+                }
+                if (allowed && pokeArmed[hand] && view.PokeDepth(pokeTarget[hand],fingertip,PokeMargin,out depth))
+                {
+                    pokeDeepest[hand] = Mathf.Max(pokeDeepest[hand],depth);
+                    if (depth >= PokePress)
+                    {
+                        string target = pokeTarget[hand];
+                        pokeArmed[hand] = false; pokeDown[hand] = true;
+                        pokeNeedsWithdrawal[hand] = true;
+                        pokeQuietUntil[hand] = Time.unscaledTime+PinchQuietAfterPoke;
+                        Debug.Log($"GhostLab poke {target} by hand {hand} depth={depth:F3}");
+                        view.BeginSelection(target);
+                        Activate(target);
+                        return;
+                    }
+                    if (depth < 0)
+                    {
+                        string nearer = view.PokeTarget(fingertip,out float nearerDepth);
+                        if (nearer != null && nearer != pokeTarget[hand] && nearerDepth > depth)
+                        { pokeTarget[hand] = nearer; pokeDeepest[hand] = nearerDepth; }
+                    }
+                    return;
+                }
+                if (pokeArmed[hand])
+                {
+                    string reason=!ready?"pose or tracking":owner>=0 || pinching[hand]?"pinch":!allowed?"other press":"left button";
+                    Debug.Log($"GhostLab poke cancelled {pokeTarget[hand]} hand={hand} reason={reason} deepest={pokeDeepest[hand]:F3}");
+                }
+                pokeArmed[hand] = false; pokeTarget[hand] = null;
+                string front = allowed ? view.PokeTarget(fingertip,out depth) : null;
+                if (front == null) return;
+                // Even if tracking or the button disappears, a completed touch cannot become a
+                // second press until a newly tracked fingertip is clearly in front of a button.
+                if (pokeNeedsWithdrawal[hand] && depth > PokeRelease) return;
+                pokeNeedsWithdrawal[hand] = false;
+                pokeArmed[hand] = true; pokeTarget[hand] = front; pokeDeepest[hand] = depth;
+                Debug.Log($"GhostLab poke ready {front} hand={hand} depth={depth:F3}");
+            }
+            finally
+            {
+                view.TrackPoke(hand,allowed,pokeTarget[hand],pokeDown[hand]);
+            }
+        }
         public void OnHandInput(int hand, bool valid, bool pinched, Vector3 world, GripGate.Edge edge)
         {
+            if (hand >= 0 && hand < 2) pinching[hand] = valid && pinched;
             if (!loaded || Model.Suspended) return;
             string hit=valid?view.Hit(world):null;
             view.TrackPointer(hand,hit,valid && pinched,owner);
@@ -587,6 +678,9 @@ namespace GhostLab
                 return;
             }
             if (edge != GripGate.Edge.Press || hit == null) return;
+            // A finger press already handled this touch. Do not let the same hand activate again by pinch.
+            if (hand >= 0 && hand < 2 && (pokeDown[hand] || Time.unscaledTime < pokeQuietUntil[hand]))
+            { Debug.Log("GhostLab pinch ignored after poke by hand "+hand+" on "+hit); return; }
             if(hit=="Record play")pressedFrontAction=view.ActionAtFront(Recording);
             int index=NoteIndex(hit);
             if(index>=0)
@@ -662,6 +756,7 @@ namespace GhostLab
                 case "Record source":
                     if (Model.IsRecorded && (latest!=null || Recording==metaLoop)) OpenReview(Recording==example?latest:example); break;
                 case "Record tools": ClearMomentFocus();view.ToggleReviewTools(); break;
+                case "Record more": if (Model.IsRecorded) view.ToggleExtras(); break;
                 case "Record in": if (Model.IsRecorded && Recording.MarkStart()) {Model.SelectReview(null);reviewNotice="";} break;
                 case "Record out": if (Model.IsRecorded && Recording.MarkEnd()) {Model.SelectReview(null);reviewNotice="";} break;
                 case "Record full": if (Model.IsRecorded) {Recording.ClearRange();Model.SelectReview(null);reviewNotice="";} break;
@@ -741,7 +836,16 @@ namespace GhostLab
             Model.PlacementChanged(); view.Place(headCamera,placement);
         }
         void CancelInput()
-        { if (selected == "Seek") CheckpointRecording(); view.EndSelection(false);view.ClearPointers();hover=null; Model?.CancelSelection(); owner = -1; selected = null; hands.ClearSelection(); }
+        {
+            if (selected == "Seek") CheckpointRecording();
+            for(int hand=0;hand<2;hand++)
+            {
+                if(pokeDown[hand])pokeQuietUntil[hand]=Time.unscaledTime+PinchQuietAfterPoke;
+                pokeArmed[hand]=pokeDown[hand]=pinching[hand]=false;pokeTarget[hand]=null;
+            }
+            view.EndSelection(false);view.ClearPointers();hover=null; Model?.CancelSelection();
+            owner = -1; selected = null; hands.ClearSelection();
+        }
         void CheckPresence()
         {
             if (Time.unscaledTime < nextPresence) return;

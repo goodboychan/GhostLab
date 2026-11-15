@@ -41,7 +41,7 @@ Shader "GhostLab/Workbench surface"
                     float close=min(FootDistance(p,_Feet.xy),FootDistance(p,_Feet.zw));
                     float2 behindKey=p-float2(.020,.014);
                     float broad=min(FootDistance(behindKey,_Feet.xy),FootDistance(behindKey,_Feet.zw));
-                    half contact=(1-smoothstep(-.002,.020,close))*.40h+(1-smoothstep(-.014,.044,broad))*.19h;
+                    half contact=(1-smoothstep(-.002,.020,close))*.44h+(1-smoothstep(-.014,.062,broad))*.27h;
                     float rim=min(.41-abs(p.x),.27-abs(p.y));
                     half minor=Grid(p,.025), major=Grid(p,.10);
                     surface=(surface+half3(.007h,.009h,.008h)*minor+half3(.026h,.032h,.027h)*major)*(1-contact);

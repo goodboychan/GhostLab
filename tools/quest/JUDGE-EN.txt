@@ -1,6 +1,6 @@
 GhostLab guided demonstration
 
-Move the white fingertip dot onto Try motion notes. Touch thumb to index, then open them over the button. The guide above the time rows shows the same gesture. Choose either timestamp. Watch the highlighted joint on the original SO-101 recording. The green Replay moment button is on the front row. Use it to slow the surrounding motion and see the event pulse. After Replay finished, pinch Save this moment in the same spot. The new card opens at the original event time when selected.
+A first launch opens the example run with two timestamp notes. On a headset that has already been used, move the white fingertip dot onto Try motion notes, touch thumb to index, then open them over the button. The guide above the time rows shows the same gesture. Choose either timestamp. Watch the highlighted joint on the original SO-101 recording. The green Replay moment button is on the front row. Use it to slow the surrounding motion and see the event pulse. After Replay finished, pinch Save this moment in the same spot. The new card opens at the original event time when selected.
 
 Open Review tools. Scrub to a start and an end, then use Saved reviews to tag and save the range. Reopen that card after restarting the app.
 

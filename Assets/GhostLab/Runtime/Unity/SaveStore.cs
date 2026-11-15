@@ -60,16 +60,21 @@ namespace GhostLab
             if (!snapshot.IsValid(out string reason)) throw new InvalidDataException(reason);
             return JsonConvert.SerializeObject(snapshot, Formatting.Indented);
         }
+        // True when the last Load found a current or previous session file, even an unreadable one.
+        // A fresh draft is still returned when nothing was found, so callers cannot test for null.
+        public bool HadSavedSession { get; private set; }
         public SessionSnapshot Load(out string notice)
         {
             lock (gate)
             {
                 Directory.CreateDirectory(directory);
                 notice = "";
+                HadSavedSession = false;
                 bool newerSaveFound = false;
                 foreach (string path in new[] { CurrentPath, BackupPath })
                 {
                     if (!File.Exists(path)) continue;
+                    HadSavedSession = true;
                     try
                     {
                         string json = File.ReadAllText(path);

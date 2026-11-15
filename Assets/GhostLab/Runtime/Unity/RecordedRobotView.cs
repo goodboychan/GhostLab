@@ -79,7 +79,8 @@ namespace GhostLab
             Material servoMaterial = skeleton ? material : view.PartMaterial(new Color(.23f,.26f,.27f),.27f);
             if (!skeleton) servoMaterial.SetFloat("_HardwareMask",1);
             Material jawMaterial = skeleton ? material : view.PartMaterial(new Color(.30f,.62f,.54f),.42f);
-            var stand=view.PartMaterial(skeleton?new Color(.42f,.31f,.20f):new Color(.24f,.40f,.34f),.30f);
+            // Both stands share a quiet navy so the arms, not the plinths, carry the colour.
+            var stand=view.PartMaterial(skeleton?new Color(.18f,.22f,.28f):new Color(.20f,.25f,.31f),.30f);
             if (!skeleton) stand.SetFloat("_StandContact",1);
             view.Solid("Review stand",PrimitiveType.Cube,Root,new Vector3(0,-.04445f,0),new Vector3(.14f,.0841f,.14f),stand);
             foreach (Link link in profile.links)
@@ -188,7 +189,7 @@ namespace GhostLab
                 Vector3 a = Root.InverseTransformPoint(links[joint.parent].position), b = Root.InverseTransformPoint(links[joint.child].position);
                 bone.localPosition = (a + b) / 2;
                 bone.localRotation = (b - a).sqrMagnitude > 1e-10f ? Quaternion.FromToRotation(Vector3.up, b - a) : Quaternion.identity;
-                bone.localScale = new Vector3(.0065f, (b - a).magnitude / 2, .0065f);
+                bone.localScale = new Vector3(.0042f, (b - a).magnitude / 2, .0042f);
             }
         }
         public static Vector3 RosVector(double[] a) => a == null ? Vector3.zero : new Vector3(-(float)a[1], (float)a[2], (float)a[0]);

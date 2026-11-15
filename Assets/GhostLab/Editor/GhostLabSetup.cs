@@ -73,9 +73,9 @@ namespace GhostLab.Editor
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel32;
             PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevel34;
-            PlayerSettings.Android.bundleVersionCode = 19;
+            PlayerSettings.Android.bundleVersionCode = 26;
             PlayerSettings.Android.forceInternetPermission = true;
-            PlayerSettings.bundleVersion = "0.6.2";
+            PlayerSettings.bundleVersion = "0.6.9";
             PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android,false);
             PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,new[] { GraphicsDeviceType.Vulkan });
             PlayerSettings.colorSpace = ColorSpace.Linear;
@@ -121,6 +121,41 @@ namespace GhostLab.Editor
         {
             Setup();
             BuildApk("Builds/GhostLab.apk");
+        }
+        // Store builds take the signing key from the environment, so no key path or secret
+        // is left in ProjectSettings. Without these variables the build stops instead of
+        // falling back to the debug certificate, which the store rejects.
+        public static void BuildRelease()
+        {
+            string keystore = Environment.GetEnvironmentVariable("GHOSTLAB_KEYSTORE");
+            string alias = Environment.GetEnvironmentVariable("GHOSTLAB_KEY_ALIAS");
+            string storePass = Environment.GetEnvironmentVariable("GHOSTLAB_KEYSTORE_PASS");
+            string keyPass = Environment.GetEnvironmentVariable("GHOSTLAB_KEY_PASS");
+            if (string.IsNullOrEmpty(keyPass)) keyPass = storePass;
+            if (string.IsNullOrEmpty(keystore) || !File.Exists(keystore) ||
+                string.IsNullOrEmpty(alias) || string.IsNullOrEmpty(storePass))
+                throw new BuildFailedException(
+                    "Store build needs GHOSTLAB_KEYSTORE (existing file), GHOSTLAB_KEY_ALIAS and GHOSTLAB_KEYSTORE_PASS.");
+            Setup();
+            try
+            {
+                PlayerSettings.Android.useCustomKeystore = true;
+                PlayerSettings.Android.keystoreName = Path.GetFullPath(keystore);
+                PlayerSettings.Android.keystorePass = storePass;
+                PlayerSettings.Android.keyaliasName = alias;
+                PlayerSettings.Android.keyaliasPass = keyPass;
+                EditorUserBuildSettings.development = false;
+                BuildApk("Builds/GhostLab-"+PlayerSettings.bundleVersion+"-store.apk");
+            }
+            finally
+            {
+                PlayerSettings.Android.useCustomKeystore = false;
+                PlayerSettings.Android.keystoreName = "";
+                PlayerSettings.Android.keystorePass = "";
+                PlayerSettings.Android.keyaliasName = "";
+                PlayerSettings.Android.keyaliasPass = "";
+                AssetDatabase.SaveAssets();
+            }
         }
         public static void BuildAa2Comparison()
         {

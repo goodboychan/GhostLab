@@ -23,6 +23,7 @@ namespace GhostLab.Tests
         {
             saveDirectory = Path.Combine(Path.GetTempPath(), "GhostLab-recorded-" + Guid.NewGuid().ToString("N"));
             GhostLabApp.StorageOverrideForTests = saveDirectory;
+            GhostLabApp.StartInSimulationForTests = true;
             yield return ReloadScene();
         }
 
@@ -33,7 +34,218 @@ namespace GhostLab.Tests
             if (app) UnityEngine.Object.Destroy(app.gameObject);
             yield return null;
             GhostLabApp.StorageOverrideForTests = null;
+            GhostLabApp.StartInSimulationForTests = false;
             if (Directory.Exists(saveDirectory)) Directory.Delete(saveDirectory, true);
+            if (firstRunDirectory != null && Directory.Exists(firstRunDirectory)) Directory.Delete(firstRunDirectory, true);
+            firstRunDirectory = null;
+        }
+
+        string firstRunDirectory;
+        bool Visible(string id) => app.view.Buttons.Find(b => b.Id == id).Surface.gameObject.activeSelf;
+
+        [UnityTest] public IEnumerator FreshInstallOpensTheExampleNotesInsteadOfTheSimulation()
+        {
+            firstRunDirectory = Path.Combine(Path.GetTempPath(), "GhostLab-first-run-" + Guid.NewGuid().ToString("N"));
+            GhostLabApp.StorageOverrideForTests = firstRunDirectory;
+            GhostLabApp.StartInSimulationForTests = false;
+            yield return ReloadScene();
+            Assert.That(app.Model.IsRecorded, Is.True, "A first launch must not start in the DemoArm simulation");
+            Assert.That(app.Recording.RunId, Is.EqualTo("rollout_main012_1008_004335"));
+            Assert.That(app.view.ShelfVisible, Is.True);
+            Assert.That(Visible("Review moment 0") && Visible("Review moment 1"), Is.True);
+            Assert.That(app.view.Table.Find("Task title").GetComponent<TMPro.TextMeshPro>().text, Does.Contain("Can to coaster"));
+            Assert.That(app.view.LiveAvailable, Is.False, "Only a lab-paired headset shows Live monitor");
+            Tap("Review moment 0"); yield return null;
+            Assert.That(app.Recording.Moment, Is.EqualTo(RecordedPlayback.MomentPhase.Selected));
+            Assert.That(app.Recording.Playing, Is.False);
+        }
+
+        [UnityTest] public IEnumerator SelectedTipSpanIsNotDrawnAgainUnderTheFullPath()
+        {
+            firstRunDirectory = Path.Combine(Path.GetTempPath(), "GhostLab-first-run-" + Guid.NewGuid().ToString("N"));
+            GhostLabApp.StorageOverrideForTests = firstRunDirectory;
+            GhostLabApp.StartInSimulationForTests = false;
+            yield return ReloadScene();
+            Tap("Review moment 0"); yield return null; yield return null;
+            Assert.That(app.Recording.Moment, Is.EqualTo(RecordedPlayback.MomentPhase.Selected));
+            var trail = app.view.Table.Find("FK tip trail");
+            LineRenderer[] lines = trail.GetComponentsInChildren<LineRenderer>(false);
+            var selected = Array.FindAll(lines, l => l.name == "Selected path span");
+            var context = Array.FindAll(lines, l => l.name.StartsWith("Measured path span", StringComparison.Ordinal));
+            Assert.That(selected.Length, Is.GreaterThan(0));
+            Assert.That(context.Length, Is.GreaterThan(0), "The rest of the path stays visible as context");
+            int joins = 0;
+            foreach (var span in selected)
+            {
+                var s = new Vector3[span.positionCount]; span.GetPositions(s);
+                foreach (var line in context)
+                {
+                    var c = new Vector3[line.positionCount]; line.GetPositions(c);
+                    // Context lines may only touch the selection at its two end points.
+                    float closest = float.MaxValue;
+                    for (int i = 1; i < s.Length - 1; i++)
+                        foreach (var p in c) closest = Mathf.Min(closest, (p - s[i]).sqrMagnitude);
+                    Assert.That(closest, Is.GreaterThan(1e-12f), "Overlapping ribbons depth-fight on Quest");
+                    if (Vector3.Distance(c[c.Length - 1], s[0]) < 1e-6f) joins++;
+                    if (Vector3.Distance(c[0], s[s.Length - 1]) < 1e-6f) joins++;
+                }
+            }
+            Assert.That(joins, Is.EqualTo(2), "The context trace meets the selection on both sides");
+        }
+
+        Vector3 Face(string id, float depth, float sideways = 0)
+        {
+            var surface = app.view.Buttons.Find(b => b.Id == id).Surface;
+            return app.view.Table.TransformPoint(surface.localPosition+new Vector3(sideways,0,-.012f+depth));
+        }
+
+        [UnityTest] public IEnumerator FingertipPressFromTheFrontActivatesOncePerPush()
+        {
+            Tap("Recorded run"); yield return null;
+            app.OnPoke(0,true,Face("Record more",-.02f)); yield return null;
+            app.OnPoke(0,true,Face("Record more",.012f)); yield return null;
+            Assert.That(Visible("Simulation"), Is.True, "A push through the front face presses the button");
+            app.OnPoke(0,true,Face("Record more",.016f)); yield return null;
+            app.OnPoke(0,true,Face("Record more",.010f)); yield return null;
+            Assert.That(Visible("Simulation"), Is.True, "Staying pressed does not repeat");
+            app.OnPoke(0,true,Face("Record more",-.02f)); yield return null;
+            app.OnPoke(0,true,Face("Record more",.012f)); yield return null;
+            Assert.That(Visible("Simulation"), Is.False, "Backing out and pushing again presses again");
+        }
+
+        [UnityTest] public IEnumerator PinchRightAfterAFingerPressDoesNotActivateTwice()
+        {
+            // Reaching to pinch pushes the index tip through the plate; one touch must toggle once.
+            Tap("Recorded run"); yield return null;
+            app.OnPoke(0,true,Face("Record more",-.02f)); yield return null;
+            app.OnPoke(0,true,Face("Record more",.012f)); yield return null;
+            Assert.That(Visible("Simulation"), Is.True);
+            Tap("Record more"); yield return null;
+            Assert.That(Visible("Simulation"), Is.True, "The pinch on the same touch is ignored");
+            app.OnPoke(0,false,default); yield return null;
+            yield return new WaitForSecondsRealtime(.6f);
+            Tap("Record more"); yield return null;
+            Assert.That(Visible("Simulation"), Is.False, "A later pinch works again");
+        }
+
+        [UnityTest] public IEnumerator FingertipThatJumpsThroughTheThinPlateStillPresses()
+        {
+            // Hand tracking can move a fast finger several centimetres between samples, past the plate.
+            Tap("Recorded run"); yield return null;
+            app.OnPoke(0,true,Face("Record more",-.05f)); yield return null;
+            app.OnPoke(0,true,Face("Record more",.05f,.006f)); yield return null;
+            Assert.That(Visible("Simulation"), Is.True);
+        }
+
+        [UnityTest] public IEnumerator FingertipThatSlidesInOrPinchesDoesNotPress()
+        {
+            Tap("Recorded run"); yield return null;
+            float halfWidth = app.view.Buttons.Find(b => b.Id == "Record more").Surface.localScale.x*.5f;
+            app.OnPoke(0,true,Face("Record more",.012f,halfWidth+.03f)); yield return null;
+            app.OnPoke(0,true,Face("Record more",.012f)); yield return null;
+            Assert.That(Visible("Simulation"), Is.False, "Entering sideways is not a press");
+            app.OnPoke(0,true,Face("Record more",-.02f)); yield return null;
+            app.OnHandInput(0,true,true,Face("Record more",-.05f),GripGate.Edge.None);
+            app.OnPoke(0,true,Face("Record more",.012f)); yield return null;
+            Assert.That(Visible("Simulation"), Is.False, "A pinching hand does not press by touch");
+            app.OnHandInput(0,true,false,Face("Record more",-.05f),GripGate.Edge.None);
+            app.OnPoke(0,false,default); yield return null;
+            app.OnPoke(0,true,Face("Record more",-.02f)); yield return null;
+            app.OnPoke(0,true,Face("Record more",.012f)); yield return null;
+            Assert.That(Visible("Simulation"), Is.True);
+        }
+
+        [UnityTest] public IEnumerator TrackedPoseJitterDoesNotDropAPushAndHoverFollowsTheFingertip()
+        {
+            Tap("Recorded run");yield return null;
+            var gate=new PointingGate();
+            // The pinch midpoint points at a different control. Push feedback must ignore it.
+            app.OnHandInput(0,true,false,Face("Record back",-.02f),GripGate.Edge.None);
+            for(int i=0;i<3;i++)app.OnPoke(0,gate.Sample(true,false,1.8,1.3,1.3,.06,.015),Face("Record more",-.03f));
+            yield return null;
+            Assert.That(app.view.UsesPokePointer(0),Is.True);
+            Assert.That(app.view.HoverTarget,Is.EqualTo("Record more"));
+            Assert.That(app.view.Buttons.Find(b=>b.Id=="Record back").Hovered,Is.False);
+            Assert.That(app.view.Table.Find("Instruction").GetComponent<TMPro.TextMeshPro>().text,Does.Contain("Ready to press"));
+            for(int i=0;i<7;i++)
+            {
+                bool ready=gate.Sample(true,false,1.8,1.72,1.3,.06,.015);
+                app.OnPoke(0,ready,Face("Record more",-.015f+i*.004f));
+            }
+            yield return null;
+            Assert.That(Visible("Simulation"),Is.True,"An intentional push survives the 105 ms curl excursion");
+            Assert.That(app.view.PointerHeld(0),Is.True);
+            Assert.That(app.view.Table.Find("Instruction").GetComponent<TMPro.TextMeshPro>().text,Does.Contain("Pull your finger back"));
+        }
+
+        [UnityTest] public IEnumerator APressedFingerMustWithdrawEvenAfterPoseLossOrFaceJitter()
+        {
+            Tap("Recorded run");yield return null;
+            app.OnPoke(0,true,Face("Record more",-.02f));app.OnPoke(0,true,Face("Record more",.012f));yield return null;
+            foreach(float depth in new[]{.001f,-.004f,.012f})app.OnPoke(0,true,Face("Record more",depth));
+            yield return null;Assert.That(Visible("Simulation"),Is.True);
+            app.OnPoke(0,false,default);
+            app.OnPoke(0,true,Face("Record more",-.004f));app.OnPoke(0,true,Face("Record more",.012f));
+            yield return null;Assert.That(Visible("Simulation"),Is.True,"Reacquiring a finger at the face cannot press twice");
+            app.OnPoke(0,true,Face("Record more",-.02f));app.OnPoke(0,true,Face("Record more",.012f));
+            yield return null;Assert.That(Visible("Simulation"),Is.False);
+        }
+
+        [UnityTest] public IEnumerator TrackingLossCancelsTheApproachInsteadOfPressingOnRecovery()
+        {
+            Tap("Recorded run");yield return null;
+            var gate=new PointingGate();
+            for(int i=0;i<3;i++)app.OnPoke(1,gate.Sample(true,false,1.8,1.3,1.3,.06,.015),Face("Record more",-.02f));
+            app.OnPoke(1,gate.Sample(false,false,1.8,1.3,1.3,.06,.015),default);
+            for(int i=0;i<4;i++)app.OnPoke(1,gate.Sample(true,false,1.8,1.3,1.3,.06,.015),Face("Record more",.012f));
+            yield return null;Assert.That(Visible("Simulation"),Is.False);
+            Assert.That(app.view.PointerReady(1),Is.False);
+        }
+
+        [UnityTest] public IEnumerator AnotherHandCannotPushWhileTheFirstPressIsHeld()
+        {
+            Tap("Recorded run");yield return null;
+            app.OnPoke(0,true,Face("Record more",-.02f));app.OnPoke(0,true,Face("Record more",.012f));yield return null;
+            app.OnPoke(1,true,Face("Record more",-.02f));app.OnPoke(1,true,Face("Record more",.012f));yield return null;
+            Assert.That(Visible("Simulation"),Is.True);
+            app.OnPoke(0,false,default);
+            app.OnPoke(1,true,Face("Record more",-.02f));app.OnPoke(1,true,Face("Record more",.012f));yield return null;
+            Assert.That(Visible("Simulation"),Is.False);
+        }
+
+        [UnityTest] public IEnumerator PushReplaysThenRequiresANewPushToSaveTheMoment()
+        {
+            Tap("Try motion notes");yield return null;
+            app.OnPoke(1,true,Face("Review moment 0",-.02f));app.OnPoke(1,true,Face("Review moment 0",.012f));yield return null;
+            Assert.That(app.Recording.Moment,Is.EqualTo(RecordedPlayback.MomentPhase.Selected));
+            app.OnPoke(1,true,Face("Record play",-.02f));app.OnPoke(1,true,Face("Record play",.012f));yield return null;
+            Assert.That(app.Recording.Playing,Is.True);
+            app.Recording.Tick(20);yield return null;
+            Assert.That(app.Recording.Elapsed,Is.EqualTo(5.4084).Within(.00001));
+            Assert.That(app.view.Buttons.Find(b=>b.Id=="Record play").Label.text,Is.EqualTo("Save this moment"));
+            app.OnPoke(1,true,Face("Record play",.012f));yield return null;
+            var store=new ReviewStore(saveDirectory);
+            Assert.That(store.List(out _),Is.Empty,"Holding the replay button must not save automatically");
+            app.OnPoke(1,true,Face("Record play",-.02f));app.OnPoke(1,true,Face("Record play",.012f));yield return null;
+            Assert.That(store.List(out _).Count,Is.EqualTo(1));
+            Assert.That(store.List(out _)[0].moment.Title,Is.EqualTo("Gripper reversal · 4.21s"));
+        }
+
+        [UnityTest] public IEnumerator SimulationAndMetaLoopWaitBehindMore()
+        {
+            Assert.That(Visible("Live monitor"), Is.False, "An unpaired headset hides Live monitor");
+            Tap("Recorded run"); yield return null;
+            Assert.That(Visible("Simulation") || Visible("Record loop"), Is.False);
+            Assert.That(Visible("Record play") && Visible("Record more"), Is.True);
+            Tap("Record more"); yield return null;
+            Assert.That(Visible("Simulation") && Visible("Record loop"), Is.True);
+            Assert.That(Visible("Record play"), Is.False);
+            Assert.That(app.view.Buttons.Find(b => b.Id == "Record more").Label.text, Is.EqualTo("Back"));
+            Tap("Record more"); yield return null;
+            Assert.That(Visible("Simulation"), Is.False);
+            Assert.That(Visible("Record play"), Is.True);
+            Tap("Record more"); yield return null; Tap("Simulation"); yield return null;
+            Assert.That(app.Model.IsSimulation, Is.True);
         }
 
         IEnumerator ReloadScene(string expectedSource="Recorded")
@@ -231,7 +443,7 @@ namespace GhostLab.Tests
             Tap("Review library");yield return null;Tap("Review save");yield return null;
             var original=new ReviewStore(saveDirectory).List(out _)[0];
             var facts=MotionEvidence.Extract(app.Recording,original.start,original.end);
-            Tap("Record tools");yield return null;Tap("Record loop");yield return null;
+            Tap("Record tools");yield return null;Tap("Record more");yield return null;Tap("Record loop");yield return null;
             Assert.That(app.Recording.SourceType,Is.EqualTo("Synthetic"));
             Tap("Review library");yield return null;Tap("Review moment 0");yield return null;
             Assert.That(app.Recording.RunId,Is.EqualTo(original.runId));Assert.That(app.Recording.Elapsed,Is.EqualTo(facts[0].time));

@@ -36,18 +36,25 @@ namespace GhostLab
         public bool ShelfVisible => recordedMode && shelf && !adjusting;
         ArmView arm, ghost;
         Transform payload, obstacle, issueMarker, rail;
-        Transform tableSurface, frontEdge, statusStrip, reviewHeader;
+        Transform tableSurface, frontEdge, statusStrip, reviewHeader, backdrop;
         LineRenderer pathLine;
         TextMeshPro title, status, hint, saveText, heightText, scope, trailLegend;
         Renderer handleRenderer;
-        bool adjusting, reviewTools, jointDetails, shelf;
+        bool adjusting, reviewTools, jointDetails, shelf, extras;
+        // The bundled recording: rollout_main012_1008_004335, a successful learned ACT policy run
+        // that picks up a cola can and places it upright on a coaster (source episode.json).
+        const string ExampleTitle = "Policy run · Can to coaster";
         string pressed;
         readonly string[] pointerTargets=new string[2];
         readonly bool[] pointerClosed=new bool[2];
+        readonly string[] pokeTargets=new string[2];
+        readonly bool[] pokePoses=new bool[2],pokeHeld=new bool[2];
         int pointerOwner=-1,guideHand;
-        public string HoverTarget=>pointerTargets[guideHand];
-        public bool PointerHeld(int hand)=>pressed!=null && pointerOwner==hand;
-        public bool PointerReady(int hand)=>pointerTargets[hand]!=null && (pointerOwner<0 || pointerOwner==hand);
+        public bool UsesPokePointer(int hand)=>pokePoses[hand] && pointerOwner<0 && !pointerClosed[hand];
+        string PointerTarget(int hand)=>UsesPokePointer(hand)?pokeTargets[hand]:pointerTargets[hand];
+        public string HoverTarget=>PointerTarget(guideHand);
+        public bool PointerHeld(int hand)=>(UsesPokePointer(hand) && pokeHeld[hand]) || (pressed!=null && pointerOwner==hand);
+        public bool PointerReady(int hand)=>PointerTarget(hand)!=null && (pointerOwner<0 || pointerOwner==hand);
         PinchGuide pinchGuide;
         AudioSource audioFeedback;
         AudioClip pressTone, releaseTone, savedTone;
@@ -81,6 +88,14 @@ namespace GhostLab
             key.transform.localRotation=Quaternion.LookRotation(new Vector3(.50f,-.80f,.39f),Vector3.up);
             key.type=LightType.Directional; key.color=new Color(1,.95f,.87f); key.intensity=1.12f;
             key.shadows=LightShadows.None; key.renderMode=LightRenderMode.ForcePixel;
+            // A 12 m gradient shell behind the bench; the camera's solid colour stays the fallback.
+            var backdropShader=Resources.Load<Shader>("SO101/Backdrop");
+            if (backdropShader && backdropShader.isSupported)
+            {
+                var backdropMaterial=new Material(backdropShader){enableInstancing=true}; materials.Add(backdropMaterial);
+                float scale=transform.lossyScale.x>1e-4f?24f/transform.lossyScale.x:24f;
+                backdrop=Solid("Backdrop",PrimitiveType.Sphere,transform,Vector3.zero,Vector3.one*scale,backdropMaterial);
+            }
             partShader=Resources.Load<Shader>("SO101/RecordedSurface");
             var plateShader=Resources.Load<Shader>("SO101/ButtonSurface");
             buttonPrimary=MakeMaterial(new Color(.16f,.43f,.37f),shader:plateShader);
@@ -128,8 +143,8 @@ namespace GhostLab
             AddButton("Live monitor", "Live monitor", new Vector3(.215f,.255f,-.205f), false, false);
             AddButton("Meta loop","Meta loop",new Vector3(.215f,.323f,-.205f),false,false,width:.175f);
             AddButton("Try motion notes","Try motion notes",new Vector3(0,.323f,-.205f),false,false,width:.198f);
-            string[] replay = { "Record play", "Record back", "Record forward", "Record restart", "Simulation", "Record tools" };
-            string[] labels = { "Play", "Back 5s", "Forward 5s", "Restart", "Simulation", "Review tools" };
+            string[] replay = { "Record play", "Record back", "Record forward", "Record restart", "Record more", "Record tools" };
+            string[] labels = { "Play", "Back 5s", "Forward 5s", "Restart", "More", "Review tools" };
             for (int i = 0; i < replay.Length; i++)
             {
                 var button=AddButton(replay[i], labels[i], new Vector3((i%3-1)*.18f,.106f-(i/3)*.061f,-.13f), false, true,width:.165f);
@@ -141,7 +156,9 @@ namespace GhostLab
             for(int i=0;i<tools.Length;i++)
                 AddButton(tools[i],toolLabels[i],new Vector3((i%3-1)*.18f,.106f-(i/3)*.061f,-.13f),false,true,tools:true,width:.165f);
             AddButton("Record adjust","Adjust table",new Vector3(.268f,.394f,.170f),false,true,width:.159f);
-            AddButton("Record loop","Meta loop",new Vector3(.268f,.326f,.170f),false,true,width:.159f);
+            // Secondary modes sit one step away, behind More on the front row.
+            AddButton("Simulation","Simulation",new Vector3(-.18f,.106f,-.13f),false,true,width:.165f);
+            AddButton("Record loop","Meta loop",new Vector3(0,.106f,-.13f),false,true,width:.165f);
             AddButton("Record notes demo","Try motion notes",new Vector3(.078f,.326f,.170f),false,true,width:.18f);
             AddButton("Record range play","Play range",new Vector3(.078f,.326f,.170f),false,true,width:.18f);
             AddButton("Record details","Details",new Vector3(.268f,.462f,.170f),false,true,width:.159f);
@@ -151,7 +168,8 @@ namespace GhostLab
             AddButton("Review next","Next card",new Vector3(.18f,.106f,-.13f),false,true,width:.165f);
             for(int i=0;i<2;i++)
             {
-                var note=AddButton("Review moment "+i,"",new Vector3(.204f,.255f-i*.073f,-.085f),false,true,width:.302f);
+                // Shifted right of the recorded gripper's working area so choosing a note never hides it.
+                var note=AddButton("Review moment "+i,"",new Vector3(.239f,.255f-i*.073f,-.085f),false,true,width:.302f);
                 note.Label.alignment=TextAlignmentOptions.Left;note.Label.enableAutoSizing=true;
                 note.Label.fontSizeMin=12;note.Label.fontSizeMax=17;note.Label.margin=new Vector4(.45f,0,.35f,0);
             }
@@ -294,11 +312,12 @@ namespace GhostLab
             {
                 if (!button.Recorded) return false;
                 if (button.Id=="Record tools" || button.Id=="Record details" || button.Id=="Record adjust" || button.Id=="Review library") return true;
-                if (button.Id=="Record loop") return !shelf;
+                if (button.Id=="Record more") return !shelf && !reviewTools;
+                if (button.Id=="Simulation" || button.Id=="Record loop") return !shelf && !reviewTools && extras;
                 if (button.Id=="Record notes demo") return !shelf && !FocusMoment.HasValue;
                 if (button.Id=="Record range play") return !shelf && FocusMoment.HasValue;
                 if (button.Id.StartsWith("Review ",StringComparison.Ordinal)) return shelf;
-                return !shelf && button.Tools==reviewTools;
+                return !shelf && button.Tools==reviewTools && !extras;
             }
             return !button.Placement && !button.Live && !button.Recorded;
         }
@@ -317,8 +336,9 @@ namespace GhostLab
         { pressed=id; audioFeedback.PlayOneShot(pressTone); }
         public void EndSelection(bool completed)
         { if(pressed!=null && completed) audioFeedback.PlayOneShot(releaseTone); pressed=null; }
-        public void ToggleReviewTools() {if(shelf){shelf=false;reviewTools=false;} else reviewTools=!reviewTools;}
-        public void ToggleShelf() {shelf=!shelf;reviewTools=false;}
+        public void ToggleReviewTools() {extras=false;if(shelf){shelf=false;reviewTools=false;} else reviewTools=!reviewTools;}
+        public void ToggleShelf() {shelf=!shelf;reviewTools=false;extras=false;}
+        public void ToggleExtras() {extras=!extras;reviewTools=false;}
         public void SavedSound() {audioFeedback.PlayOneShot(savedTone);}
         public void ToggleJointDetails() { jointDetails=!jointDetails; if(recordedMode) PlaceReviewPanel(); }
         void PlaceReviewPanel()
@@ -330,7 +350,7 @@ namespace GhostLab
         }
         public void SetRecordedMode(bool value)
         {
-            recordedMode = value; liveMode = false; reviewTools=false; jointDetails=false; shelf=false; ToggleAdjust(false);
+            recordedMode = value; liveMode = false; reviewTools=false; jointDetails=false; shelf=false; extras=false; ToggleAdjust(false);
             reviewHeader.gameObject.SetActive(value);
             trailLegend.gameObject.SetActive(value);
             pinchGuide.Hide();
@@ -349,6 +369,7 @@ namespace GhostLab
             bench.SetVector("_Feet",new Vector4(-.28f,.075f,2,2));
             bench.SetVector("_Foot",new Vector4(.025f,.024f,0,0));
             tableSurface.gameObject.SetActive(true); frontEdge.gameObject.SetActive(true);
+            if (backdrop) backdrop.gameObject.SetActive(true);
             RobotSpace.gameObject.SetActive(!value);
             seekLine.gameObject.SetActive(value); SeekHandle.gameObject.SetActive(value);
         }
@@ -364,6 +385,8 @@ namespace GhostLab
             SetRecordedMode(false);
             liveMode = true;
             tableSurface.gameObject.SetActive(false); frontEdge.gameObject.SetActive(false);
+            // Live mode may show passthrough, which needs the camera's clear colour.
+            if (backdrop) backdrop.gameObject.SetActive(false);
             RobotSpace.gameObject.SetActive(false);
         }
         public void UpdateLivePresentation(Session session, LiveMonitor monitor, LiveStatus state, string save, string roomStatus,
@@ -433,7 +456,7 @@ namespace GhostLab
             SavedReview card=null,int cardCount=0,string tag="Interest",string guide="")
         {
             bool demo=playback.SourceType=="Synthetic";
-            title.text = demo ? "Meta loop  /  Simulation" : isClip ? playback.Title : "SO-101 sample";
+            title.text = demo ? "Meta loop  /  Simulation" : isClip ? playback.Title : ExampleTitle;
             status.text = (pose.IsGap ? "Gap" : playback.Playing ? "Playing" : "Paused") +
                 $"  {playback.Elapsed:0.0}/{playback.Duration:0.0}s  ·  {playback.DisplaySpeed:0.##}x";
             status.color = pose.IsGap ? new Color(1,.65f,.32f) : Teal;
@@ -455,7 +478,7 @@ namespace GhostLab
             else if(!playback.HasRange) instruction="Pinch the timeline to scrub";
             if(shelf && card!=null && Notes?.CardId==card.id)
                 instruction=(guide=="Moment saved"?"Moment saved   ·   ":guide?.StartsWith("Review saved",StringComparison.Ordinal)==true?"Review saved   ·   ":"")+Notes.Status;
-            if(ShelfVisible && Notes?.Count>0)pinchGuide.Show(GestureInstruction(true),pressed!=null);
+            if(ShelfVisible && Notes?.Count>0)pinchGuide.Show(GestureInstruction(true),pressed!=null,UsesPokePointer(guideHand));
             else pinchGuide.Hide();
             bool focused=Focus!=null && playback.Moment!=RecordedPlayback.MomentPhase.None;
             trailLegend.text=demo?"Blue stroke · Simulated model tip":focused?
@@ -470,6 +493,7 @@ namespace GhostLab
                     playback.Playing?$"Slow replay · {playback.Elapsed:0.00}s · 0.25x":
                     HoverTarget=="Record play" || pressed=="Record play"?GestureInstruction(false):"Use Replay moment on the front row";
                 if(guide=="Could not save moment")instruction=guide+". Try again.";
+                else if(!jointDetails && UsesPokePointer(guideHand))instruction=GestureInstruction(false);
             }
             if (jointDetails && !string.IsNullOrEmpty(playback.PartialReason)) instruction+="  ·  "+playback.PartialReason;
             if(!focused && !shelf && !jointDetails && (HoverTarget!=null || pressed!=null))instruction=GestureInstruction(false);
@@ -496,7 +520,7 @@ namespace GhostLab
             foreach (HandButton button in Buttons)
             {
                 bool visible = ShowButton(button) && (button.Id!="Record live" || returnToLive) &&
-                    (button.Id!="Simulation" || !returnToLive);
+                    (button.Id!="Simulation" || !returnToLive) && (button.Id!="Record more" || !returnToLive);
                 if(button.Id=="Review moment 0" || button.Id=="Review moment 1")
                 {
                     int index=button.Id=="Review moment 0"?0:1;
@@ -510,6 +534,7 @@ namespace GhostLab
                     FrontAction.Pause=>"Pause",FrontAction.ReplayMoment=>"Replay moment",FrontAction.SaveMoment=>"Save this moment",_=>"Play range"};
                 if (button.Id=="Record notes demo") button.Enabled &= Notes?.Bundle!=null;
                 if (button.Id=="Record tools") button.Label.text=reviewTools||shelf?"Controls":"Review tools";
+                if (button.Id=="Record more") button.Label.text=extras?"Back":"More";
                 if (button.Id=="Record speed") button.Label.text=$"Speed {playback.Speed:0.##}x";
                 if (button.Id=="Record source") {button.Label.text=isClip?"Example":"My clip";button.Enabled &= hasClip || demo;}
                 if (button.Id=="Record loop") button.Label.text=demo?"Draw again":"Meta loop";
@@ -586,7 +611,8 @@ namespace GhostLab
             }
             foreach (HandButton button in Buttons)
             {
-                bool visible = ShowButton(button);
+                // Live monitor appears only on headsets paired with the lab observer.
+                bool visible = ShowButton(button) && (button.Id != "Live monitor" || LiveAvailable);
                 button.Surface.gameObject.SetActive(visible); button.Label.gameObject.SetActive(visible);
                 button.Enabled = visible && !session.Suspended && !session.Dragging;
                 if (!visible) continue;
@@ -693,22 +719,72 @@ namespace GhostLab
             if (Vector3.Distance(world, Handle.position) <= HandleRadius*Table.lossyScale.x) return "Height";
             return null;
         }
+        // Direct touch. Depth is measured from a button's front face toward the back, negative in front.
+        // The visible plate is under 1 cm thick and nothing stops a real finger, so a push usually goes
+        // well past the plate between two hand-tracking samples. Pushes therefore count up to PokeThrough.
+        public const float PokeReach = .08f, PokeThrough = .10f;
+        // The enabled button whose face the fingertip is in front of, within PokeReach. Arms a press.
+        public string PokeTarget(Vector3 world, out float depth)
+        {
+            depth = float.NegativeInfinity;
+            Vector3 local = Table.InverseTransformPoint(world);
+            HandButton best = null;
+            foreach (HandButton button in Buttons)
+            {
+                if (!button.Enabled) continue;
+                Vector3 p = local-button.Surface.localPosition;
+                if (Mathf.Abs(p.x) > button.Surface.localScale.x*.5f || Mathf.Abs(p.y) > .027f) continue;
+                float d = p.z+.012f;
+                if (d < -PokeReach || d >= 0) continue;
+                if (best == null || d > depth) { best = button; depth = d; }
+            }
+            return best?.Id;
+        }
+        // Depth of the fingertip for one armed button, allowing a small sideways margin while pushing.
+        public bool PokeDepth(string id, Vector3 world, float margin, out float depth)
+        {
+            depth = float.NegativeInfinity;
+            HandButton button = null;
+            foreach (HandButton candidate in Buttons) if (candidate.Id == id) { button = candidate; break; }
+            if (button == null || !button.Enabled) return false;
+            Vector3 p = Table.InverseTransformPoint(world)-button.Surface.localPosition;
+            if (Mathf.Abs(p.x) > button.Surface.localScale.x*.5f+margin || Mathf.Abs(p.y) > .027f+margin) return false;
+            depth = p.z+.012f;
+            return depth >= -PokeReach && depth <= PokeThrough;
+        }
         public bool OnSeekHandle(Vector3 world) => Vector3.Distance(world,SeekHandle.position)<=.04f*Table.lossyScale.x;
         public void TrackPointer(int hand,string target,bool closed,int owner)
         {
             pointerTargets[hand]=target;pointerClosed[hand]=closed;pointerOwner=owner;
-            if(owner>=0)guideHand=owner;
-            else if(pointerTargets[guideHand]==null)guideHand=pointerTargets[0]!=null?0:1;
-            foreach(HandButton b in Buttons)b.Hovered=owner>=0?b.Id==pointerTargets[owner]:
-                b.Id==pointerTargets[0] || b.Id==pointerTargets[1];
+            RefreshPointers();
+        }
+        public void TrackPoke(int hand,bool pointing,string target,bool held)
+        {
+            pokePoses[hand]=pointing;pokeTargets[hand]=target;pokeHeld[hand]=held;
+            RefreshPointers();
+        }
+        void RefreshPointers()
+        {
+            if(pointerOwner>=0)guideHand=pointerOwner;
+            else if(PointerTarget(guideHand)==null)
+                guideHand=PointerTarget(0)!=null?0:PointerTarget(1)!=null?1:UsesPokePointer(0)?0:UsesPokePointer(1)?1:guideHand;
+            foreach(HandButton b in Buttons)b.Hovered=pointerOwner>=0?b.Id==pointerTargets[pointerOwner]:
+                b.Id==PointerTarget(0) || b.Id==PointerTarget(1);
         }
         public void ClearPointers()
         {
             Array.Clear(pointerTargets,0,2);Array.Clear(pointerClosed,0,2);pointerOwner=-1;
+            Array.Clear(pokeTargets,0,2);Array.Clear(pokePoses,0,2);Array.Clear(pokeHeld,0,2);
             foreach(HandButton b in Buttons)b.Hovered=false;
         }
         string GestureInstruction(bool byCards)
         {
+            if(UsesPokePointer(guideHand))
+            {
+                if(pokeHeld[guideHand])return "Pressed. Pull your finger back\nbefore the next press.";
+                if(pokeTargets[guideHand]!=null)return "Ready to press. Push your fingertip\nthrough the lit button.";
+                return "Point at a button from the front.\nMove the fingertip dot onto its face.";
+            }
             if(pressed=="Seek")return "Keep fingers together to slide.\nOpen to leave the marker here.";
             if(pressed=="Height")return "Keep fingers together to lift.\nOpen to set the height.";
             if(pressed!=null)
@@ -720,7 +796,7 @@ namespace GhostLab
             if(HoverTarget=="Seek")return "Touch thumb to index on the marker.\nHold and slide, then open.";
             if(HoverTarget=="Height")return "Touch thumb to index on the handle.\nHold and lift, then open.";
             if(HoverTarget!=null)return "Button lit. Touch thumb to index,\nthen open over the button.";
-            return byCards?"Move the white dot onto a time.\nTouch thumb to index, then open.":"Move the white dot onto a button.\nTouch thumb to index, then open.";
+            return byCards?"Press a time with your index finger.\nOr pinch and release on the time.":"Move the white dot onto a button.\nTouch thumb to index, then open.";
         }
         public static Vector3 V(Point p) => new Vector3((float)p.X,(float)p.Y,0);
         static string StateLabel(Session session)

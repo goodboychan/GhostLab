@@ -11,7 +11,7 @@ Each row has a source timestamp and joint on the first line. The second line des
 
 ## How to select a timestamp
 
-Move the white dot between your thumb and index finger onto a time row. The dot turns mint and the row lights up. Touch your thumb and index finger together, hold briefly, then open them over the same row to jump. If you arrived with your fingers already closed, open them over the row and pinch again. Moving off the row before opening cancels a button press. On the white timeline marker, keep your fingers together to drag and open them to leave the marker there. The illustration and English cue above the times follow the current gesture.
+You can also point with your index finger and push into a time row or button to press it. Move the white dot between your thumb and index finger onto a time row. The dot turns mint and the row lights up. Touch your thumb and index finger together, hold briefly, then open them over the same row to jump. If you arrived with your fingers already closed, open them over the row and pinch again. Moving off the row before opening cancels a button press. On the white timeline marker, keep your fingers together to drag and open them to leave the marker there. The illustration and English cue above the times follow the current gesture.
 
 ## Save the moment you just watched
 

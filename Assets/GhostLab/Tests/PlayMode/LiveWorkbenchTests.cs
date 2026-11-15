@@ -78,6 +78,7 @@ namespace GhostLab.Tests
             GhostLabApp.LiveEndpointOverrideForTests = fixture.Address;
             directory=Path.Combine(Path.GetTempPath(),"GhostLab-live-"+Guid.NewGuid().ToString("N"));
             GhostLabApp.StorageOverrideForTests = directory;
+            GhostLabApp.StartInSimulationForTests = true;
             EditorSceneManager.LoadSceneInPlayMode("Assets/GhostLab/Scenes/GhostLabMain.unity",new LoadSceneParameters(LoadSceneMode.Single));
             yield return null;
             app = UnityEngine.Object.FindFirstObjectByType<GhostLabApp>();
@@ -91,6 +92,7 @@ namespace GhostLab.Tests
             fixture?.Dispose();
             wristServer?.Stop(); GhostLabApp.WristPortOverrideForTests = 0;
             GhostLabApp.LiveEndpointOverrideForTests = null; GhostLabApp.StorageOverrideForTests = null;
+            GhostLabApp.StartInSimulationForTests = false;
             if (Directory.Exists(directory)) Directory.Delete(directory,true);
         }
         static IEnumerator Until(Func<bool> condition)

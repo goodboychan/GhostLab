@@ -18,6 +18,7 @@ namespace GhostLab.Tests
         {
             saveDirectory=Path.Combine(Path.GetTempPath(),"GhostLab-play-"+Guid.NewGuid().ToString("N"));
             GhostLabApp.StorageOverrideForTests=saveDirectory;
+            GhostLabApp.StartInSimulationForTests=true;
             EditorSceneManager.LoadSceneInPlayMode("Assets/GhostLab/Scenes/GhostLabMain.unity",new LoadSceneParameters(LoadSceneMode.Single));
             yield return null;
         }
@@ -29,6 +30,7 @@ namespace GhostLab.Tests
             if(app) UnityEngine.Object.Destroy(app.gameObject);
             yield return null;
             GhostLabApp.StorageOverrideForTests=null;
+            GhostLabApp.StartInSimulationForTests=false;
             if(Directory.Exists(saveDirectory)) Directory.Delete(saveDirectory,true);
         }
         [UnityTest]

@@ -9,12 +9,37 @@ namespace GhostLab
     public sealed class HandInputAdapter : MonoBehaviour
     {
         public Action<int, bool, bool, Vector3, GripGate.Edge> Input;
+        // Index fingertip in world space, for pressing buttons directly with a finger. The flag is true only
+        // while the tracked hand has a stabilized pointing pose. A pinch or lost tracking cancels it.
+        public Action<int, bool, Vector3> Poke;
+        static float Reach(XRHand hand, XRHandJointID tip, XRHandJointID knuckle, Vector3 wrist)
+        {
+            if (!hand.GetJoint(tip).TryGetPose(out UnityEngine.Pose t) || !hand.GetJoint(knuckle).TryGetPose(out UnityEngine.Pose k) ||
+                !Finite(t.position) || !Finite(k.position)) return -1;
+            float knuckleDistance = Vector3.Distance(k.position,wrist);
+            return knuckleDistance > 1e-4f ? Vector3.Distance(t.position,wrist)/knuckleDistance : -1;
+        }
+        bool Pointing(int handIndex, XRHand hand, float thumbGap)
+        {
+            if (!hand.GetJoint(XRHandJointID.Wrist).TryGetPose(out UnityEngine.Pose wrist) || !Finite(wrist.position))
+            { pointingGates[handIndex].Reset(); return false; }
+            float index = Reach(hand,XRHandJointID.IndexTip,XRHandJointID.IndexProximal,wrist.position);
+            float middle = Reach(hand,XRHandJointID.MiddleTip,XRHandJointID.MiddleProximal,wrist.position);
+            float ring = Reach(hand,XRHandJointID.RingTip,XRHandJointID.RingProximal,wrist.position);
+            bool result = pointingGates[handIndex].Sample(true,pinch[handIndex],index,middle,ring,thumbGap,Time.unscaledDeltaTime);
+            if (result != wasPointing[handIndex])
+                Debug.Log($"GhostLab hand {handIndex} push {(result ? "ready" : "off")} index={index:F2} middle={middle:F2} ring={ring:F2} gap={thumbGap:F3}");
+            wasPointing[handIndex] = result;
+            return result;
+        }
         public Transform trackingSpace;
         public WorkbenchView view;
         public bool AnyHandTracked { get; private set; }
         readonly GripGate[] gates = { new GripGate(), new GripGate() };
+        readonly PointingGate[] pointingGates = { new PointingGate(), new PointingGate() };
         readonly bool[] pinch = new bool[2];
         readonly bool[] valid = new bool[2];
+        readonly bool[] wasPointing = new bool[2];
         readonly float[] lastData = new float[2];
         readonly List<XRHandSubsystem> systems = new List<XRHandSubsystem>();
         XRHandSubsystem subsystem;
@@ -61,8 +86,10 @@ namespace GhostLab
                 if (!valid[hand] || Time.unscaledTime-lastData[hand] <= .12f) continue;
                 Debug.Log("GhostLab hand "+hand+" tracking lost (timeout)");
                 valid[hand] = false;
+                pinch[hand] = false; pointingGates[hand].Reset(); wasPointing[hand] = false;
                 var edge = gates[hand].Sample(false,false,0);
                 Input?.Invoke(hand,false,false,default,edge);
+                Poke?.Invoke(hand,false,default);
                 ShowHand(hand,false);
             }
             AnyHandTracked = valid[0] || valid[1];
@@ -79,16 +106,18 @@ namespace GhostLab
                 hand.GetJoint(XRHandJointID.IndexTip).TryGetPose(out _) &&
                 hand.GetJoint(XRHandJointID.ThumbTip).TryGetPose(out _) &&
                 hand.GetJoint(XRHandJointID.Wrist).TryGetPose(out _);
-            Vector3 position = default;
+            Vector3 position = default, fingertip = default;
+            bool pointing = false;
             if (tracked)
             {
                 hand.GetJoint(XRHandJointID.IndexTip).TryGetPose(out UnityEngine.Pose indexTip);
                 hand.GetJoint(XRHandJointID.ThumbTip).TryGetPose(out UnityEngine.Pose thumbTip);
                 float distance = Vector3.Distance(indexTip.position,thumbTip.position);
                 position = trackingSpace.TransformPoint((indexTip.position+thumbTip.position)*.5f);
-                tracked = Finite(position) && distance < .20f;
+                fingertip = trackingSpace.TransformPoint(indexTip.position);
+                tracked = Finite(position) && Finite(fingertip) && distance < .20f;
                 pinch[index] = distance < (pinch[index] ? .033f : .022f);
-                tips[index].position = position;
+                pointing = tracked && Pointing(index,hand,distance);
                 tips[index].localScale=Vector3.one*(pinch[index]?.014f:.009f);
                 for (int finger = 0; finger < 5; finger++)
                 {
@@ -102,14 +131,18 @@ namespace GhostLab
                     }
                 }
             }
+            if (!tracked) { pinch[index] = false; pointingGates[index].Reset(); wasPointing[index] = false; }
             bool previouslyTracked=valid[index];
             if (previouslyTracked != tracked) Debug.Log("GhostLab hand "+index+(tracked ? " tracked" : " tracking lost"));
             valid[index] = tracked; lastData[index] = Time.unscaledTime;
             ShowHand(index,tracked);
             GripGate.Edge edge = gates[index].Sample(tracked,pinch[index],Time.unscaledDeltaTime);
             if(tracked || previouslyTracked)Input?.Invoke(index,tracked,pinch[index],position,edge);
+            if(tracked || previouslyTracked)Poke?.Invoke(index,tracked && pointing && Finite(fingertip),fingertip);
             if(tracked)
             {
+                // The dot and hover must agree with the actual gesture's contact point.
+                tips[index].position = view.UsesPokePointer(index) ? fingertip : position;
                 Material color=view.PointerHeld(index)?heldCursor:view.PointerReady(index)?readyCursor:neutralCursor;
                 if(tipFaces[index].sharedMaterial!=color)tipFaces[index].sharedMaterial=color;
             }
@@ -127,6 +160,8 @@ namespace GhostLab
         {
             if (subsystem != null) subsystem.updatedHands -= OnHands;
             subsystem = null; ClearSelection();
+            foreach (PointingGate gate in pointingGates) gate.Reset();
+            Array.Clear(wasPointing,0,wasPointing.Length);
         }
     }
 }
