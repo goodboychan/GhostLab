@@ -4,6 +4,8 @@ Draft for the Meta VR Start Developer Competition 2026 form, written against bui
 
 The bundled example is `rollout_main012_1008_004335`: a successful run of a learned ACT policy, not a teleoperated demonstration (source `episode.json`). Keep that distinction in every field. It comes from the same bench, task and follower calibration workspace as the public demonstration dataset `chans/quantgate-so101-coaster`, run with QuantGate engine VC-020 (INT8, "old policy"). The owner confirmed on November 14, 2026 that this policy was trained on the dataset's 80-episode train split, so the text may say the bundled run comes from a policy trained on those public demonstrations.
 
+Submitted November 15, 2026: https://devpost.com/software/ghostlab-ximb0c, video https://youtu.be/N_KHN0hDETw. Later that day the public description was revised to match this file. The story ends at What's next, followed by a `###` Testing instructions section; the hand-interaction and future-of-VR text lives only in the required form answers below. The project thumbnail is `outputs/GhostLab-Devpost-Thumbnail-3x2.png` (the logo padded to 1500 × 1000).
+
 ## Submission name
 
 GhostLab
@@ -25,9 +27,9 @@ Low-cost arms such as the SO-101 learn from teleoperated demonstrations, then ru
 
 ### What it does
 
-GhostLab is a seated, hands-only Quest workbench for reviewing recorded robot motion.
+GhostLab is a seated, hands-only Quest workbench for reviewing recorded robot motion. It is built for a five-minute review after every policy run.
 
-- Pinch a timestamp card. GhostLab jumps to the moment a measured joint changed direction and highlights that joint on a 3D model of the SO-101.
+- Press or pinch a timestamp card. GhostLab jumps to the moment a measured joint changed direction and highlights that joint on a 3D model of the SO-101.
 - Replay the moment at quarter speed. The joint pulses at the event, and a teal trace shows the estimated tip path around it.
 - Save the moment, or your own range with a tag. Saved reviews reopen offline with their source, range, cursor and speed.
 
@@ -35,7 +37,7 @@ The app opens on a real 60-second SO-101 run (1,797 samples): our ACT policy pic
 
 ### How we built it
 
-Unity 6 with OpenXR and XR Hands, no controllers. The review logic is a pure C# core covered by 100 EditMode and 38 PlayMode tests. The event detector reports a reversal only when the joint moves at least 8° (or 8 points of gripper travel) on both sides, and it never interpolates across gaps in the recording.
+Unity 6 with OpenXR and XR Hands, no controllers. The review logic is a pure C# core covered by 100 EditMode and 38 PlayMode tests. It holds 72 fps on Quest 2 during review. The event detector reports a reversal only when the joint moves at least 8° (or 8 points of gripper travel) on both sides, and it never interpolates across gaps in the recording.
 
 Python tools import the recording, check the joint mapping on the physical bench, and run an optional lab workstation streaming read-only telemetry and a wrist camera. When that workstation is paired, Meta's Muse Ember model writes English notes from up to four measured facts. Every verb and number must match its event, or the note is rejected.
 
@@ -51,18 +53,31 @@ Python tools import the recording, check the joint mapping on the physical bench
 - Open episodes from our public demonstration dataset beside policy runs, then add robots such as the Franka Panda and bimanual OpenArm.
 - Explore AI-assisted review with Muse Ember: timestamped suggestions that people confirm or revise in VR and export as feedback for reward-learning experiments, starting in simulation.
 
-## Hand interactions (optional field)
+## What Meta VR capability(ies) did you use in your project? (required)
 
-GhostLab is fully usable with hands only, and every control sits within a seated reach.
+- **Hand tracking**: the only input. Hand joints come from OpenXR hand tracking through Unity XR Hands with the Meta Hand Tracking Aim feature. The manifest declares hand tracking as required, and no controllers are needed.
+- **Passthrough**: the Meta Quest camera feature (Meta OpenXR with AR Foundation) shows the real room in Live mode. Live mode runs only when the headset is paired with our lab workstation, so judges will not see it in the bundled review.
+- **Meta Model API (Muse Ember)**: wrote the two bundled example notes, and writes new notes for a saved range when the headset is paired with the lab workstation.
 
-- **Cursor.** A white dot between the thumb and index tips shows what you are aiming at. It turns mint when a target lights up.
-- **Select.** Touch thumb to index, hold briefly, then open over the same target. Moving off before opening cancels, so a hand that is still travelling cannot trigger a jump.
-- **Press.** Point with your index finger and push into a nearby button or timestamp card, like a physical key. A press only counts when the finger comes from the front in a steady pointing pose, so an open hand reaching to pinch does not press by accident. Pull back before the next press, so one touch never activates a button twice.
-- **Drag.** Keep the pinch closed on the timeline marker to scrub, then open to leave it there.
-- **Reliability.** A pinch starts at 22 mm and ends at 33 mm. After tracking loss, the hand must stay open for 120 ms before a new pinch counts. Each hand has its own hover, and only one hand owns a drag.
-- **Teaching.** A small fingertip illustration beside the timestamps animates the current step, with matching English cues and short sounds on press, release and save.
+If the form offers checkboxes, tick Hand Tracking and Passthrough.
 
-What excites us about VR: robots increasingly learn from human demonstrations. VR lets the person who taught the robot sit next to what it actually did and mark what to keep with the same hands.
+## Describe how Hand Interactions are implemented into your experience. (required)
+
+GhostLab is hands-only. Controllers are never needed, and the app's manifest declares hand tracking as required. Every control sits within reach of a seated user on the virtual bench.
+
+We read hand joint poses from Unity XR Hands (OpenXR hand tracking) every frame and run our own gesture logic on them:
+
+- Pinch to select. A white cursor dot sits between the thumb and index tips and turns mint over a target. A pinch closes at 22 mm and opens at 33 mm, so it does not flicker at the boundary. The action fires when you open your fingers over the same target; moving off first cancels it.
+- Point and press. When the index finger is extended, the middle and ring fingers are curled and the thumb is away, a pointing pose activates after 45 ms and the cursor moves to the index tip. A press counts only when the fingertip enters a button from the front. The finger must pull back 8 mm before the next press, and only one hand can press at a time.
+- Drag. Keep the pinch closed on the timeline marker to scrub, then open to leave it there.
+- Reliability. Tracking loss, an open hand or a pinch cancels a press immediately, so a stale fingertip position can never complete one. After tracking loss, the hand must stay open for 120 ms before a new pinch counts.
+- Feedback. A small animated fingertip illustration and English cues show the current step, with short sounds on press, release and save.
+
+## What makes you excited about the future of VR? (150 words or less)
+
+Robots increasingly learn from people. I taught an SO-101 arm with 120 demonstrations, and the hard part came afterwards: understanding what the learned policy actually did. Video and joint plots flatten a 3D motion into pixels and lines. In VR I can sit beside the run at arm's length, slow it down and point at the exact moment the gripper reversed.
+
+What excites me is VR becoming the place where people and robots work out what went right and wrong. Hand tracking makes that natural: the same hands that taught the robot can mark what to keep. As headsets get lighter and passthrough improves, I expect this review to move onto the real workbench beside the real arm, and the notes people leave to become feedback that helps the next policy learn.
 
 ## Testing instructions
 
@@ -104,7 +119,7 @@ Upload the six images below in order, using image 01 as the cover: overview, han
 | 1 | [Robot motion, ready to revisit](gallery/01-ghostlab-cover.jpg) | Review recorded robot motion in VR with your hands. The bundled Meta notes link each observation to a measured joint event. |
 | 2 | [Point, then press](gallery/02-control-with-your-hands.jpg) | Point at a motion note. The tracked fingertip, highlighted target and Ready to press cue guide a direct finger press. |
 | 3 | [Replay the moment](gallery/03-replay-the-moment.jpg) | Select a timestamp and replay the highlighted joint at 0.25x. The gripper pulses at its recorded reversal. |
-| 4 | [Same motion. Two views](gallery/04-real-robot-and-vr.jpg) | Compare the recorded SO-101 camera view with the same policy run in VR. Camera frames are matched by control time; the teal tip trail remains an estimate. |
+| 4 | [Same motion. Two views](gallery/04-real-robot-and-vr.jpg) | Compare the recorded SO-101 camera view with the same policy run in VR, matched by control time. |
 | 5 | [Keep an observation](gallery/05-save-an-observation.jpg) | Save this moment creates a named review card. Reopen it to return to the original event and its short replay interval. |
 | 6 | [Return to the same context](gallery/06-return-offline.jpg) | After an offline restart, the original recording returns with the saved 13.7-20.3s range, 20.3s cursor and 0.25x speed. |
 
