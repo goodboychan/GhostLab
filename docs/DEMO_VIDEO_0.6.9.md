@@ -1,7 +1,7 @@
 # GhostLab 0.6.9 — final demo
 
 The final r3 demo combines native Quest footage, Chanseok's narration, English captions,
-demonstration footage and a recorded ACT policy execution. It is ready for the owner's upload.
+demonstration footage and a recorded ACT policy execution. [Watch the demo on YouTube](https://youtu.be/VDlE2IB0s1Q).
 The video and production audio remain external media artifacts, outside the source checkout.
 
 ## Final artifact

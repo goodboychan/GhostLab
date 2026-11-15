@@ -34,3 +34,20 @@ Sidecar SRT, VTT and transcript files are copied when present next to the refere
 
 Media inputs and final MP4s are external production artifacts. See
 [the demo notes](../../docs/DEMO_VIDEO_0.6.9.md) for provenance and final checksums.
+
+## Devpost gallery
+
+`build_devpost_gallery.py` extracts four frames from the accepted Quest clips,
+preserving the viewport and adding English titles in the surrounding margin.
+It requires Pillow in addition to FFmpeg. The output is four 1800 × 1200 JPEGs
+and a source/checksum manifest; each image is checked against a 5 MB limit.
+
+```powershell
+python .\tools\media\build_devpost_gallery.py `
+  --ffmpeg "C:\path\to\ffmpeg.exe" `
+  --capture-dir "C:\production\capture" `
+  --output ".\docs\gallery"
+```
+
+Use `--replace` to regenerate existing images. By default, existing images are preserved.
+The expected clip names and selected times are listed in the script and output manifest.

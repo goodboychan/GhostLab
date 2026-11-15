@@ -1,5 +1,7 @@
 # YouTube copy — GhostLab 0.6.9
 
+Video: [GhostLab | Review Robot Motion in VR with Meta Quest and SO-101](https://youtu.be/VDlE2IB0s1Q)
+
 ## Title
 
 GhostLab | Review Robot Motion in VR with Meta Quest and SO-101
@@ -45,7 +47,7 @@ Policy execution footage: separately recorded ACT rollout by Chanseok.
 ## Publishing notes
 
 - Copy the Description section into YouTube. The title is a separate field.
-- Upload `GhostLab-Demo-02m53s-EN-4K.mp4`, the verified 4K export identified in [the demo notes](DEMO_VIDEO_0.6.9.md). The approved 1080p r3 also remains available.
+- The verified 4K master is `GhostLab-Demo-02m53s-EN-4K.mp4`, identified in [the demo notes](DEMO_VIDEO_0.6.9.md). The approved 1080p r3 also remains available.
 - The owner plans to make the repository public; retain the source link and check anonymous access before sharing the video publicly.
 - English captions are already burned in. Do not enable a duplicate caption track over them.
-- Add the final video URL to [the Devpost draft](DEVPOST_SUBMISSION.md) after upload.
+- The video URL is linked from the README and [the Devpost draft](DEVPOST_SUBMISSION.md).

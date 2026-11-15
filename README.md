@@ -13,20 +13,20 @@
   <a href="docs/SETUP_WINDOWS.md"><img alt="Unity 6 and OpenXR" src="https://img.shields.io/badge/Unity_6-OpenXR-11191F"></a>
   <a href="docs/MOTION_NOTES.md"><img alt="Motion notes with Meta Muse Ember" src="https://img.shields.io/badge/motion_notes-Meta_Muse_Ember-4B5AC8"></a>
   <a href="https://huggingface.co/datasets/chans/quantgate-so101-coaster"><img alt="120 public SO-101 demonstrations" src="https://img.shields.io/badge/SO--101-120_public_demos-FFD21E"></a>
-  <a href="docs/DEMO_VIDEO_0.6.9.md"><img alt="Demo overview: 2 minutes 53 seconds" src="https://img.shields.io/badge/demo-2m_53s-D94A4A"></a>
+  <a href="https://youtu.be/VDlE2IB0s1Q"><img alt="Watch the demo: 2 minutes 53 seconds" src="https://img.shields.io/badge/YouTube-2m_53s-FF0000?logo=youtube&amp;logoColor=white"></a>
 </p>
 
 <p align="center">
   <a href="https://www.meta.com/s/caSHme36e">Try on Quest</a> ·
-  <a href="docs/DEMO_VIDEO_0.6.9.md">Demo overview</a> ·
+  <a href="https://youtu.be/VDlE2IB0s1Q">Watch the demo</a> ·
   <a href="#try-it-on-quest">Quick start</a> ·
   <a href="https://huggingface.co/datasets/chans/quantgate-so101-coaster">Dataset</a> ·
   <a href="#build-and-test">Build from source</a>
 </p>
 
 <p align="center">
-  <a href="docs/DEMO_VIDEO_0.6.9.md"><img src="docs/assets/ghostlab-demo.jpg" alt="GhostLab on Quest 2: an SO-101 arm, its estimated tip trail and two timestamped motion notes" width="760"></a><br>
-  <sub>A real policy run, ready to inspect in VR. Native Quest 2 capture.</sub>
+  <a href="https://youtu.be/VDlE2IB0s1Q"><img src="docs/assets/ghostlab-demo.jpg" alt="Watch GhostLab on YouTube: an SO-101 arm, its estimated tip trail and two timestamped motion notes" width="760"></a><br>
+  <sub>Watch the 2:53 demo. A real policy run, ready to inspect in VR. Native Quest 2 capture.</sub>
 </p>
 
 <p align="center">
@@ -133,4 +133,4 @@ The development APK is written to `Builds/GhostLab.apk`. [Windows setup and stor
 | [Media tools](tools/media) | Reproducible 4K demo export. |
 | [Documentation](docs) | Setup, data, validation and submission material. |
 
-[Devpost draft](docs/DEVPOST_SUBMISSION.md) · [YouTube description](docs/YOUTUBE_DESCRIPTION.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Visual asset provenance](docs/assets/README.md)
+[Devpost draft](docs/DEVPOST_SUBMISSION.md) · [Image gallery](docs/gallery/README.md) · [YouTube description](docs/YOUTUBE_DESCRIPTION.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Visual asset provenance](docs/assets/README.md)

@@ -78,15 +78,37 @@ Optional: **Review tools → Set start / Set end**, then **Saved reviews → Sav
 
 Live telemetry and the wrist camera appear only on headsets paired with our lab workstation and SO-101 arm.
 
-## Links
+## Built with
 
-- Build: https://www.meta.com/s/caSHme36e (Competition release channel)
-- Dataset: https://huggingface.co/datasets/chans/quantgate-so101-coaster (120 teleoperated SO-101 demonstrations of the same can-to-coaster task, LeRobot v3.0, CC BY 4.0)
-- Video: **TODO** public YouTube or Vimeo link, under 3 minutes, real headset footage
-- Source (optional): https://github.com/goodboychan/GhostLab (**TODO** confirm the repository is public before listing it)
+Unity, C#, OpenXR, XR Hands, Universal Render Pipeline, Meta Quest, Python, Meta Model API, Muse Ember, SO-101, LeRobot, Hugging Face
+
+## "Try it out" links
+
+Use the first two links for installation and code. The video and dataset are additional project references.
+
+| Link label | URL |
+| --- | --- |
+| Try GhostLab on Quest | https://www.meta.com/s/caSHme36e |
+| Source code | https://github.com/goodboychan/GhostLab |
+| Watch the demo (2:53) | https://youtu.be/VDlE2IB0s1Q |
+| Public SO-101 demonstrations | https://huggingface.co/datasets/chans/quantgate-so101-coaster |
+
+The Quest link opens the Competition release channel and requires a Meta account. The source repository was still private when checked on November 15, 2026. **TODO:** the owner plans to make it public; verify anonymous access before submitting the source link. The dataset contains 120 teleoperated demonstrations of the can-to-coaster task, in LeRobot v3.0 format under CC BY 4.0.
+
+## Image gallery
+
+Upload the four images below in order, using image 01 as the cover. Each is a 1800 × 1200 JPEG (3:2) smaller than 5 MB. English titles are placed outside the native Quest viewport.
+
+| Order | Image | Caption |
+| --- | --- | --- |
+| 1 | [Robot motion, ready to revisit](gallery/01-ghostlab-cover.jpg) | Review recorded robot motion in VR with your hands. The bundled Meta notes link each observation to a measured joint event. |
+| 2 | [Replay the moment](gallery/02-replay-the-moment.jpg) | Select a timestamp and replay the highlighted joint at 0.25x. The gripper pulses at its recorded reversal. |
+| 3 | [Keep an observation](gallery/03-save-an-observation.jpg) | Save this moment creates a named review card. Reopen it to return to the original event and its short replay interval. |
+| 4 | [Return to the same context](gallery/04-return-offline.jpg) | After an offline restart, the original recording returns with the saved 13.7-20.3s range, 20.3s cursor and 0.25x speed. |
+
+[Gallery preview and provenance](gallery/README.md)
 
 ## Remaining fields
 
 - Target launch date: **TODO**
 - Team members (name, email, role): **TODO**
-- Built with (tags): Unity, C#, OpenXR, XR Hands, Meta Quest, Python, SO-101, LeRobot, Hugging Face
