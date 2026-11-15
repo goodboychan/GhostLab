@@ -45,7 +45,7 @@ Policy execution footage: separately recorded ACT rollout by Chanseok.
 ## Publishing notes
 
 - Copy the Description section into YouTube. The title is a separate field.
-- Upload the final r3 video identified in [the demo notes](DEMO_VIDEO_0.6.9.md).
+- Upload `GhostLab-Demo-02m53s-EN-4K.mp4`, the verified 4K export identified in [the demo notes](DEMO_VIDEO_0.6.9.md). The approved 1080p r3 also remains available.
 - The owner plans to make the repository public; retain the source link and check anonymous access before sharing the video publicly.
 - English captions are already burned in. Do not enable a duplicate caption track over them.
 - Add the final video URL to [the Devpost draft](DEVPOST_SUBMISSION.md) after upload.

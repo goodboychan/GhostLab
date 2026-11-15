@@ -23,6 +23,26 @@ sound. App sound sits below the narration. A quiet noise bed covers the silence 
 no third-party music is used. All 55 approved English caption cues retain their text and timing.
 Nine waveform comparisons against the mastered narration have zero-lag correlation above 0.9995.
 
+## 4K upload export
+
+The owner requested a 4K version after approving r3. The original picture is upscaled;
+captions, chapter labels, titles and credits are rendered again at 3840 × 2160 from
+the approved ASS file. The 55 caption cues and their timings are unchanged.
+
+| Field | Verified value |
+| --- | --- |
+| File | `GhostLab-Demo-0.6.9-r3-4K/GhostLab-Demo-02m53s-EN-4K.mp4` |
+| Duration | 173.000 seconds (2:53) |
+| Picture | 3840 × 2160, 30 fps, 5,190 frames, H.264 |
+| Size | 262,873,394 bytes |
+| SHA-256 | `4613daf20a9277d42b081c466138c4a1ff7a27b7a0398ee8d9cc7f40b62aa7b4` |
+| Integrated loudness | −14.01 LUFS |
+| True peak | −2.50 dBTP |
+
+The final 4K MP4 decoded successfully. Its copied AAC packet hash matches r3 exactly:
+`5f2bcd4eb357f8b6227cbee637f1e1600b892ebe2011edf9eca67b5a8b7a980a`.
+The final mix remains unchanged. [Export tool and instructions](../tools/media/README.md)
+
 ## Footage and attribution
 
 - The opening introduces the gripper replay, then Chanseok and the review workflow.
