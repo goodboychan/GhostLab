@@ -16,6 +16,48 @@ import struct
 import subprocess
 
 
+def style_captions(source, *, logo, large_text):
+    """Restyle editorial graphics without changing spoken cues or their timings."""
+    lines = source.splitlines()
+    styles = {"Caption": 46, "Brand": 30, "Chapter": 28, "Graphic": 42}
+    # Rebalance the fixed text columns for the larger type. Coordinates are in
+    # the original 1920 x 1080 ASS space, before rasterizing at 4K.
+    positions = {
+        (100, 360): (100, 345), (105, 476): (105, 480),
+        (105, 538): (105, 554), (105, 660): (105, 672),
+        (1290, 310): (1290, 280), (1295, 438): (1295, 442),
+        (1290, 550): (1290, 542), (1295, 678): (1295, 704),
+        (1295, 840): (1295, 864), (80, 1045): (80, 1044),
+        (1120, 438): (1120, 430),
+        (1120, 703): (1120, 714), (44, 202): (44, 198),
+        (1392, 837): (1392, 844), (100, 350): (100, 326),
+        (105, 615): (105, 606), (105, 792): (105, 782),
+        (105, 846): (105, 844),
+    }
+    brand_count = 0
+    for index, line in enumerate(lines):
+        if line.startswith("Style:"):
+            fields = line.split(",")
+            name = fields[0].removeprefix("Style: ")
+            if large_text and name in styles:
+                fields[2] = str(styles[name])
+                if name == "Caption":
+                    fields[-2] = "40"
+            if name == "Brand":
+                brand_count += 1
+                if logo:
+                    fields[-2] = "100"
+            lines[index] = ",".join(fields)
+        elif large_text and line.startswith("Dialogue:") and ",Graphic," in line:
+            line = re.sub(r"\\fs(\d+)", lambda match: "\\fs" + str(round(int(match[1]) * 1.3)), line)
+            for old, new in positions.items():
+                line = line.replace(f"\\pos({old[0]},{old[1]})", f"\\pos({new[0]},{new[1]})")
+            lines[index] = line
+    if logo and brand_count != 1:
+        raise ValueError("Expected one Brand style for the corner wordmark")
+    return "\n".join(lines) + "\n"
+
+
 def sha256(path):
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
@@ -61,7 +103,9 @@ def main():
     parser.add_argument("--captions-ass", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--logo", type=Path, help="Original GhostLab logo PNG; place its emblem above the corner wordmark")
-    parser.add_argument("--preview-only", action="store_true", help="Render the five-second frame for layout review")
+    parser.add_argument("--large-text", action="store_true", help="Enlarge captions from 34 to 46 ASS units and editorial graphics by about 30 percent")
+    parser.add_argument("--preview-only", action="store_true", help="Render selected frames for layout review")
+    parser.add_argument("--preview-times", nargs="+", type=float, default=[5.0], help="Preview times in seconds, in ascending order")
     parser.add_argument("--verify-only", action="store_true")
     args = parser.parse_args()
     clean, reference, ass, output = [p.resolve() for p in
@@ -76,33 +120,24 @@ def main():
     if logo:
         if not logo.is_file():
             raise FileNotFoundError(logo)
-        lines = original_captions.splitlines()
-        moved = 0
-        for index, line in enumerate(lines):
-            if line.startswith("Style: Brand,"):
-                fields = line.split(",")
-                fields[-2] = "100"
-                lines[index] = ",".join(fields)
-                moved += 1
-        if moved != 1:
-            raise ValueError("Expected one Brand style for the corner wordmark")
-        local_ass.write_text("\n".join(lines) + "\n", encoding="utf-8-sig")
         local_logo = output.parent / "LOGO-SOURCE.png"
         if logo != local_logo:
             shutil.copyfile(logo, local_logo)
-    elif ass != local_ass:
-        shutil.copyfile(ass, local_ass)
+    local_ass.write_text(style_captions(original_captions, logo=bool(logo), large_text=args.large_text),
+                         encoding="utf-8-sig")
     captions = local_ass.read_text(encoding="utf-8-sig")
     cue_count = sum(line.startswith("Dialogue:") and ",Caption," in line for line in captions.splitlines())
     if cue_count != 55:
         raise ValueError(f"Expected the approved 55 caption cues, found {cue_count}")
     ff = args.ffmpeg
-    selection = "select='eq(n,150)'," if args.preview_only else ""
+    preview_frames = [round(seconds * 30) for seconds in args.preview_times]
+    if preview_frames != sorted(set(preview_frames)) or any(n < 0 or n >= 5190 for n in preview_frames):
+        raise ValueError("Preview times must be unique, ascending and within the 173-second edit")
+    selection = "select='" + "+".join(f"eq(n,{n})" for n in preview_frames) + "'," if args.preview_only else ""
     if logo:
-        graph = (f"[0:v]{selection}scale=3840:2160:flags=lanczos,setsar=1,"
-                 "drawbox=x=112:y=10:w=172:h=172:color=0xF0F2DE:t=fill[base];"
-                 "[1:v]crop=864:884:188:92,scale=156:160:flags=lanczos,format=rgba[logo];"
-                 "[base][logo]overlay=x=120:y=16:eof_action=repeat:shortest=0,ass=CAPTIONS-STYLED.ass[v]")
+        graph = (f"[0:v]{selection}scale=3840:2160:flags=lanczos,setsar=1[base];"
+                 "[1:v]crop=864:884:188:92,scale=176:180:flags=lanczos,format=rgba[logo];"
+                 "[base][logo]overlay=x=130:y=12:eof_action=repeat:shortest=0,ass=CAPTIONS-STYLED.ass[v]")
         inputs = ["-i", str(clean), "-i", str(local_logo)]
     else:
         graph = f"[0:v]{selection}scale=3840:2160:flags=lanczos,setsar=1,ass=CAPTIONS-STYLED.ass[v]"
@@ -110,9 +145,13 @@ def main():
     if args.preview_only:
         subprocess.run([ff, "-hide_banner", "-loglevel", "error", "-y", *inputs,
                         "-filter_complex_threads", "2", "-filter_complex", graph, "-map", "[v]",
-                        "-frames:v", "1", "-q:v", "2", str(output.parent / "LOGO-PREVIEW.jpg")],
+                        "-vsync", "0", "-frames:v", str(len(preview_frames)), "-q:v", "2",
+                        str(output.parent / "LAYOUT-%02d.jpg")],
                        cwd=output.parent, check=True)
-        print("LOGO-PREVIEW.jpg rendered; no final video encoded.", flush=True)
+        (output.parent / "LAYOUT-TIMES.json").write_text(json.dumps([
+            {"file": f"LAYOUT-{index:02d}.jpg", "frame": n, "seconds": n / 30}
+            for index, n in enumerate(preview_frames, 1)], indent=2) + "\n", encoding="utf-8")
+        print(f"Rendered {len(preview_frames)} layout previews; no final video encoded.", flush=True)
         return
     picture = output.parent / "picture-4k.mp4"
     partial = output.with_name(output.stem + ".partial.mp4")
@@ -175,6 +214,11 @@ def main():
         "sourceFootageUpscaled": True, "textRenderedAtOutputResolution": True,
         "captionCues": cue_count, "captionsAssSha256": sha256(local_ass),
         "captionTextAndTimingUnchanged": True,
+        "typography": {"profile": "large" if args.large_text else "original",
+                       "captionSizeAss": 46 if args.large_text else 34,
+                       "chapterSizeAss": 28 if args.large_text else 21,
+                       "brandSizeAss": 30 if args.large_text else 22,
+                       "graphicScale": 1.3 if args.large_text else 1.0},
         "audioCopiedWithoutReencoding": True, "audioPacketHash": final_audio,
         "decodedFinalAac": {"integratedLufs": float(stats["input_i"]),
                             "truePeakDbtp": float(stats["input_tp"]),
@@ -184,8 +228,9 @@ def main():
     if logo:
         report["logo"] = {"sourceSha256": sha256(logo), "visibleForSeconds": [0, 173],
                           "sourceCrop": {"x": 188, "y": 92, "width": 864, "height": 884},
-                          "placement4K": {"x": 120, "y": 16, "width": 156, "height": 160},
-                          "treatment": "Original emblem over a warm-white backing, above the corner GhostLab wordmark"}
+                          "placement4K": {"x": 130, "y": 12, "width": 176, "height": 180},
+                          "transparentBackground": True,
+                          "treatment": "Original PNG alpha preserved; no backing; above the corner GhostLab wordmark"}
     (output.parent / "VERIFICATION.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2), flush=True)
 

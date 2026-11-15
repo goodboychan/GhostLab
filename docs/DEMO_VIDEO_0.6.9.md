@@ -1,7 +1,9 @@
 # GhostLab 0.6.9 — final demo
 
-The final r3 demo combines native Quest footage, Chanseok's narration, English captions,
-demonstration footage and a recorded ACT policy execution. [Watch the demo on YouTube](https://youtu.be/VDlE2IB0s1Q).
+The current local upload master is r5, with the transparent PNG logo and larger editorial
+text. It builds on the approved r3 edit: native Quest footage, Chanseok's narration,
+English captions, demonstration footage and a recorded ACT policy execution.
+[Watch the previously uploaded edition on YouTube](https://youtu.be/VDlE2IB0s1Q).
 The video and production audio remain external media artifacts, outside the source checkout.
 
 ## Final artifact
@@ -63,6 +65,41 @@ and timing. The copied AAC packet hash still matches r3 exactly. The logo source
 crop and placement are recorded in the export's `VERIFICATION.json`. The existing
 YouTube link above remains the previously uploaded edition until the owner supplies
 the URL for the logo edition.
+
+## Transparent logo and larger text — r5, 4K
+
+The owner requested PNG transparency and larger type. The r5 master removes the
+warm-white rectangle and preserves the supplied logo's original colors and alpha.
+Its emblem remains above the corner GhostLab wordmark throughout all nine scenes.
+
+In the original ASS coordinate space, captions grow from 34 to 46 (35%), chapter
+labels from 21 to 28, and the corner wordmark from 22 to 30. Titles, other graphic
+labels and source credits grow by approximately 30%. Fixed text columns and
+vertical spacing are adjusted for the larger type. The typography profile is
+available as `--large-text` in the [export tool](../tools/media/README.md).
+
+| Field | Verified value |
+| --- | --- |
+| File | `GhostLab-Demo-0.6.9-r5-4K/GhostLab-Demo-02m53s-EN-4K-Logo-LargeText.mp4` |
+| Duration and picture | 173.000 seconds, 3840 × 2160, 30 fps, 5,190 frames |
+| Size | 263,487,661 bytes |
+| SHA-256 | `081340cb8a26d994bda869a180a8901e3c248181a6dc088b42810c0b51ba07b0` |
+| Integrated loudness / true peak | −14.01 LUFS / −2.50 dBTP |
+
+Every final frame decoded successfully. The 55 caption lines and their timing
+remain identical to r3, and the copied AAC packet hash matches r3 exactly. An
+isolated render of each caption checks its bounds: all 55 stay in the header,
+with visible glyphs ending by y = 132 before the footage starts at y = 136 in
+the 1080p layout coordinate space. Source footage is upscaled; editorial type
+and the PNG overlay are rendered at 4K.
+
+Fourteen frames extracted from the final MP4 cover all nine scenes, the two-line
+captions, source credits, camera comparison and final frame. Visual review confirmed
+the transparent emblem, readable larger type and complete ending URL. The export
+retains `FINAL-SCENE-CHECK.jpg` and `CAPTION-BOUNDS.json` as local evidence.
+
+Earlier exports remain available. The existing YouTube URL still points to the
+earlier upload. Use the r5 MP4 for the transparent-logo and larger-text edition.
 
 ## Footage and attribution
 

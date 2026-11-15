@@ -25,10 +25,29 @@ output without encoding or muxing it again.
 
 Pass `--logo path/to/ghostlab-logo.png` to put the supplied logo emblem above the
 corner wordmark throughout the film. Its original pixels are cropped to the emblem,
-scaled onto a small warm-white backing, and overlaid before ASS rendering. Only the
-Brand style moves down; all 55 spoken-caption lines retain their text and timing.
-`--preview-only` writes the five-second frame for layout review without encoding a
-final video. The logo's original file, crop and placement are retained with the export.
+scaled with their PNG transparency intact, and overlaid before ASS rendering. No
+rectangular backing is added. The Brand style moves down below the emblem.
+
+Add `--large-text` for the r5 typography: captions increase from 34 to 46 in the
+original ASS coordinate space, chapter labels from 21 to 28, and the corner wordmark
+from 22 to 30. Titles, graphic labels and credits grow by approximately 30 percent.
+Fixed text columns and the caption top margin are adjusted to fit the larger type.
+All 55 spoken-caption lines retain their text and timing. Text already present in
+native Quest or camera footage is part of the source picture.
+
+Use `--preview-only --preview-times 5 18 27 40 55 64 85 105 133 153 169` to write
+`LAYOUT-01.jpg` and subsequent frames without encoding a final video. Times must be
+unique, ascending and within the edit. The default preview is at five seconds.
+`LAYOUT-TIMES.json` records the exact selected frames. The logo's original file,
+crop and placement are retained with the export.
+
+For the current logo and larger-text edition, add these options to the command above
+and choose a fresh `r5-4K` output folder:
+
+```powershell
+  --logo ".\docs\assets\ghostlab-logo.png" `
+  --large-text
+```
 
 The source footage is upscaled with Lanczos. ASS text is rendered after scaling,
 so captions, titles and credits are drawn at the output resolution. Audio is copied
