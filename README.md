@@ -13,20 +13,23 @@
   <a href="docs/SETUP_WINDOWS.md"><img alt="Unity 6 and OpenXR" src="https://img.shields.io/badge/Unity_6-OpenXR-11191F"></a>
   <a href="docs/MOTION_NOTES.md"><img alt="Motion notes with Meta Muse Ember" src="https://img.shields.io/badge/motion_notes-Meta_Muse_Ember-4B5AC8"></a>
   <a href="https://huggingface.co/datasets/chans/quantgate-so101-coaster"><img alt="120 public SO-101 demonstrations" src="https://img.shields.io/badge/SO--101-120_public_demos-FFD21E"></a>
-  <a href="https://youtu.be/VDlE2IB0s1Q"><img alt="Watch the demo: 2 minutes 53 seconds" src="https://img.shields.io/badge/YouTube-2m_53s-FF0000?logo=youtube&amp;logoColor=white"></a>
+  <br>
+  <a href="https://youtu.be/N_KHN0hDETw"><img alt="Watch the latest demo: 2 minutes 53 seconds" src="https://img.shields.io/badge/YouTube-2m_53s-FF0000?logo=youtube&amp;logoColor=white"></a>
+  <a href="https://devpost.com/software/ghostlab-ximb0c"><img alt="View the GhostLab submission on Devpost" src="https://img.shields.io/badge/Devpost-submission-003E54?logo=devpost&amp;logoColor=white"></a>
 </p>
 
 <p align="center">
   <a href="https://www.meta.com/s/caSHme36e">Try on Quest</a> ·
-  <a href="https://youtu.be/VDlE2IB0s1Q">Watch the demo</a> ·
+  <a href="https://youtu.be/N_KHN0hDETw">Watch the demo</a> ·
+  <a href="https://devpost.com/software/ghostlab-ximb0c">Devpost submission</a> ·
   <a href="#try-it-on-quest">Quick start</a> ·
   <a href="https://huggingface.co/datasets/chans/quantgate-so101-coaster">Dataset</a> ·
   <a href="#build-and-test">Build from source</a>
 </p>
 
 <p align="center">
-  <a href="https://youtu.be/VDlE2IB0s1Q"><img src="docs/assets/ghostlab-demo.jpg" alt="Watch GhostLab on YouTube: an SO-101 arm, its estimated tip trail and two timestamped motion notes" width="760"></a><br>
-  <sub>Watch the 2:53 demo. A real policy run, ready to inspect in VR. Native Quest 2 capture.</sub>
+  <a href="https://youtu.be/N_KHN0hDETw"><img src="docs/assets/ghostlab-demo.jpg" alt="Watch GhostLab on YouTube: an SO-101 arm, its estimated tip trail and two timestamped motion notes" width="760"></a><br>
+  <sub>Watch the latest 2:53 demo. A real policy run, ready to inspect in VR. Native Quest 2 capture.</sub>
 </p>
 
 <p align="center">
@@ -104,6 +107,7 @@ On a headset paired with the lab GX10, **Live monitor** shows the physical desk 
 - **Checks:** 100 EditMode and 38 PlayMode tests passed on November 15, 2026. The existing user confirmed both-hand presses, saving and timeline pinch on Quest 2. [Acceptance record](docs/PUSH_INPUT_0.6.9.md)
 - **Independent use:** the Quest 3/3S first-user trial and installation through another Meta account remain separate checks.
 - **Demo:** a 2:53 edit with human narration, English captions and native headset footage. Scene 3 uses 0.6.8; scenes 4–9 use 0.6.9. [Media verification](docs/DEMO_VIDEO_0.6.9.md)
+- **Submission:** submitted to the Meta VR Start Developer Competition 2026 on November 15, 2026. [View on Devpost](https://devpost.com/software/ghostlab-ximb0c)
 
 The older **[0.6.2 APK and first-use kit](https://github.com/goodboychan/GhostLab/releases/tag/v0.6.2)** remain available as a historical release.
 
@@ -133,4 +137,4 @@ The development APK is written to `Builds/GhostLab.apk`. [Windows setup and stor
 | [Media tools](tools/media) | Reproducible 4K demo export. |
 | [Documentation](docs) | Setup, data, validation and submission material. |
 
-[Devpost draft](docs/DEVPOST_SUBMISSION.md) · [Image gallery](docs/gallery/README.md) · [YouTube description](docs/YOUTUBE_DESCRIPTION.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Visual asset provenance](docs/assets/README.md)
+[Submission notes](docs/DEVPOST_SUBMISSION.md) · [Image gallery](docs/gallery/README.md) · [YouTube description](docs/YOUTUBE_DESCRIPTION.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Visual asset provenance](docs/assets/README.md)

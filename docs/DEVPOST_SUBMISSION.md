@@ -105,7 +105,7 @@ Use the first two links for installation and code. The video and dataset are add
 | --- | --- |
 | Try GhostLab on Quest | https://www.meta.com/s/caSHme36e |
 | Source code | https://github.com/goodboychan/GhostLab |
-| Watch the demo (2:53) | https://youtu.be/VDlE2IB0s1Q |
+| Watch the demo (2:53) | https://youtu.be/N_KHN0hDETw |
 | Public SO-101 demonstrations | https://huggingface.co/datasets/chans/quantgate-so101-coaster |
 
 The Quest link opens the Competition release channel and requires a Meta account. The source repository was still private when checked on November 15, 2026. **TODO:** the owner plans to make it public; verify anonymous access before submitting the source link. The dataset contains 120 teleoperated demonstrations of the can-to-coaster task, in LeRobot v3.0 format under CC BY 4.0.

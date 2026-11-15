@@ -3,7 +3,8 @@
 The current local upload master is r5, with the transparent PNG logo and larger editorial
 text. It builds on the approved r3 edit: native Quest footage, Chanseok's narration,
 English captions, demonstration footage and a recorded ACT policy execution.
-[Watch the previously uploaded edition on YouTube](https://youtu.be/VDlE2IB0s1Q).
+[Watch the latest submitted video on YouTube](https://youtu.be/N_KHN0hDETw) ·
+[View the Devpost submission](https://devpost.com/software/ghostlab-ximb0c).
 The video and production audio remain external media artifacts, outside the source checkout.
 
 ## Final artifact
@@ -62,9 +63,7 @@ the corner wordmark moves down within the existing header margin.
 
 All frames decoded successfully. All 55 spoken-caption lines retain their text
 and timing. The copied AAC packet hash still matches r3 exactly. The logo source,
-crop and placement are recorded in the export's `VERIFICATION.json`. The existing
-YouTube link above remains the previously uploaded edition until the owner supplies
-the URL for the logo edition.
+crop and placement are recorded in the export's `VERIFICATION.json`.
 
 ## Transparent logo and larger text — r5, 4K
 
@@ -98,8 +97,9 @@ captions, source credits, camera comparison and final frame. Visual review confi
 the transparent emblem, readable larger type and complete ending URL. The export
 retains `FINAL-SCENE-CHECK.jpg` and `CAPTION-BOUNDS.json` as local evidence.
 
-Earlier exports remain available. The existing YouTube URL still points to the
-earlier upload. Use the r5 MP4 for the transparent-logo and larger-text edition.
+Earlier exports and the [previous YouTube upload](https://youtu.be/VDlE2IB0s1Q)
+remain available. The current submitted video is linked at the top of this page.
+Use the r5 MP4 for the transparent-logo and larger-text edition.
 
 ## Footage and attribution
 

@@ -1,6 +1,6 @@
 # YouTube copy — GhostLab 0.6.9
 
-Video: [GhostLab | Review Robot Motion in VR with Meta Quest and SO-101](https://youtu.be/VDlE2IB0s1Q)
+Video: [GhostLab | Review Robot Motion in VR with Meta Quest and SO-101](https://youtu.be/N_KHN0hDETw)
 
 ## Title
 
@@ -37,6 +37,7 @@ Captured on Meta Quest 2. Built with Unity, OpenXR and XR Hands. Narrated by Cha
 02:42 Find. Replay. Keep.
 
 Source code: https://github.com/goodboychan/GhostLab
+Devpost project: https://devpost.com/software/ghostlab-ximb0c
 Demonstration dataset: https://huggingface.co/datasets/chans/quantgate-so101-coaster
 
 Demonstration montage: chans/quantgate-so101-coaster, by Chanseok, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
@@ -48,7 +49,7 @@ Policy execution footage: separately recorded ACT rollout by Chanseok.
 
 - Copy the Description section into YouTube. The title is a separate field.
 - The latest 4K master is `GhostLab-Demo-02m53s-EN-4K-Logo-LargeText.mp4` (r5), with the transparent PNG emblem above the corner wordmark in every scene and larger captions, titles and labels. See [the demo notes](DEMO_VIDEO_0.6.9.md). Earlier exports remain available.
-- The video URL at the top still identifies the previously uploaded edition. Update it after the owner provides the logo edition's URL.
+- The video URL at the top is the latest upload recorded in the [submission notes](DEVPOST_SUBMISSION.md).
 - The owner plans to make the repository public; retain the source link and check anonymous access before sharing the video publicly.
 - English captions are already burned in. Do not enable a duplicate caption track over them.
-- The video URL is linked from the README and [the Devpost draft](DEVPOST_SUBMISSION.md).
+- The video URL is linked from the README and [the Devpost submission](https://devpost.com/software/ghostlab-ximb0c).
