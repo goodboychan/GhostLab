@@ -26,6 +26,11 @@ VERSION = '1.0.0'
 HERE = Path(__file__).resolve().parent
 MAX_WAV = 36_000_044
 ASSETS = {'/': ('index.html', 'text/html; charset=utf-8'),
+          '/guide': ('guide.html', 'text/html; charset=utf-8'),
+          '/guide.css': ('guide.css', 'text/css; charset=utf-8'),
+          '/guide-data.js': ('guide-data.js', 'text/javascript; charset=utf-8'),
+          '/guide-clock.js': ('guide-clock.js', 'text/javascript; charset=utf-8'),
+          '/guide.js': ('guide.js', 'text/javascript; charset=utf-8'),
           '/app.js': ('app.js', 'text/javascript; charset=utf-8'),
           '/recorder.js': ('recorder.js', 'text/javascript; charset=utf-8'),
           '/styles.css': ('styles.css', 'text/css; charset=utf-8')}
@@ -187,7 +192,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Cache-Control', 'no-store')
         self.send_header('X-Content-Type-Options', 'nosniff')
         self.send_header('Referrer-Policy', 'no-referrer')
-        self.send_header('Permissions-Policy', 'microphone=(self), camera=()')
+        self.send_header('Permissions-Policy', 'microphone=(self), camera=(), screen-wake-lock=(self)')
         self.send_header('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; media-src 'self' blob:; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'")
         if filename:
             self.send_header('Content-Disposition', f'attachment; filename="{filename}"')
@@ -200,7 +205,7 @@ class Handler(BaseHTTPRequestHandler):
     def allowed(self, mutation=False):
         port = self.server.server_port
         hosts = {f'127.0.0.1:{port}', f'localhost:{port}'}
-        landing_navigation = (self.command == 'GET' and urlsplit(self.path).path == '/' and
+        landing_navigation = (self.command == 'GET' and urlsplit(self.path).path in {'/', '/guide'} and
                               self.headers.get('Sec-Fetch-Mode') == 'navigate' and
                               self.headers.get('Sec-Fetch-Dest') == 'document')
         if self.headers.get('Host') not in hosts or (self.headers.get('Sec-Fetch-Site') == 'cross-site' and not landing_navigation):

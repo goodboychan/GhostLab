@@ -132,5 +132,14 @@ class HTTPChecks(unittest.TestCase):
         self.assertEqual(self.request('/',headers={**headers,'Sec-Fetch-Mode':'cors'})[0],403)
         self.assertEqual(self.request('/api/script',b'{}',{**headers,**self.auth()})[0],403)
 
+    def test_shot_guide_assets_and_external_navigation(self):
+        headers={'Sec-Fetch-Site':'cross-site','Sec-Fetch-Mode':'navigate','Sec-Fetch-Dest':'document'}
+        status,body=self.request('/guide',headers=headers)
+        self.assertEqual(status,200);self.assertIn(b'guide-clock.js',body)
+        for asset in ('guide.css','guide-data.js','guide-clock.js','guide.js'):
+            self.assertEqual(self.request('/'+asset)[0],200)
+            self.assertEqual(self.request('/'+asset,headers=headers)[0],403)
+        self.assertEqual(self.request('/guide',headers={**headers,'Sec-Fetch-Dest':'iframe'})[0],403)
+
 
 if __name__=='__main__':unittest.main()

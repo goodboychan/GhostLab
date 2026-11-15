@@ -63,6 +63,20 @@ class LANChecks(unittest.TestCase):
         self.assertEqual(self.request('/pair', 'POST', urlencode({'code': self.config['pairingCode']}), {'Origin': 'null'})[0], 403)
         self.assertEqual(self.request('/api/script', 'POST', b'{}')[0], 403)  # backend CSRF token
 
+    def test_guide_pairing_returns_to_guide_and_keeps_assets_private(self):
+        headers={'Sec-Fetch-Site':'cross-site','Sec-Fetch-Mode':'navigate','Sec-Fetch-Dest':'document'}
+        status,body,_=self.request('/guide',headers=headers)
+        self.assertEqual(status,200);self.assertIn(b'value="/guide"',body)
+        self.assertEqual(self.request('/guide.js')[0],401)
+        status,_,reply=self.request('/pair','POST',urlencode({'code':self.config['pairingCode'],'next':'/guide'}))
+        self.assertEqual(status,303);self.assertEqual(reply['Location'],'/guide')
+        self.cookie=reply['Set-Cookie'].split(';')[0]
+        self.assertIn(b'guide-clock.js',self.request('/guide')[1])
+        for asset in ('guide.css','guide-data.js','guide-clock.js','guide.js'):
+            self.assertEqual(self.request('/'+asset)[0],200)
+        status,_,reply=self.request('/pair','POST',urlencode({'code':self.config['pairingCode'],'next':'https://example.com'}))
+        self.assertEqual(status,303);self.assertEqual(reply['Location'],'/')
+
     def test_phone_wav_uses_existing_pc_storage_and_export(self):
         self.pair()
         status, body, _ = self.request('/api/session')

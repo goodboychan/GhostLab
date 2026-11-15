@@ -10,6 +10,20 @@ For a terminal launch, run `python server.py --open`. The app binds only to `127
 
 For **Android Chrome on the same LAN**, run **Start Phone Access.cmd** and follow [Phone access](PHONE-ACCESS.md). This optional gateway uses local HTTPS, an Android-installed local CA certificate and a pairing code; no Tailscale or public server is needed. The PC's existing recorder remains loopback-only and receives phone recordings through the gateway. Certificate generation additionally requires the `cryptography` Python package, already present on the development PC.
 
+## Spoken shot guide
+
+Open **Shot guide** in the header, or visit `/guide` on the same local server. This separate page guides the Quest filming for GhostLab 0.6.9 scenes 3–9. It does not record a microphone or modify narration takes. The final film remains 2:53; shooting schedules include preparation and action time for editing.
+
+Choose a scene, **한국어** or **English**, a preparation countdown (30 seconds by default), and normal or extra cue spacing. Use **Test voice**, then **Start guide**. Start Quest video recording during the preparation countdown, with **app audio on and Quest microphone off**. Keep the phone browser visible. It requests a screen wake lock; if the device rejects this, keep the screen awake manually. Spoken cues use the browser's available system voices, preferring device voices; a network-backed system voice may use its provider's network service. GhostLab adds no speech API key or external speech integration.
+
+**Pause**, **Repeat cue**, **Previous cue**, **Next cue**, **+10 seconds**, **Restart** and **Stop** let the operator recover without restarting the Quest app. Repeat restarts the current cue's time slot. A hidden phone page pauses the schedule. A delayed timer pauses instead of firing stale cues in a burst. If a voice outlasts its allotted slot, later cues move back rather than interrupting it. The guide cannot observe whether a Quest action succeeded: wait for the visible result and add time when needed. Keep phone Wi-Fi on when a cue asks to switch **Quest** Wi-Fi off.
+
+The direct phone link retains `/guide` through pairing. Existing pairing, TLS certificates, microphone permissions and saved recordings remain in use. Speech availability and audibility require a separate phone check. Browser API references: [SpeechSynthesis](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis), [Screen Wake Lock](https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API), and [page visibility](https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilitychange_event).
+
+Scene 6 begins with **Quest Wi-Fi ON**. Record the switch to OFF, hold the OFF indicator in view for two seconds, return to GhostLab while continuing the recording, and save the Share range offline. Leave Quest Wi-Fi off for scene 7, but keep phone Wi-Fi on throughout. The scene 6 shooting schedule is 2:23 plus the chosen preparation time; its final-film slot remains 27 seconds. The timeline control is the small white vertical handle on the horizontal track below the front buttons, toward the viewer.
+
+Run `node tools/voice_studio/test_guide_clock.cjs` for timeline checks, and the existing Python HTTP/TLS suite for routing and pairing. These checks do not use real narration files.
+
 ## Record
 
 1. Choose a scene on the left. The large English text is the narration. **On screen** describes the corresponding footage and is not read aloud.

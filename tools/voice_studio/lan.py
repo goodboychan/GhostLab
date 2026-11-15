@@ -127,10 +127,11 @@ def page(title, body):
             f'<main><p>GHOSTLAB · VOICE STUDIO</p><h1>{title}</h1>{body}</main></html>').encode()
 
 
-def login_page(error=''):
+def login_page(error='', destination='/'):
+    destination = '/guide' if destination == '/guide' else '/'
     return page('Record on your phone', '<p>Enter the eight-digit pairing code shown on your recording PC.</p>'
                 +('<p role="alert">'+error+'</p>' if error else '')
-                +'<form action="/pair" method="post"><label for="code">Pairing code</label>'
+                +'<form action="/pair" method="post"><input type="hidden" name="next" value="'+destination+'"><label for="code">Pairing code</label>'
                 '<input id="code" name="code" inputmode="numeric" pattern="[0-9]{8}" minlength="8" maxlength="8" required autocomplete="one-time-code">'
                 '<button>Open Voice Studio</button></form><p>Your takes are saved on the PC over your local network.</p>')
 
@@ -173,7 +174,7 @@ class BaseHandler(BaseHTTPRequestHandler):
             return True
         # A user may open the studio from a chat or another website. Permit only
         # the top-level landing page; cross-site API reads and writes stay blocked.
-        return (self.command == 'GET' and urlsplit(self.path).path == '/' and
+        return (self.command == 'GET' and urlsplit(self.path).path in {'/', '/guide'} and
                 self.headers.get('Sec-Fetch-Mode') == 'navigate' and
                 self.headers.get('Sec-Fetch-Dest') == 'document')
 
@@ -191,18 +192,20 @@ class GatewayHandler(BaseHandler):
             self.send(403, {'error': 'Open Voice Studio using its HTTPS address.'})
             return
         path = urlsplit(self.path).path
-        if method == 'GET' and path == '/' and not self.authenticated():
-            self.send(200, login_page(), 'text/html; charset=utf-8')
+        if method == 'GET' and path in {'/', '/guide'} and not self.authenticated():
+            self.send(200, login_page(destination=path), 'text/html; charset=utf-8')
             return
         if method == 'POST' and path == '/pair':
             try:
                 body = self.read_body(1024)
-                code = parse_qs(body.decode()).get('code', [''])[0]
+                form = parse_qs(body.decode())
+                code = form.get('code', [''])[0]
+                destination = '/guide' if form.get('next', ['/'])[0] == '/guide' else '/'
                 status, token = self.server.access.login(self.client_address[0], code)
                 if token:
-                    self.send(303, b'', extra={'Location': '/', 'Set-Cookie': f'{COOKIE}={token}; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=28800'})
+                    self.send(303, b'', extra={'Location': destination, 'Set-Cookie': f'{COOKIE}={token}; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=28800'})
                 else:
-                    self.send(status, login_page('Wait one minute before trying again.' if status == 429 else 'That pairing code did not match.'), 'text/html; charset=utf-8')
+                    self.send(status, login_page('Wait one minute before trying again.' if status == 429 else 'That pairing code did not match.', destination), 'text/html; charset=utf-8')
             except (ValueError, OSError):
                 self.send(400, {'error': 'Invalid pairing request.'})
             return
