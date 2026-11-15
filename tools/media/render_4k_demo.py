@@ -60,6 +60,8 @@ def main():
     parser.add_argument("--reference-video", required=True, type=Path)
     parser.add_argument("--captions-ass", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--logo", type=Path, help="Original GhostLab logo PNG; place its emblem above the corner wordmark")
+    parser.add_argument("--preview-only", action="store_true", help="Render the five-second frame for layout review")
     parser.add_argument("--verify-only", action="store_true")
     args = parser.parse_args()
     clean, reference, ass, output = [p.resolve() for p in
@@ -69,22 +71,57 @@ def main():
             raise FileNotFoundError(path)
     output.parent.mkdir(parents=True, exist_ok=True)
     local_ass = output.parent / "CAPTIONS-STYLED.ass"
-    if ass != local_ass:
+    original_captions = ass.read_text(encoding="utf-8-sig")
+    logo = args.logo.resolve() if args.logo else None
+    if logo:
+        if not logo.is_file():
+            raise FileNotFoundError(logo)
+        lines = original_captions.splitlines()
+        moved = 0
+        for index, line in enumerate(lines):
+            if line.startswith("Style: Brand,"):
+                fields = line.split(",")
+                fields[-2] = "100"
+                lines[index] = ",".join(fields)
+                moved += 1
+        if moved != 1:
+            raise ValueError("Expected one Brand style for the corner wordmark")
+        local_ass.write_text("\n".join(lines) + "\n", encoding="utf-8-sig")
+        local_logo = output.parent / "LOGO-SOURCE.png"
+        if logo != local_logo:
+            shutil.copyfile(logo, local_logo)
+    elif ass != local_ass:
         shutil.copyfile(ass, local_ass)
     captions = local_ass.read_text(encoding="utf-8-sig")
     cue_count = sum(line.startswith("Dialogue:") and ",Caption," in line for line in captions.splitlines())
     if cue_count != 55:
         raise ValueError(f"Expected the approved 55 caption cues, found {cue_count}")
     ff = args.ffmpeg
+    selection = "select='eq(n,150)'," if args.preview_only else ""
+    if logo:
+        graph = (f"[0:v]{selection}scale=3840:2160:flags=lanczos,setsar=1,"
+                 "drawbox=x=112:y=10:w=172:h=172:color=0xF0F2DE:t=fill[base];"
+                 "[1:v]crop=864:884:188:92,scale=156:160:flags=lanczos,format=rgba[logo];"
+                 "[base][logo]overlay=x=120:y=16:eof_action=repeat:shortest=0,ass=CAPTIONS-STYLED.ass[v]")
+        inputs = ["-i", str(clean), "-i", str(local_logo)]
+    else:
+        graph = f"[0:v]{selection}scale=3840:2160:flags=lanczos,setsar=1,ass=CAPTIONS-STYLED.ass[v]"
+        inputs = ["-i", str(clean)]
+    if args.preview_only:
+        subprocess.run([ff, "-hide_banner", "-loglevel", "error", "-y", *inputs,
+                        "-filter_complex_threads", "2", "-filter_complex", graph, "-map", "[v]",
+                        "-frames:v", "1", "-q:v", "2", str(output.parent / "LOGO-PREVIEW.jpg")],
+                       cwd=output.parent, check=True)
+        print("LOGO-PREVIEW.jpg rendered; no final video encoded.", flush=True)
+        return
     picture = output.parent / "picture-4k.mp4"
     partial = output.with_name(output.stem + ".partial.mp4")
     if not args.verify_only:
         if output.exists() or partial.exists():
             raise FileExistsError("An output already exists; preserve it or use --verify-only")
         command = [ff, "-hide_banner", "-loglevel", "warning", "-nostats", "-n",
-                   "-i", str(clean),
-                   "-vf", "scale=3840:2160:flags=lanczos,setsar=1,ass=CAPTIONS-STYLED.ass",
-                   "-map", "0:v:0", "-an",
+                   *inputs, "-filter_complex_threads", "2", "-filter_complex", graph,
+                   "-map", "[v]", "-an",
                    "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-threads", "8",
                    "-pix_fmt", "yuv420p", "-profile:v", "high", "-level:v", "5.1",
                    "-r", "30", "-frames:v", "5190",
@@ -124,7 +161,8 @@ def main():
                                        text=True).strip()
     original_audio, final_audio = audio_hash(reference), audio_hash(output)
     assert original_audio == final_audio, "AAC packet contents changed"
-    assert sha256(local_ass) == sha256(ass), "Caption text or timing changed"
+    caption_lines = lambda text: [line for line in text.splitlines() if line.startswith("Dialogue:") and ",Caption," in line]
+    assert caption_lines(captions) == caption_lines(original_captions), "Caption text or timing changed"
     for name in ("CAPTIONS-EN.srt", "CAPTIONS-EN.vtt", "TRANSCRIPT-EN.txt"):
         source = reference.parent / name
         if source.is_file():
@@ -136,12 +174,18 @@ def main():
         "containerDurationSeconds": duration, "videoDurationSeconds": frames / 30,
         "sourceFootageUpscaled": True, "textRenderedAtOutputResolution": True,
         "captionCues": cue_count, "captionsAssSha256": sha256(local_ass),
+        "captionTextAndTimingUnchanged": True,
         "audioCopiedWithoutReencoding": True, "audioPacketHash": final_audio,
         "decodedFinalAac": {"integratedLufs": float(stats["input_i"]),
                             "truePeakDbtp": float(stats["input_tp"]),
                             "loudnessRangeLu": float(stats["input_lra"])},
         "fullDecodePassed": True,
     }
+    if logo:
+        report["logo"] = {"sourceSha256": sha256(logo), "visibleForSeconds": [0, 173],
+                          "sourceCrop": {"x": 188, "y": 92, "width": 864, "height": 884},
+                          "placement4K": {"x": 120, "y": 16, "width": 156, "height": 160},
+                          "treatment": "Original emblem over a warm-white backing, above the corner GhostLab wordmark"}
     (output.parent / "VERIFICATION.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2), flush=True)
 

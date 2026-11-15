@@ -47,7 +47,8 @@ Policy execution footage: separately recorded ACT rollout by Chanseok.
 ## Publishing notes
 
 - Copy the Description section into YouTube. The title is a separate field.
-- The verified 4K master is `GhostLab-Demo-02m53s-EN-4K.mp4`, identified in [the demo notes](DEMO_VIDEO_0.6.9.md). The approved 1080p r3 also remains available.
+- The latest 4K master is `GhostLab-Demo-02m53s-EN-4K-Logo.mp4` (r4), with the logo above the corner wordmark in every scene. See [the demo notes](DEMO_VIDEO_0.6.9.md). Earlier r3 exports remain available.
+- The video URL at the top still identifies the previously uploaded edition. Update it after the owner provides the logo edition's URL.
 - The owner plans to make the repository public; retain the source link and check anonymous access before sharing the video publicly.
 - English captions are already burned in. Do not enable a duplicate caption track over them.
 - The video URL is linked from the README and [the Devpost draft](DEVPOST_SUBMISSION.md).

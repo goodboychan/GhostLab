@@ -43,6 +43,27 @@ The final 4K MP4 decoded successfully. Its copied AAC packet hash matches r3 exa
 `5f2bcd4eb357f8b6227cbee637f1e1600b892ebe2011edf9eca67b5a8b7a980a`.
 The final mix remains unchanged. [Export tool and instructions](../tools/media/README.md)
 
+## Logo edition — r4, 4K
+
+The owner requested the logo above the corner GhostLab wordmark in every scene.
+The r4 export retains the r3 edit and overlays the supplied emblem for the full
+173 seconds. A small warm-white backing keeps the original dark-green logo legible;
+the corner wordmark moves down within the existing header margin.
+
+| Field | Verified value |
+| --- | --- |
+| File | `GhostLab-Demo-0.6.9-r4-4K/GhostLab-Demo-02m53s-EN-4K-Logo.mp4` |
+| Duration and picture | 173.000 seconds, 3840 × 2160, 30 fps, 5,190 frames |
+| Size | 263,444,988 bytes |
+| SHA-256 | `c8d89e36d502cb9dda662ba56c3d382b77a58e46c01d5e45d8db1dea59d76a1b` |
+| Integrated loudness / true peak | −14.01 LUFS / −2.50 dBTP |
+
+All frames decoded successfully. All 55 spoken-caption lines retain their text
+and timing. The copied AAC packet hash still matches r3 exactly. The logo source,
+crop and placement are recorded in the export's `VERIFICATION.json`. The existing
+YouTube link above remains the previously uploaded edition until the owner supplies
+the URL for the logo edition.
+
 ## Footage and attribution
 
 - The opening introduces the gripper replay, then Chanseok and the review workflow.

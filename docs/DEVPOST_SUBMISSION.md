@@ -97,14 +97,16 @@ The Quest link opens the Competition release channel and requires a Meta account
 
 ## Image gallery
 
-Upload the four images below in order, using image 01 as the cover. Each is a 1800 × 1200 JPEG (3:2) smaller than 5 MB. English titles are placed outside the native Quest viewport.
+Upload the six images below in order, using image 01 as the cover: overview, hand interaction, slow replay, real-robot comparison, saved observation and offline recovery. Each is a 1800 × 1200 JPEG (3:2) smaller than 5 MB. English titles are placed outside the preserved Quest and camera views.
 
 | Order | Image | Caption |
 | --- | --- | --- |
 | 1 | [Robot motion, ready to revisit](gallery/01-ghostlab-cover.jpg) | Review recorded robot motion in VR with your hands. The bundled Meta notes link each observation to a measured joint event. |
-| 2 | [Replay the moment](gallery/02-replay-the-moment.jpg) | Select a timestamp and replay the highlighted joint at 0.25x. The gripper pulses at its recorded reversal. |
-| 3 | [Keep an observation](gallery/03-save-an-observation.jpg) | Save this moment creates a named review card. Reopen it to return to the original event and its short replay interval. |
-| 4 | [Return to the same context](gallery/04-return-offline.jpg) | After an offline restart, the original recording returns with the saved 13.7-20.3s range, 20.3s cursor and 0.25x speed. |
+| 2 | [Point, then press](gallery/02-control-with-your-hands.jpg) | Point at a motion note. The tracked fingertip, highlighted target and Ready to press cue guide a direct finger press. |
+| 3 | [Replay the moment](gallery/03-replay-the-moment.jpg) | Select a timestamp and replay the highlighted joint at 0.25x. The gripper pulses at its recorded reversal. |
+| 4 | [Same motion. Two views](gallery/04-real-robot-and-vr.jpg) | Compare the recorded SO-101 camera view with the same policy run in VR. Camera frames are matched by control time; the teal tip trail remains an estimate. |
+| 5 | [Keep an observation](gallery/05-save-an-observation.jpg) | Save this moment creates a named review card. Reopen it to return to the original event and its short replay interval. |
+| 6 | [Return to the same context](gallery/06-return-offline.jpg) | After an offline restart, the original recording returns with the saved 13.7-20.3s range, 20.3s cursor and 0.25x speed. |
 
 [Gallery preview and provenance](gallery/README.md)
 

@@ -12,11 +12,29 @@
     "ratio": "3:2",
     "bytes": 176288,
     "sha256": "8dafb02042351922da67e341953bbd34f384b46f45d8d72fe3d52845ecea2438",
+    "sourceSha256": "107010c7e1e9e269b7298823d575c4e576317062dea8bf3d29c773617b1172cf",
     "appVersion": "0.6.9",
     "appViewport": "Preserved; no generated UI"
   },
   {
-    "file": "02-replay-the-moment.jpg",
+    "file": "02-control-with-your-hands.jpg",
+    "title": "Point, then press.",
+    "caption": "Point at a motion note. The tracked fingertip, highlighted target and Ready to press cue guide a direct finger press.",
+    "source": "take-02/scene-04-selected-24s.mp4",
+    "sourceTimeSeconds": 3,
+    "size": [
+      1800,
+      1200
+    ],
+    "ratio": "3:2",
+    "bytes": 171390,
+    "sha256": "2881705fab7912cbfc844615b5b3778eaf58f8f499f0c9e629635b00a8706f91",
+    "sourceSha256": "1e07143c911c864962e552ad2d5c3d1c945757c3daddd9700db81e66f4351fae",
+    "appVersion": "0.6.9",
+    "appViewport": "Preserved; no generated UI"
+  },
+  {
+    "file": "03-replay-the-moment.jpg",
     "title": "Replay the moment.",
     "caption": "Select a timestamp and replay the highlighted joint at 0.25x. The gripper pulses at its recorded reversal.",
     "source": "take-02/scene-04-selected-24s.mp4",
@@ -28,11 +46,42 @@
     "ratio": "3:2",
     "bytes": 137339,
     "sha256": "6689123bca4fa3546ea0d3f719148cb72c939beb21097d2ca3bd2fa4b41303a9",
+    "sourceSha256": "1e07143c911c864962e552ad2d5c3d1c945757c3daddd9700db81e66f4351fae",
     "appVersion": "0.6.9",
     "appViewport": "Preserved; no generated UI"
   },
   {
-    "file": "03-save-an-observation.jpg",
+    "file": "04-real-robot-and-vr.jpg",
+    "title": "Same motion. Two views.",
+    "caption": "Compare the recorded SO-101 camera view with the same policy run in VR. Camera frames are matched by control time; the teal tip trail remains an estimate.",
+    "source": "take-02/scene-04-selected-24s.mp4",
+    "sourceTimeSeconds": 17.2,
+    "size": [
+      1800,
+      1200
+    ],
+    "ratio": "3:2",
+    "bytes": 151542,
+    "sha256": "ac727ceae1c5295c51b487d895869f1819f468b9c011165a58063613ae369ef8",
+    "sourceSha256": "1e07143c911c864962e552ad2d5c3d1c945757c3daddd9700db81e66f4351fae",
+    "appVersion": "0.6.9",
+    "appViewport": "Preserved; no generated UI",
+    "comparison": {
+      "source": "camera-control-time-025x.mp4",
+      "sourceSha256": "2d940ce6b590e5f1647a3d903a1e46541aa52f853e1c1d21208e58426aaa6d6f",
+      "sourceFrameIndex": 98,
+      "sourceTimeSeconds": 3.2666666666666666,
+      "originalCameraVideo": "rollout_main012-top.mp4",
+      "originalCameraFrameIndex": 123,
+      "targetControlTimeSeconds": 4.225066666666667,
+      "nativeQuestFrameIndex": 516,
+      "maximumControlSampleErrorSeconds": 0.01670000000000016,
+      "alignmentLimit": "Quest replay start aligned to visible playback and status at 30 fps; allow one status refresh of uncertainty.",
+      "syncManifestSha256": "0ddc582150d6fc4a002c7251ec76145042913122c7beaee7ec27e9bb2416b206"
+    }
+  },
+  {
+    "file": "05-save-an-observation.jpg",
     "title": "Keep an observation.",
     "caption": "Save this moment creates a named review card. Reopen it to return to the original event and its short replay interval.",
     "source": "scene-05-selected-23s.mp4",
@@ -44,11 +93,12 @@
     "ratio": "3:2",
     "bytes": 167854,
     "sha256": "7ba08baa5a9a4893f842ee325374f20c46bd9b0ab282c87792e36bb1733122c5",
+    "sourceSha256": "f142e2a3d980ecd3108ba69949d235d5357d0e1b3498eceff2b86b8daf0f9ee5",
     "appVersion": "0.6.9",
     "appViewport": "Preserved; no generated UI"
   },
   {
-    "file": "04-return-offline.jpg",
+    "file": "06-return-offline.jpg",
     "title": "Return to the same context.",
     "caption": "After an offline restart, the original recording returns with the saved 13.7-20.3s range, 20.3s cursor and 0.25x speed.",
     "source": "scene-07-selected-21s.mp4",
@@ -60,6 +110,7 @@
     "ratio": "3:2",
     "bytes": 142357,
     "sha256": "68b740d1df66048592294f28b00a0c3d580e9b4673bcd59ea75dc005e43efc84",
+    "sourceSha256": "db367c870d872ff709b858fbc6de11440450188c3bc51bd3f2036e749e5cdbfb",
     "appVersion": "0.6.9",
     "appViewport": "Preserved; no generated UI"
   }
