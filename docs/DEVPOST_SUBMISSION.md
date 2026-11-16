@@ -27,7 +27,7 @@ Low-cost arms such as the SO-101 learn from teleoperated demonstrations, then ru
 
 ### What it does
 
-GhostLab is a seated, hands-only Quest workbench for reviewing recorded robot motion. It is built for a five-minute review after every policy run.
+GhostLab is a seated, hands-only Quest workbench for reviewing recorded robot motion. It is built for a five-minute review after every policy run. A four-step guide leads a first-time user from a note to a saved moment.
 
 - Press or pinch a timestamp card. GhostLab jumps to the moment a measured joint changed direction and highlights that joint on a 3D model of the SO-101.
 - Replay the moment at quarter speed. The joint pulses at the event, and a teal trace shows the estimated tip path around it.
@@ -37,7 +37,7 @@ The app opens on a real 60-second SO-101 run (1,797 samples): our ACT policy pic
 
 ### How we built it
 
-Unity 6 with OpenXR and XR Hands, no controllers. The review logic is a pure C# core covered by 100 EditMode and 38 PlayMode tests. It holds 72 fps on Quest 2 during review. The event detector reports a reversal only when the joint moves at least 8° (or 8 points of gripper travel) on both sides, and it never interpolates across gaps in the recording.
+Unity 6 with OpenXR and XR Hands, no controllers. The review logic is a pure C# core covered by 111 EditMode and 40 PlayMode tests. It holds 72 fps on Quest 2 during review. The event detector reports a reversal only when the joint moves at least 8° (or 8 points of gripper travel) on both sides, and it never interpolates across gaps in the recording.
 
 Python tools import the recording, check the joint mapping on the physical bench, and run an optional lab workstation streaming read-only telemetry and a wrist camera. When that workstation is paired, Meta's Muse Ember model writes English notes from up to four measured facts. Every verb and number must match its event, or the note is rejected.
 
@@ -83,7 +83,7 @@ What excites me is VR becoming the place where people and robots work out what w
 
 1. Open the invite link on a phone or computer, sign in with a Meta account, join the channel and choose **Install on headset**: https://www.meta.com/s/caSHme36e
 2. Enable hand tracking and sit at a desk or table. Controllers are not needed.
-3. The app opens on the example run, **Policy run · Can to coaster**, with two timestamp cards beside the arm. Your cursor is the white dot between your thumb and index finger. If the bench is not in front of you, move the dot onto **Recenter**, touch thumb to index, then open your fingers over the button.
+3. The app opens on the example run, **Policy run · Can to coaster**, with two timestamp cards beside the arm. A four-step guide in the information panel names the next action. Your cursor is the white dot between your thumb and index finger. If the bench is not in front of you, move the dot onto **Recenter**, touch thumb to index, then open your fingers over the button.
 4. Select either timestamp card the same way, or point with your index finger and press it: **4.21s · Gripper** or **12.61s · Wrist bend**.
 5. Select the green **Replay moment** button at the front of the bench. The highlighted joint replays at 0.25× and pulses at the event.
 6. When the replay finishes, select **Save this moment** in the same spot. A named card appears on the shelf.
