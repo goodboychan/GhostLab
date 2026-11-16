@@ -10,7 +10,7 @@ Give the participant only this sentence. Keep the guided demonstration below wit
 
 ## Guided demonstration
 
-A four-step guide is available in the **0.6.10 source candidate**: select a note, replay it, save it and reopen the new card. The current step and next action appear in the information panel. After completing the flow, the guide stays hidden on later visits. The Competition channel's last recorded upload is 0.6.9, which has the same controls without this progress indicator.
+On first launch, the Competition-channel build (0.6.10) shows a four-step guide: select a note, replay it, save it and reopen the new card. The current step and next action appear in the information panel. After completing the flow, the guide stays hidden on later visits.
 
 A first launch opens the example run with two timestamp notes beside the arm. Move the white fingertip dot onto a note. When it lights up, touch thumb to index, then open over it. The guide beside the timestamps shows when to reach, pinch and release. On a headset that has already been used, **Try motion notes** opens the same notes. At **4.21s**, the gripper changes from opening to closing at 59.6% open. At **12.61s**, the wrist bend reverses at −74.4°. Pinch **Replay moment** on the front row. The measured joint stays highlighted through the slow replay and pulses at the note's time. After **Replay finished**, pinch **Save this moment** at that same position. Open the new named card to restore its original event and short interval. **Review tools → Set start / Set end** selects your own range. **Saved reviews → Save range** keeps it on this headset. Reopen the saved card to inspect the same motion again.
 

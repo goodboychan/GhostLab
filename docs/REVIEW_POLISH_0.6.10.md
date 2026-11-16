@@ -59,4 +59,4 @@ Acceptance steps:
 4. Open that card. It should return to **4.21s** and briefly show **Review complete**.
 5. Reopen the app and use **Try motion notes** again. The saved card should remain available and the completed guide should stay hidden.
 
-The Competition channel and published demo remain on **0.6.9** until a separately signed channel update is actually uploaded. An independent Quest 3/3S trial and installation through another Meta account remain unverified. A fresh five-minute foreground performance measurement is not implied by the automated results above.
+On November 16, 2026, a production-signed 0.6.10 build (APK SHA-256 `d30522193942280a11254615f85203a6ff75b20b18aa58d915bf390f17b2abd5`, certificate SHA-256 beginning `8c61ef48`) replaced 0.6.9 on the Competition channel. Meta's malware and security vulnerability tests both passed. The published demo still shows 0.6.9. An independent Quest 3/3S trial and installation through another Meta account remain unverified. A fresh five-minute foreground performance measurement is not implied by the automated results above.
