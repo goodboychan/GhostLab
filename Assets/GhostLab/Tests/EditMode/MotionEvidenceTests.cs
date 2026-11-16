@@ -70,6 +70,42 @@ namespace GhostLab.Tests
             facts[0].kind="trough";
             Assert.That(MotionEvidence.SupportsStoredFacts(player,3,12.6084,facts,current),Is.False);
         }
+        [TestCase(1.0)]
+        [TestCase(-1.0)]
+        public void InteriorReversalsRemainVisibleWhenTheLargestExcursionEndsTheRange(double sign)
+        {
+            var run=Fixture();run.durationSeconds=.6;
+            run.samples=new[]{Sample(0,0),Sample(.2,sign*30*Math.PI/180),
+                Sample(.4,sign*15*Math.PI/180),Sample(.6,sign*40*Math.PI/180)};
+            var fact=Array.Find(MotionEvidence.Extract(new RecordedPlayback(run),0,.6),f=>f.joint=="base");
+            Assert.That(fact.kind,Is.EqualTo(sign>0?"turn_high":"turn_low"));
+            Assert.That(fact.time,Is.EqualTo(.2));
+            Assert.That(fact.from,Is.EqualTo(0));Assert.That(fact.to,Is.EqualTo(sign*15));
+        }
+        [TestCase(12,7,"peak")]
+        [TestCase(-12,-7,"trough")]
+        [TestCase(8,0,"turn_high")]
+        [TestCase(-8,0,"turn_low")]
+        [TestCase(8,.00001,"peak")]
+        [TestCase(-8,-.00001,"trough")]
+        public void TheSmallerSideOfAnAsymmetricTurnControlsTheThreshold(double peak,double end,string kind)
+        {
+            var run=Fixture();run.durationSeconds=.4;
+            run.samples=new[]{Sample(0,0),Sample(.2,peak*Math.PI/180),Sample(.4,end*Math.PI/180)};
+            var fact=Array.Find(MotionEvidence.Extract(new RecordedPlayback(run),0,.4),f=>f.joint=="base");
+            Assert.That(fact.kind,Is.EqualTo(kind));
+        }
+        [Test] public void AFlatPeakUsesItsFirstSampleAndSmallRipplesDoNotHideTheMainTurn()
+        {
+            var run=Fixture();run.durationSeconds=.8;
+            run.samples=new[]{Sample(0,0),Sample(.2,12*Math.PI/180),Sample(.4,12*Math.PI/180),
+                Sample(.6,12*Math.PI/180),Sample(.8,0)};
+            var fact=Array.Find(MotionEvidence.Extract(new RecordedPlayback(run),0,.8),f=>f.joint=="base");
+            Assert.That(fact.time,Is.EqualTo(.2));Assert.That(fact.kind,Is.EqualTo("turn_high"));
+            run.samples[2]=Sample(.4,11.8*Math.PI/180);run.samples[3]=Sample(.6,12.2*Math.PI/180);
+            fact=Array.Find(MotionEvidence.Extract(new RecordedPlayback(run),0,.8),f=>f.joint=="base");
+            Assert.That(fact.time,Is.EqualTo(.6));Assert.That(fact.kind,Is.EqualTo("turn_high"));
+        }
         [Test] public void CrossesOnceOnSourceClockAndKeepsNaturalFinishSeparateFromInterruptions()
         {
             var run=JsonConvert.DeserializeObject<RecordedRun>(Resources.Load<TextAsset>("SO101/run").text);

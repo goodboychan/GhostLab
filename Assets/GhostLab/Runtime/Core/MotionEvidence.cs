@@ -48,7 +48,7 @@ namespace GhostLab
             return string.Equals(normalized,expanded,StringComparison.OrdinalIgnoreCase)?alternative:body;
         }
         struct Reading { public double time,value; }
-        sealed class Candidate { public MotionFact fact; public double score; }
+        sealed class Candidate { public MotionFact fact; public double score; public bool legacyOnly; }
 
         static List<Candidate> Candidates(RecordedPlayback source,double start,double end)
         {
@@ -98,6 +98,7 @@ namespace GhostLab
             var result=new List<MotionFact>();var used=new HashSet<string>();
             foreach(var option in all)
             {
+                if(option.legacyOnly)continue;
                 if(!used.Add(option.fact.joint))continue;
                 var f=option.fact;f.id="e"+result.Count.ToString(CultureInfo.InvariantCulture);
                 result.Add(f);if(result.Count==4)break;
@@ -110,11 +111,13 @@ namespace GhostLab
             int n=run.Count,lo=0,hi=0;
             for(int i=1;i<n;i++){if(run[i].value<run[lo].value)lo=i;if(run[i].value>run[hi].value)hi=i;}
             double span=run[hi].value-run[lo].value,seconds=run[n-1].time-run[0].time;
-            void Add(string kind,int moment,double from,double to,double score)
+            void Add(string kind,int moment,double from,double to,double score,bool legacyOnly=false)
             {
-                outList.Add(new Candidate{score=score,fact=new MotionFact{joint=Joints[joint],kind=kind,time=run[moment].time,
+                outList.Add(new Candidate{score=score,legacyOnly=legacyOnly,fact=new MotionFact{joint=Joints[joint],kind=kind,time=run[moment].time,
                     from=Math.Round(from,1),value=Math.Round(run[moment].value,1),to=Math.Round(to,1)}});
             }
+            // Keep the old extrema as validation candidates for existing saved notes.
+            // New notes rank every local turning point, including interior reversals.
             foreach(int peak in new[]{lo,hi})
             {
                 if(peak==0 || peak==n-1)continue;
@@ -122,8 +125,35 @@ namespace GhostLab
                 for(int i=0;i<peak;i++)a=low?Math.Max(a,run[i].value):Math.Min(a,run[i].value);
                 for(int i=peak+1;i<n;i++)b=low?Math.Max(b,run[i].value):Math.Min(b,run[i].value);
                 double change=Math.Min(Math.Abs(a-run[peak].value),Math.Abs(b-run[peak].value));
-                if(change>=8)Add(low?"turn_low":"turn_high",peak,a,b,150+Math.Min(change,90));
-                else if(change>=2)Add(low?"trough":"peak",peak,a,b,132+change*.5);
+                if(change>=8)Add(low?"turn_low":"turn_high",peak,a,b,150+Math.Min(change,90),true);
+                else if(change>=2)Add(low?"trough":"peak",peak,a,b,132+change*.5,true);
+            }
+            for(int peak=1;peak<n-1;peak++)
+            {
+                double value=run[peak].value;
+                if(value==run[peak-1].value)continue;
+                int after=peak+1;
+                while(after<n && run[after].value==value)after++;
+                if(after==n)break;
+                bool low=value<run[peak-1].value && value<run[after].value;
+                bool high=value>run[peak-1].value && value>run[after].value;
+                if(!low && !high)continue;
+                double before=value,beyond=value;
+                // Stop at a more extreme point. Tiny tracking fluctuations do not
+                // truncate the excursion, but a separate larger peak does.
+                for(int i=peak-1;i>=0;i--)
+                {
+                    if(low?run[i].value<value:run[i].value>value)break;
+                    before=low?Math.Max(before,run[i].value):Math.Min(before,run[i].value);
+                }
+                for(int i=after;i<n;i++)
+                {
+                    if(low?run[i].value<value:run[i].value>value)break;
+                    beyond=low?Math.Max(beyond,run[i].value):Math.Min(beyond,run[i].value);
+                }
+                double change=Math.Min(Math.Abs(before-value),Math.Abs(beyond-value));
+                if(change+1e-9>=8)Add(low?"turn_low":"turn_high",peak,before,beyond,150+Math.Min(change,90));
+                else if(change+1e-9>=2)Add(low?"trough":"peak",peak,before,beyond,132+change*.5);
             }
             if(span>=3)
             {

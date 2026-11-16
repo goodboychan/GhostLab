@@ -18,6 +18,14 @@ namespace GhostLab
         readonly List<Material> materials = new List<Material>();
         Material teal, orange, dark, metal, ghostMaterial;
         Material bench, buttonPrimary, buttonSecondary, buttonHover, buttonPressed, buttonDisabled;
+        Material buttonQuiet, buttonSaved, guideDone, guideNext;
+        readonly Renderer[] guideSegments=new Renderer[4];
+        bool quietControls, guideActive;
+        string guideRunId, guideSavedCardId, accentedCardId;
+        float savedAt=-100, guideCompleteUntil=-1;
+        public int ReviewGuideStep {get;private set;}=-1;
+        public bool ReviewGuideVisible {get;private set;}
+        string suggestedButton;
         Shader partShader;
         readonly Dictionary<float,Mesh> plates=new Dictionary<float,Mesh>();
         MeshFilter cardIcon;
@@ -103,6 +111,10 @@ namespace GhostLab
             buttonHover=MakeMaterial(new Color(.20f,.56f,.48f),shader:plateShader);
             buttonPressed=MakeMaterial(new Color(.56f,.81f,.70f),shader:plateShader);
             buttonDisabled=MakeMaterial(new Color(.13f,.16f,.15f),shader:plateShader);
+            buttonQuiet=MakeMaterial(new Color(.095f,.14f,.14f),shader:plateShader);
+            buttonSaved=MakeMaterial(new Color(.19f,.46f,.39f),shader:plateShader);
+            guideDone=MakeMaterial(new Color(.18f,.45f,.40f));
+            guideNext=MakeMaterial(new Color(.20f,.27f,.28f));
             bench=MakeMaterial(new Color(.32f,.37f,.33f),shader:Resources.Load<Shader>("SO101/BenchSurface"));
             tableSurface = Solid("Table", PrimitiveType.Cube, Table, new Vector3(0,-.0175f,0), new Vector3(.82f,.026f,.54f), bench);
             frontEdge = Solid("Front edge", PrimitiveType.Cube, Table, new Vector3(0,-.017f,-.271f), new Vector3(.812f,.004f,.003f), PartMaterial(new Color(.21f,.36f,.30f),.30f));
@@ -134,6 +146,12 @@ namespace GhostLab
             reviewHeader.gameObject.SetActive(false);
             trailLegend=Text("Review path legend",Table,new Vector3(-.188f,.349f,.156f),.313f,.045f,13,TextAlignmentOptions.Center);
             trailLegend.gameObject.SetActive(false);
+            for(int i=0;i<guideSegments.Length;i++)
+            {
+                var segment=Solid("Review progress "+(i+1),PrimitiveType.Cube,Table,
+                    new Vector3(-.308f+i*.08f,.334f,.162f),new Vector3(.072f,.003f,.003f),guideNext);
+                guideSegments[i]=segment.GetComponent<Renderer>();segment.gameObject.SetActive(false);
+            }
             pinchGuide=new PinchGuide(this,dark);
             saveText = Text("Save status", Table, new Vector3(.24f,.18f,-.218f), .16f,.027f, 14, TextAlignmentOptions.Center);
             scope = Text("Scope", Table, new Vector3(-.09f,.18f,-.218f), .46f,.027f, 13, TextAlignmentOptions.Center);
@@ -328,9 +346,13 @@ namespace GhostLab
             bool primary=adjusting ? button.Id=="Done" : recordedMode ? button.Id==(shelf?"Review save":"Record play") :
                 liveMode ? button.Id=="Live stop" || (button.Id=="Live capture" && button.Enabled) :
                 button.Id==(HasLocalClip?"Preview":Notes?.Bundle!=null?"Try motion notes":"Recorded run");
-            button.Label.color=down?new Color(.05f,.14f,.12f):button.Enabled?new Color(.94f,.95f,.87f):new Color(.54f,.59f,.55f);
+            if(recordedMode && suggestedButton!=null)primary=button.Id==suggestedButton;
+            bool quiet=recordedMode && quietControls && !primary && !button.Hovered;
+            bool saved=recordedMode && shelf && button.Id=="Review card" && accentedCardId!=null && Time.unscaledTime-savedAt<4;
+            button.Label.color=down?new Color(.05f,.14f,.12f):!button.Enabled?new Color(.54f,.59f,.55f):
+                quiet?new Color(.68f,.75f,.72f):new Color(.94f,.95f,.87f);
             button.Face.sharedMaterial=!button.Enabled?buttonDisabled:down?buttonPressed:
-                button.Hovered?buttonHover:primary?buttonPrimary:buttonSecondary;
+                button.Hovered?buttonHover:saved?buttonSaved:primary?buttonPrimary:quiet?buttonQuiet:buttonSecondary;
         }
         public void BeginSelection(string id)
         { pressed=id; audioFeedback.PlayOneShot(pressTone); }
@@ -340,6 +362,73 @@ namespace GhostLab
         public void ToggleShelf() {shelf=!shelf;reviewTools=false;extras=false;}
         public void ToggleExtras() {extras=!extras;reviewTools=false;}
         public void SavedSound() {audioFeedback.PlayOneShot(savedTone);}
+        internal void BeginReviewGuide(string runId)
+        {
+            guideActive=true;guideRunId=runId;guideSavedCardId=null;guideCompleteUntil=-1;
+        }
+        internal void ReviewSaved(string cardId,bool moment)
+        {
+            accentedCardId=cardId;savedAt=Time.unscaledTime;
+            if(guideActive && moment)guideSavedCardId=cardId;
+        }
+        internal bool ReviewOpened(string cardId)
+        {
+            if(!guideActive || cardId!=guideSavedCardId)return false;
+            guideActive=false;guideSavedCardId=null;guideCompleteUntil=Time.unscaledTime+3;
+            return true;
+        }
+        void UpdateReviewGuide(RecordedPlayback playback,SavedReview card,string notice)
+        {
+            bool complete=Time.unscaledTime<guideCompleteUntil;
+            ReviewGuideVisible=(guideActive||complete) && playback.RunId==guideRunId &&
+                !adjusting && !jointDetails && !reviewTools && !extras && (shelf||Focus!=null||complete);
+            ReviewGuideStep=!ReviewGuideVisible?-1:complete?4:guideSavedCardId!=null?3:
+                Focus==null?0:playback.Moment==RecordedPlayback.MomentPhase.Finished?2:1;
+            suggestedButton=null;
+            for(int i=0;i<guideSegments.Length;i++)
+            {
+                guideSegments[i].gameObject.SetActive(ReviewGuideVisible);
+                guideSegments[i].sharedMaterial=i<ReviewGuideStep?guideDone:i==ReviewGuideStep?teal:guideNext;
+            }
+            bool saved=card?.id==accentedCardId && Time.unscaledTime-savedAt<4;
+            if(card?.id!=accentedCardId)accentedCardId=null;
+            if(saved)
+            {
+                float blend=.5f+.5f*Mathf.Sin((Time.unscaledTime-savedAt)*Mathf.PI*2);
+                buttonSaved.color=Color.Lerp(new Color(.16f,.38f,.33f),new Color(.25f,.54f,.45f),blend);
+            }
+            if(!string.IsNullOrEmpty(notice) && notice.StartsWith("Could not",StringComparison.Ordinal))return;
+            if(ReviewGuideVisible)
+            {
+                switch(ReviewGuideStep)
+                {
+                    case 0:
+                        status.text="1 / 4 · Select a note";
+                        hint.text=(Notes?.Status??"")+"\nPress a time card on the right.";
+                        suggestedButton=shelf?"Review moment 0":"Record notes demo";break;
+                    case 1:
+                        hint.text=playback.Playing?$"2 / 4 · Slow replay · {playback.Elapsed:0.00}s\nWatch the highlighted joint.":
+                            "2 / 4 · Press Replay moment below.";
+                        suggestedButton="Record play";break;
+                    case 2:
+                        hint.text=$"3 / 4 · Stopped at {playback.Elapsed:0.00}s\nPress Save this moment below.";
+                        suggestedButton="Record play";break;
+                    case 3:
+                        status.text="Saved on this headset";
+                        hint.text=(card?.id==guideSavedCardId?"4 / 4 · Open the highlighted card.":
+                            "4 / 4 · Next card: find your moment.")+"\n"+(Notes?.Status??"");
+                        suggestedButton=card?.id==guideSavedCardId?"Review card":"Review next";break;
+                    case 4:
+                        hint.text="Review complete · Ready to revisit.";break;
+                }
+            }
+            else if(saved && shelf && !jointDetails && !adjusting)
+            {
+                status.text="Saved on this headset";
+                hint.text="Open the highlighted card below.\n"+(Notes?.Status??"");
+                suggestedButton="Review card";
+            }
+        }
         public void ToggleJointDetails() { jointDetails=!jointDetails; if(recordedMode) PlaceReviewPanel(); }
         void PlaceReviewPanel()
         {
@@ -350,6 +439,8 @@ namespace GhostLab
         }
         public void SetRecordedMode(bool value)
         {
+            quietControls=false;suggestedButton=null;ReviewGuideVisible=false;
+            foreach(var segment in guideSegments)segment.gameObject.SetActive(false);
             recordedMode = value; liveMode = false; reviewTools=false; jointDetails=false; shelf=false; extras=false; ToggleAdjust(false);
             reviewHeader.gameObject.SetActive(value);
             trailLegend.gameObject.SetActive(value);
@@ -481,6 +572,7 @@ namespace GhostLab
             if(ShelfVisible && Notes?.Count>0)pinchGuide.Show(GestureInstruction(true),pressed!=null,UsesPokePointer(guideHand));
             else pinchGuide.Hide();
             bool focused=Focus!=null && playback.Moment!=RecordedPlayback.MomentPhase.None;
+            quietControls=focused && !jointDetails && !adjusting;
             trailLegend.text=demo?"Blue stroke · Simulated model tip":focused?
                 "<color=#91D8C6>Teal · Model tip near event</color>":
                 "<color=#91D8C6>Tip path · Model estimate</color>"+(playback.HasTargetChannel?"\n<color=#DBB891>Amber arm · Logged target (unverified)</color>":"");
@@ -502,6 +594,7 @@ namespace GhostLab
             // Expand the side note only when details are requested; keep text above the arm.
             hint.transform.localPosition=new Vector3(-.188f,jointDetails?.35f:.396f,.156f);
             hint.rectTransform.sizeDelta=new Vector2(30.9f,jointDetails?13.8f:5.5f);
+            UpdateReviewGuide(playback,card,guide);
             scope.text = demo?"Simulation  /  Virtual drawing":"Original recording  /  Tip path: FK estimate";
             saveText.text = demo?"Demo":isClip?"Local clip":"Bundled";
             seekLine.gameObject.SetActive(!adjusting); SeekHandle.gameObject.SetActive(!adjusting);

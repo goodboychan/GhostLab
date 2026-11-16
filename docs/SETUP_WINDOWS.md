@@ -22,6 +22,8 @@ python tools/quest/package_kit.py Builds
 
 The project opens offline examples and saved cards without a robot. Hand tracking, headset developer mode and USB debugging are needed for hands-on sideload testing. Use **Recenter** to face the bench. The headset saves its drafts, recorded clips, pinned originals and review notes in its app-specific GhostLab folder. An update install preserves them. [Company kit instructions](../tools/quest/START-EN.txt) · [Live observation](SO101_PROTOCOL.md) · [Motion notes](MOTION_NOTES.md)
 
+Test XML reports and editor logs are written to ignored `Logs/`. Scene captures go to `Logs/captures/<version>/`. Copy selected evidence into a versioned documentation folder only when recording a release; routine verification does not overwrite previous release evidence.
+
 ## Store build
 
 The Meta Horizon Store rejects APKs signed with the Android debug certificate. Keep the release keystore outside the repository and back it up with its password. Every later store update must be signed with the same key. Build from the repository root.

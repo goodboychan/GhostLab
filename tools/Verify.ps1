@@ -8,10 +8,10 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $project = Split-Path -Parent $PSScriptRoot
-$evidence = Join-Path $project 'docs\evidence'
+$evidence = Join-Path $project 'Logs'
 New-Item -ItemType Directory -Path $evidence -Force | Out-Null
-# Store builds log to the ignored Logs folder. Other actions keep their existing evidence paths.
-$logDir = if ($Action -eq 'Release') { Join-Path $project 'Logs' } else { $evidence }
+# Routine verification never overwrites committed historical evidence.
+$logDir = $evidence
 New-Item -ItemType Directory -Path $logDir -Force | Out-Null
 $log = Join-Path $logDir ($Action + '.log')
 $arguments = @('-batchmode','-projectPath',('"{0}"' -f $project),'-logFile',('"{0}"' -f $log))

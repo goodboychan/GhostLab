@@ -247,6 +247,41 @@ namespace GhostLab.Tests
             Tap("Record more"); yield return null; Tap("Simulation"); yield return null;
             Assert.That(app.Model.IsSimulation, Is.True);
         }
+        [UnityTest] public IEnumerator ReviewGuideFollowsTheMomentAndStaysCompletedAfterAnOfflineRestart()
+        {
+            Tap("Try motion notes");yield return null;
+            Assert.That(app.view.ReviewGuideVisible);Assert.That(app.view.ReviewGuideStep,Is.EqualTo(0));
+            Capture(app.headCamera,"Editor-guide-"+Application.version+".png");
+            Tap("Review moment 0");yield return null;
+            Assert.That(app.view.ReviewGuideStep,Is.EqualTo(1));
+            Tap("Record play");yield return null;app.Recording.Tick(3.3);yield return null;
+            Capture(app.headCamera,"Editor-focus-"+Application.version+".png");
+            app.Recording.Tick(20);yield return null;
+            Assert.That(app.view.ReviewGuideStep,Is.EqualTo(2));
+            Assert.That(app.Model.Snapshot.reviewGuideCompleted,Is.False);
+            Tap("Record play");yield return null;yield return null;
+            Assert.That(app.view.ReviewGuideStep,Is.EqualTo(3));
+            Assert.That(app.view.Table.Find("Validation").GetComponent<TMPro.TextMeshPro>().text,Is.EqualTo("Saved on this headset"));
+            Assert.That(new ReviewStore(saveDirectory).List(out _).Count,Is.EqualTo(1));
+            Capture(app.headCamera,"Editor-guide-saved-"+Application.version+".png");
+            Tap("Review card");yield return null;
+            Assert.That(app.view.ReviewGuideStep,Is.EqualTo(4));
+            Assert.That(app.Model.Snapshot.reviewGuideCompleted,Is.True);
+            Assert.That(app.Recording.Elapsed,Is.EqualTo(4.2084).Within(.00001));
+            yield return WaitForSave();yield return ReloadScene();
+            Assert.That(app.Model.Snapshot.reviewGuideCompleted,Is.True);
+            Tap("Record notes demo");yield return null;
+            Assert.That(app.view.ReviewGuideVisible,Is.False);
+        }
+        [UnityTest] public IEnumerator InterruptedReplayCannotCompleteTheReviewGuideOrSaveAMoment()
+        {
+            Tap("Try motion notes");yield return null;
+            Tap("Review moment 0");yield return null;Tap("Record play");yield return null;
+            app.Recording.SetSuspended(true);app.Recording.SetSuspended(false);yield return null;
+            Assert.That(app.Model.Snapshot.reviewGuideCompleted,Is.False);
+            Assert.That(new ReviewStore(saveDirectory).List(out _),Is.Empty);
+            Assert.That(app.view.Buttons.Find(b=>b.Id=="Record play").Label.text,Is.Not.EqualTo("Save this moment"));
+        }
 
         IEnumerator ReloadScene(string expectedSource="Recorded")
         {
@@ -374,7 +409,7 @@ namespace GhostLab.Tests
             Assert.That(card.cursor,Is.EqualTo(4.2084));Assert.That(card.speed,Is.EqualTo(.25));
             Assert.That(card.moment.provenance,Is.EqualTo("Meta · Example"));Assert.That(card.moment.model,Is.EqualTo("muse-ember-1.0"));
             Assert.That(card.moment.evidenceStart,Is.EqualTo(3));Assert.That(card.moment.evidenceEnd,Is.EqualTo(17));
-            Assert.That(app.view.Table.Find("Instruction").GetComponent<TMPro.TextMeshPro>().text,Does.Contain("Moment saved"));
+            Assert.That(app.view.Table.Find("Validation").GetComponent<TMPro.TextMeshPro>().text,Is.EqualTo("Saved on this headset"));
             var label=app.view.Buttons.Find(b=>b.Id=="Review card").Label;
             Assert.That(label.text,Does.Contain(card.moment.Title).And.Contain("3.41–5.41s").And.Contain("Interest"));
             label.ForceMeshUpdate();Assert.That(label.textInfo.lineCount,Is.EqualTo(2));
@@ -688,8 +723,9 @@ namespace GhostLab.Tests
             {
                 camera.targetTexture = texture; camera.Render(); RenderTexture.active = texture;
                 image.ReadPixels(new Rect(0, 0, 1440, 1080), 0, 0); image.Apply();
-                Directory.CreateDirectory("docs/evidence");
-                File.WriteAllBytes("docs/evidence/"+filename, image.EncodeToPNG());
+                string directory=Path.Combine("Logs","captures",Application.version);
+                Directory.CreateDirectory(directory);
+                File.WriteAllBytes(Path.Combine(directory,filename), image.EncodeToPNG());
             }
             finally
             {

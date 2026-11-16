@@ -50,6 +50,20 @@ namespace GhostLab.Tests
             Assert.That(playback.Elapsed, Is.Zero);
             Assert.That(playback.Playing, Is.False);
         }
+        [TestCase(5e-9)]
+        [TestCase(-5e-9)]
+        public void AcceptedDurationRoundingEndsOnTheFinalSample(double error)
+        {
+            var run=Run();run.durationSeconds+=error;
+            Assert.That(run.IsValid(out _),Is.True);
+            var playback=new RecordedPlayback(run);
+            Assert.That(playback.Duration,Is.EqualTo(.2));
+            playback.Play();playback.Tick(10);
+            Assert.That(playback.Current.LowerSampleIndex,Is.EqualTo(2));
+            Assert.That(playback.Current.UpperSampleIndex,Is.EqualTo(2));
+            Assert.That(playback.EvaluateAt(1).MeasuredRadians[0],Is.EqualTo(2));
+            Assert.That(run.durationSeconds,Is.EqualTo(.2+error),"Import metadata remains unchanged");
+        }
 
         [Test]
         public void LongOrMissingIntervalsNeverBecomeMeasuredMotion()

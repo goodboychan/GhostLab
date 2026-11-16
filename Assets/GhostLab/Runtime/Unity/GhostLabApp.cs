@@ -362,6 +362,7 @@ namespace GhostLab
                 Model.SelectReview(card.id); CheckpointRecording();
                 reviewNotice=moment!=null?"Moment saved":"Review saved  ·  "+card.tag;
                 view.SavedSound();
+                view.ReviewSaved(card.id,moment!=null);
                 Debug.Log($"GhostLab review saved {card.id} source={card.runId} start={card.start:F2} end={card.end:F2} cursor={card.cursor:F2} speed={card.speed}");
                 if(moment!=null)Debug.Log($"GhostLab moment saved card={card.id} parent={moment.parentId} joint={moment.fact.joint} anchor={moment.fact.time:F5} range={card.start:F5}..{card.end:F5}");
             }
@@ -391,6 +392,7 @@ namespace GhostLab
                 }
                 Model.SelectReview(card.id); CheckpointRecording();
                 tagIndex=Array.IndexOf(SavedReview.Tags,card.tag); reviewNotice=notice;
+                if(moment<0 && view.ReviewOpened(card.id))Model.CompleteReviewGuide();
                 Debug.Log($"GhostLab review opened {card.id} source={card.runId} start={card.start:F2} end={card.end:F2} cursor={card.cursor:F2} speed={card.speed}");
             }
             catch(Exception e){reviewNotice="Original review unavailable";Debug.LogWarning("GhostLab review open: "+e.Message);}
@@ -771,6 +773,7 @@ namespace GhostLab
                     {
                         cardIndex=reviews.FindIndex(r=>r.id==BundledMotionReview.Id);
                         OpenCard();view.ToggleShelf();reviewNotice="";
+                        if(!Model.Snapshot.reviewGuideCompleted)view.BeginReviewGuide(Recording.RunId);
                     }
                     break;
                 case "Review card": if(Model.IsRecorded) OpenCard(); break;

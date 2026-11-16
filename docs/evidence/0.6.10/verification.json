@@ -1,0 +1,60 @@
+{
+  "version": "0.6.10",
+  "versionCode": 27,
+  "date": "2026-11-16",
+  "unity": "6000.3.28f1",
+  "suites": {
+    "EditTests": {
+      "result": "Passed",
+      "passed": 111,
+      "failed": 0,
+      "reportSha256": "6ab1723a7146ede626656a3bfa915a7e71ef5b1bd9a672a6e82c20868d5db2b9"
+    },
+    "PlayTests": {
+      "result": "Passed",
+      "passed": 40,
+      "failed": 0,
+      "reportSha256": "6975211a409b237060fafb8575b8a9d38e7c1c37df8dee0dd087a4613e0fdf26"
+    }
+  },
+  "apk": {
+    "sha256": "088e8e904e983bdd23cd85e7453465a041efa5757762b9d4755674f3f4a3c090",
+    "sameSigningCertificate": true,
+    "unchangedSavedFiles": 18
+  },
+  "quest2": {
+    "existingUserConfirmed": "Four-step guidance, reduced secondary contrast, saved-card highlight and reopen all worked.",
+    "unityExceptionsInAcceptanceLog": 0,
+    "restart": {
+      "guideCompletionPersisted": true,
+      "selectedReviewPreserved": true,
+      "savedCardHashPreserved": true,
+      "savedCursorSeconds": 4.2084,
+      "savedRangeSeconds": [
+        3.4084000000000003,
+        5.4084
+      ],
+      "savedSpeed": 0.25,
+      "coldStartWithoutUnityException": true
+    },
+    "shortPerformance": {
+      "window": "From opening example notes to opening the saved card",
+      "wallSeconds": 27.329,
+      "reports": 27,
+      "meanFps": 72,
+      "minimumFps": 72,
+      "displayHz": [
+        72
+      ],
+      "staleFrames": 3,
+      "appGpuP95Ms": 6.78,
+      "scope": "Short hands-on check, not a five-minute performance pass"
+    }
+  },
+  "pending": [
+    "Five-minute foreground performance measurement",
+    "Independent Quest 3/3S first-use trial",
+    "Separate-account channel installation",
+    "0.6.10 production-signed channel update"
+  ]
+}

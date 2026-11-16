@@ -152,7 +152,8 @@ namespace GhostLab
             RunId = source.runId; Title = source.title; PartialReason=source.partialReason; SourceType = source.sourceType;
             TargetSemantic = source.targetSemantic; RobotProfileId = source.robotProfileId;
             MappingId = source.mappingId; ModelHash=source.modelHash; CalibrationId=source.calibrationId; ClockDomain = source.clockDomain;
-            MappingVerified = source.mappingVerified; Duration = source.durationSeconds;
+            // Accepted import rounding must never create a time beyond the final sample.
+            MappingVerified = source.mappingVerified; Duration = source.samples[source.samples.Length-1].timeSeconds;
             RangeEnd = Duration;
             maximumGap = source.maxInterpolationGapSeconds; origin = source.sourceTimeOriginSeconds;
             samples = new RecordedSample[source.samples.Length]; times = new double[samples.Length];

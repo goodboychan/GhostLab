@@ -5,10 +5,10 @@
 <p align="center"><strong>Find the moment. Replay it. Keep the review.</strong></p>
 
 <p align="center">
-  <a href="docs/PUSH_INPUT_0.6.9.md"><img alt="Version 0.6.9" src="https://img.shields.io/badge/version-0.6.9-0E7668"></a>
-  <a href="docs/PUSH_INPUT_0.6.9.md"><img alt="Tested on Quest 2" src="https://img.shields.io/badge/Quest_2-tested-0866FF"></a>
+  <a href="docs/REVIEW_POLISH_0.6.10.md"><img alt="Source candidate 0.6.10" src="https://img.shields.io/badge/source_candidate-0.6.10-0E7668"></a>
+  <a href="docs/REVIEW_POLISH_0.6.10.md"><img alt="Tested on Quest 2" src="https://img.shields.io/badge/Quest_2-tested-0866FF"></a>
   <a href="#hand-controls"><img alt="Hands only" src="https://img.shields.io/badge/input-hands_only-26BFA9"></a>
-  <a href="docs/PUSH_INPUT_0.6.9.md"><img alt="138 Unity tests passed locally" src="https://img.shields.io/badge/Unity_tests-138_passed_locally-2E7D32"></a>
+  <a href="docs/REVIEW_POLISH_0.6.10.md"><img alt="151 Unity tests passed locally" src="https://img.shields.io/badge/Unity_tests-151_passed_locally-2E7D32"></a>
   <br>
   <a href="docs/SETUP_WINDOWS.md"><img alt="Unity 6 and OpenXR" src="https://img.shields.io/badge/Unity_6-OpenXR-11191F"></a>
   <a href="docs/MOTION_NOTES.md"><img alt="Motion notes with Meta Muse Ember" src="https://img.shields.io/badge/motion_notes-Meta_Muse_Ember-4B5AC8"></a>
@@ -59,6 +59,8 @@ The bundled recording and two example notes work on the headset alone, with no r
 
 Join the **[Competition release channel](https://www.meta.com/s/caSHme36e)** with your Meta account and install GhostLab on your headset. Enable hand tracking and sit comfortably at a desk or table.
 
+The last recorded channel upload is **0.6.9**. The **0.6.10** source candidate adds a four-step review guide, quieter controls during replay and a highlighted saved card; its channel update is pending. [Candidate verification](docs/REVIEW_POLISH_0.6.10.md)
+
 1. Face the workbench. Use **Recenter** if it is not in front of you.
 2. The first launch opens **Policy run · Can to coaster**. Select **4.21s · Gripper** by finger press or pinch. On later visits, **Try motion notes** opens the example notes.
 3. Select **Replay moment** on the front row. Lower your hand and watch the highlighted joint.
@@ -103,8 +105,9 @@ On a headset paired with the lab GX10, **Live monitor** shows the physical desk 
 
 ## Current status
 
-- **Source:** 0.6.9, Android version code 26. Finger-press stabilization and presentation refinements are included.
-- **Checks:** 100 EditMode and 38 PlayMode tests passed on November 15, 2026. The existing user confirmed both-hand presses, saving and timeline pinch on Quest 2. [Acceptance record](docs/PUSH_INPUT_0.6.9.md)
+- **Source candidate:** 0.6.10, Android version code 27. Adds review guidance, saved-card emphasis, interior reversal detection and exact final-sample playback bounds.
+- **Checks:** 111 EditMode and 40 PlayMode tests passed on November 16, 2026. The existing user confirmed the new guidance, visual emphasis and saved-card reopen on Quest 2. All 18 existing saved files survived the update, and guide completion persisted after restart. [Current verification](docs/REVIEW_POLISH_0.6.10.md)
+- **Previous device acceptance:** both-hand presses, saving and timeline pinch were confirmed on 0.6.9. [Acceptance record](docs/PUSH_INPUT_0.6.9.md)
 - **Independent use:** the Quest 3/3S first-user trial and installation through another Meta account remain separate checks.
 - **Demo:** a 2:53 edit with human narration, English captions and native headset footage. Scene 3 uses 0.6.8; scenes 4–9 use 0.6.9. [Media verification](docs/DEMO_VIDEO_0.6.9.md)
 - **Submission:** submitted to the Meta VR Start Developer Competition 2026 on November 15, 2026. [View on Devpost](https://devpost.com/software/ghostlab-ximb0c)

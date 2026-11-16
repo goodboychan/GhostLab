@@ -139,8 +139,9 @@ namespace GhostLab.Tests
                 camera.targetTexture=texture; camera.Render();
                 RenderTexture.active=texture;
                 image.ReadPixels(new Rect(0,0,1440,1080),0,0); image.Apply();
-                Directory.CreateDirectory("docs/evidence");
-                File.WriteAllBytes("docs/evidence/"+filename,image.EncodeToPNG());
+                string directory=Path.Combine("Logs","captures",Application.version);
+                Directory.CreateDirectory(directory);
+                File.WriteAllBytes(Path.Combine(directory,filename),image.EncodeToPNG());
             }
             finally
             {

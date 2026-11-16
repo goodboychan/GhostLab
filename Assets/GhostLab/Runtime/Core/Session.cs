@@ -40,6 +40,7 @@ namespace GhostLab
         public string sourceMode = SimulationSource;
         public string selectedRunId;
         public string selectedReviewId;
+        public bool reviewGuideCompleted;
         public double recordedPlaybackSeconds;
         public TaskDraft[] taskDrafts = {
             new TaskDraft { taskId = "lift_over" }, new TaskDraft { taskId = "higher_obstacle" }
@@ -319,6 +320,11 @@ namespace GhostLab
             if (id!=null && (!IsRecorded || !Guid.TryParseExact(id,"N",out _))) throw new ArgumentException("Invalid review");
             if (Snapshot.selectedReviewId==id) return;
             Snapshot.selectedReviewId=id; SaveVersion++;
+        }
+        public void CompleteReviewGuide()
+        {
+            if(Snapshot.reviewGuideCompleted)return;
+            Snapshot.reviewGuideCompleted=true; SaveVersion++;
         }
         public bool ShowSimulation()
         {
