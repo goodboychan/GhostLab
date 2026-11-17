@@ -1,10 +1,13 @@
 # GhostLab Quarto project page
 
-An English project page prepared on November 18, 2026, against GhostLab **0.6.10**. It follows the existing [paired-task audits project page](https://kcsgoodboy.github.io/projects/paired-task-audits-on-device/): centered hero, resource buttons, TL;DR, metric strip, overview cards, a three-stage flow, media cards, evidence and limits.
+English and Korean project pages prepared on November 18, 2026, against GhostLab **0.6.10**. They follow the existing [paired-task audits project page](https://kcsgoodboy.github.io/projects/paired-task-audits-on-device/): centered hero, resource buttons, TL;DR, metric strip, overview cards, a three-stage flow, media cards, evidence and limits.
+
+- `index.qmd`: English.
+- `index.ko.qmd`: Korean, retaining the app's English button names so the instructions match the headset. Captions, alt text, metadata and explanations are translated; the original screenshots and English demo are shared.
 
 ## Add it to the website
 
-Copy the complete `projects/ghostlab/` directory into the root of `kcsgoodboy/kcsgoodboy.github.io`. Keep `index.qmd` and its `assets/` directory together. The intended published route is `/projects/ghostlab/`.
+Copy the complete `projects/ghostlab/` directory into the root of `kcsgoodboy/kcsgoodboy.github.io`. Keep both QMD files and their shared `assets/` directory together. The intended English route is `/projects/ghostlab/`; the Korean filename follows the reference project's existing `index.ko.qmd` convention.
 
 From that website's root:
 
@@ -13,12 +16,13 @@ quarto preview projects/ghostlab/index.qmd
 quarto render projects/ghostlab/index.qmd
 ```
 
-The QMD inherits the website's navigation, light/dark theme and other project settings. Its own CSS reproduces the existing `.paper-*` layout and adds GhostLab's teal accent, logo and responsive video. No root configuration change is needed to render the page. Add a link from the site's project index or navigation separately if desired. This package contains the English page only; it does not add a Korean translation or run the website's multilingual publication workflow.
+The QMD files inherit the website's navigation, light/dark theme and other project settings. Their shared CSS reproduces the existing `.paper-*` layout and adds GhostLab's teal accent, logo and responsive video. Korean text uses word-level wrapping and a roomier line height. No root configuration change is needed to render either page independently. Add a link from the site's project index or navigation separately if desired. Use the site's existing multilingual publication workflow when integrating the language variants; this package does not execute that workflow.
 
 To preview this directory independently:
 
 ```sh
 quarto preview projects/ghostlab/index.qmd --to html
+quarto preview projects/ghostlab/index.ko.qmd --to html
 ```
 
 Use the local HTTP preview rather than opening rendered HTML through `file://` when checking the YouTube player. YouTube requires a referring page for an embedded player; the page also includes an ordinary YouTube link. [YouTube embed error reference](https://developers.google.com/youtube/iframe_api_reference#onError)
@@ -46,6 +50,6 @@ Images are included locally so the page does not depend on anonymous access to a
 
 ## Validation
 
-Rendered with Quarto **1.7.6** and checked in an isolated Edge browser at **1440 × 1100** and **390 × 1000**. The page has one H1, all eight local images load, and neither viewport has page-wide horizontal overflow. Figure descriptions remain available as alt text without duplicate visible captions. Images and styles must be deployed with the QMD; a QMD file alone is not a complete page bundle.
+Both languages were rendered with Quarto **1.7.6** and checked in an isolated Edge browser at **1440 × 1100** and **390 × 1000**. Each page has one H1, all eight local images load, and neither viewport has page-wide horizontal overflow. Figure descriptions remain available as alt text without duplicate visible captions. Images and styles must be deployed with the QMD; a QMD file alone is not a complete page bundle.
 
 The package is prepared for integration. It does not publish or modify the website repository.

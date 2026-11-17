@@ -1,6 +1,9 @@
 {
   "version": "0.6.10",
-  "pageLanguage": "en",
+  "pageLanguages": [
+    "en",
+    "ko"
+  ],
   "reference": "https://kcsgoodboy.github.io/projects/paired-task-audits-on-device/",
   "files": [
     {
@@ -40,13 +43,18 @@
     },
     {
       "path": "assets/ghostlab.css",
-      "bytes": 10082,
-      "sha256": "36f9f82551a52b1d1cad3b50e570604837102b03decfa3f21b08bdf21529715e"
+      "bytes": 10284,
+      "sha256": "b3554d2c3d48610ecb9ff37491e3d40ea5d1a62d293f76436e7590e0079dc4e6"
     },
     {
       "path": "assets/review-guide-0.6.10.png",
       "bytes": 725878,
       "sha256": "476a2899e1e693bd69df070c350d9b55deab366baa14f41cec82476c89533a57"
+    },
+    {
+      "path": "index.ko.qmd",
+      "bytes": 18589,
+      "sha256": "be92f6c7ded3ac53088f4a372d0becc02c5f8a09212806735528c980445431bf"
     },
     {
       "path": "index.qmd",

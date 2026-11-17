@@ -138,7 +138,7 @@ The development APK is written to `Builds/GhostLab.apk`. [Windows setup and stor
 | [Motion notes tools](tools/motion_notes) | Paired gateway and deployment preparation. |
 | [Voice studio](tools/voice_studio) | Scene narration recorder and spoken filming guide. |
 | [Media tools](tools/media) | Reproducible 4K demo export. |
-| [Quarto project page](docs/website/README.md) | English QMD, page styles and local images for the project website. |
+| [Quarto project page](docs/website/README.md) | English and Korean QMD, shared page styles and local images for the project website. |
 | [Documentation](docs) | Setup, data, validation and submission material. |
 
 [Submission notes](docs/DEVPOST_SUBMISSION.md) · [Image gallery](docs/gallery/README.md) · [YouTube description](docs/YOUTUBE_DESCRIPTION.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Visual asset provenance](docs/assets/README.md)

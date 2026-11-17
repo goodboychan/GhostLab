@@ -484,6 +484,10 @@ body.quarto-dark .ghostlab-project,
 .ghostlab-project th, .ghostlab-project td { vertical-align: top; }
 .ghostlab-project p, .ghostlab-project li { overflow-wrap: break-word; }
 .ghostlab-project .paper-media-caption { line-height: 1.5; }
+.ghostlab-project:lang(ko) { word-break: keep-all; }
+.ghostlab-project:lang(ko) .paper-title { line-height: 1.25; }
+.ghostlab-project:lang(ko) p,
+.ghostlab-project:lang(ko) li { line-height: 1.7; }
 @media (max-width: 480px) {
   .ghostlab-project { padding: .5rem .1rem 2rem; }
   .ghostlab-project .paper-hero h1 { font-size: 2rem; }
